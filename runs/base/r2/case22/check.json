@@ -1,0 +1,83 @@
+{
+ "investigation_id": "case22-base-20261219T025755",
+ "case_id": "case22",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows normal HTTP traffic with short duration and minimal data exchange.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns a high score to benign (0.5684) and a very low score to dos (0.4298), with the conformal set including 'dos' due to model uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that 'conn_state' SF and 'duration' 0.002871 strongly support the benign class, while 'src_bpp' 40.0 is the only feature supporting the 'dos' class, and others oppose it.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state SF and history FfA represent normal, short-lived connections with data transmission, typical of benign web services.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014conn_state SF, history FfA, dst_port 80, duration 0.002871, and src_pkts 4\u2014are consistent with normal HTTP traffic. Zeek documentation confirms that conn_state SF indicates normal establishment and termination, and history FfA shows data transmission with a FIN. These are typical of benign services like web servers, especially with short durations and low byte counts. The model's support for benign is strong, with SHAP contributions from conn_state, o_fin, and dst_port all positively supporting the benign class.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes 'dos', and SHAP contributions for 'dos' are weak, with only 'src_bpp' (40.0) supporting it. Features like conn_state SF and duration 0.002871 oppose the 'dos' class. KB5 clarifies that SF is a normal connection state, and such short flows are not typical of denial-of-service attacks, which usually involve sustained high-volume traffic. The model's prediction for 'dos' is inconsistent with the observed behavior and is not supported by the data.",
+   "evidence": [
+    "DET2",
+    "SHAP7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

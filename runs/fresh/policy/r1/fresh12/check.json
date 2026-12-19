@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh12-policy-20261219T142230",
+ "case_id": "fresh12",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts 'web' with high confidence (0.9637), and the model's prediction is supported by SHAP contributions showing positive values for duration (204.9), src_bpp (40.56), and conn_state=SF.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values show duration (204.9) above the benign p95 (median 16.52, pct 95.6), src_bpp (40.56) below the benign p05 (median 150.0, pct 1.1), and o_rst=3 above the benign p95 (median 0.0, pct 100.0), which are outliers but consistent with DNS traffic patterns.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB4 confirms that DNS over UDP on port 53 uses conn_state=SF, which is normal for such connections, and that UDP has no concept of state, leaving it to higher-level protocols. This explains why conn_state=SF is benign in this context.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB3 defines conn_state=SF as normal establishment and termination, which is consistent with benign service behavior, and differentiates it from S1 by the presence of byte counts in the summary.",
+   "evidence": [
+    "KB3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 provides the full state history letter mapping, confirming that r_rst=0 and o_rst=3 are consistent with normal packet types (r: RST, o: RST), and that o_rst=3 may reflect a small number of reset packets in a DNS exchange, which is plausible.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'web' with high confidence (0.9637), and SHAP contributions show positive values for duration (204.9), src_bpp (40.56), and conn_state=SF. However, src_bpp is below the benign p05 (median 150.0, pct 1.1), and o_rst=3 is above the benign p95 (median 0.0, pct 100.0). These values are outliers but consistent with DNS traffic, which typically has low byte counts and high packet ratios. KB4 explains that UDP DNS uses port 53 and has no TCP state, so conn_state=SF is normal for such flows. Thus, the observed values are not contradictory to benign behavior.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "OBS6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0]"
+   ]
+  }
+ ],
+ "valid": true
+}

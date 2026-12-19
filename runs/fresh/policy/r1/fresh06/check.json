@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh06-policy-20261219T134403",
+ "case_id": "fresh06",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a DOS attack (DET1), with a score of 1.0 for dos and a negligible score for benign (1.552e-06).",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTR, which is a half-open TCP state, and contributes significantly (+2.311) to the model's prediction of DOS (SHAP3).",
+   "evidence": [
+    "OBS2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "However, RSTR is a normal TCP state that occurs during failed handshakes and is common in benign traffic (benign share 0.013 in OBS2), as documented in Zeek's connection state definitions (KB4, KB5).",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow uses HTTP service on port 8080 (OBS2), a common benign service, and shows no error status (http_status_error=0), indicating a normal interaction.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's SHAP contribution for RSTR (+2.311) is high, but this feature is not a reliable indicator of DOS; it is a common benign state (KB4, KB5).",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTR (observed in OBS2) is a half-open TCP state, where a SYN is sent and followed by a RST, indicating a failed handshake. This is a common occurrence in benign traffic (benign share 0.013 in OBS2) and is documented in Zeek as part of normal TCP connection behavior (KB4, KB5). Such states can arise during routine service interactions, such as DNS or HTTP requests, and do not inherently indicate an attack.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

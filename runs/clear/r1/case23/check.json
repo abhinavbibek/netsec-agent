@@ -1,0 +1,73 @@
+{
+ "investigation_id": "case23-clear-20261219T220821",
+ "case_id": "case23",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour shows a UDP connection with normal establishment and termination (conn_state=SF) and destination port 3478, which is uncommon in benign traffic according to OBS1 but is actually consistent with DNS over UDP.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 0.4854 and benign with 0.3246, and the conformal set includes both classes, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows that features such as src_bpp, dst_port, and conn_state contribute positively to the bruteforce prediction, while SHAP7 shows that conn_state, dst_port, and duration contribute positively to the benign prediction, with no features pushing against either class.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state=SF is normal for UDP connections and that UDP has no concept of state, which is handled at a higher protocol level, and that port 3478 is not a standard DNS port (port 53), but may be used in local network configurations.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014protocol UDP, conn_state=SF, dst_port=3478\u2014are consistent with DNS over UDP, a common benign service. Zeek documentation confirms that conn_state=SF is normal for UDP connections and that UDP has no concept of state, which is handled at a higher protocol level. DNS over UDP on port 3478 is not a known attack vector and is typically used for DNS queries in local networks, supporting a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

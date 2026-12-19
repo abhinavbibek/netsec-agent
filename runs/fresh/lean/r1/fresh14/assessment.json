@@ -1,0 +1,85 @@
+{
+ "case_id": "fresh14",
+ "record_id": "r0904449",
+ "investigation_id": "fresh14-lean-20261219T143141",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and http_status_error=1 are consistent with normal web service behavior. Zeek documentation (KB4) states that SF indicates a normal establishment and termination of a TCP connection, and KB5 notes that DNS over UDP also shows SF, indicating that such states are common in benign services. The HTTP status error may result from legitimate server responses, such as a 404 or 500, during normal operation."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows an HTTP status error of 1, which is above the benign p95 (median 0.0), indicating an anomaly in service response.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the class as 'web' with a score of 1.0, and benign is negligible (1.063e-06), suggesting a strong classification toward web activity.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that http_status_error contributes +4.65 log-odds, which is the dominant feature driving the web prediction, indicating a strong model attribution to this anomaly.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The conn_state=SF is consistent with normal TCP connection behavior, as documented in KB4 and KB5, and does not indicate an attack or abnormal state.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 describes Slowloris as an attack that uses incomplete HTTP requests to exhaust server resources, but the observed flow has a complete connection (SF), normal byte counts, and no signs of prolonged or incomplete requests, making this attack mechanism inconsistent with the observed data.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is based on a single feature (http_status_error), which may not be indicative of an attack but rather a benign service response.",
+  "The detector's conformal set contains only 'web', but no evidence confirms that the flow is malicious; the benign explanation is supported by Zeek documentation and service behavior.",
+  "Background services like DNS (KB5) and web servers (KB4) naturally exhibit HTTP status errors, so the anomaly may not be malicious."
+ ],
+ "recommended_response": "The flow record shows signs of web service behavior but lacks definitive indicators of an attack. The presence of an HTTP status error is not sufficient to confirm an attack, as it can arise from normal service operation. Further analysis of the full traffic context and service logs is required before concluding any malicious intent.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 140.655,
+  "joules": 3490.117,
+  "net_joules": 3181.404,
+  "input_tokens": 9383,
+  "output_tokens": 978,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.078,
+  "llm_seconds": 140.214,
+  "peak_rss_mb": 5598.8
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "case_id": "case08",
+ "record_id": "r0500917",
+ "investigation_id": "case08-lean-20261218T205552",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and history Sr indicate a TCP reset due to a SYN packet without ACK (S), followed by a RST (r), which is typical in DNS or other service discovery traffic. KB4 and KB5 explain that conn_state=REJ and history=Sr are common in DNS or UDP-based service probing, where a service does not respond, leading to a reset. This suggests a benign service discovery flow rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits probe-like behavior as indicated by the detector's prediction and supporting features.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration (7.4e-05) is extremely short, below the benign median (16.52), and contributes significantly to the probe classification.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state REJ (reset) and history Sr (SYN followed by RST) are consistent with a probe attempting to establish a connection that is rejected by the target service.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The destination port 43446 is non-standard and not associated with common benign services, increasing suspicion of probing behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The source byte and packet counts are minimal (0.0), which is typical of a probe rather than a data transfer.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The benign explanation in KB4 and KB5 suggests that REJ and Sr history may occur during normal DNS or service discovery, which could indicate a legitimate flow rather than an attack.",
+  "The detector's conformal set contains only 'probe', so no other attack class is considered, but the model does not rule out benign service discovery."
+ ],
+ "recommended_response": "Block or log the flow as a probe, given the model and feature-level evidence, though further context (e.g., source IP, port range, frequency) is needed to confirm it is malicious.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 133.763,
+  "joules": 3308.943,
+  "net_joules": 2893.912,
+  "input_tokens": 9491,
+  "output_tokens": 884,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.099,
+  "llm_seconds": 133.307,
+  "peak_rss_mb": 4166.6
+ }
+}

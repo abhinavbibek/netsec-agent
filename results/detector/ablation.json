@@ -1,0 +1,56 @@
+{
+ "ours: dedup + group split, 5 classes": {
+  "accuracy": 0.9622,
+  "f1_macro": 0.9126,
+  "fpr": 0.1406,
+  "per_class_f1": {
+   "benign": 0.8699,
+   "bruteforce": 0.7444,
+   "dos": 0.9692,
+   "probe": 0.9881,
+   "web": 0.9912
+  },
+  "n_test": 124402
+ },
+ "6 classes (dos and ddos separate)": {
+  "accuracy": 0.9293,
+  "f1_macro": 0.8948,
+  "fpr": 0.0848,
+  "per_class_f1": {
+   "benign": 0.8423,
+   "bruteforce": 0.7324,
+   "ddos": 0.8902,
+   "dos": 0.9257,
+   "probe": 0.9872,
+   "web": 0.9913
+  },
+  "n_test": 124402
+ },
+ "naive random row split (duplicates kept)": {
+  "accuracy": 0.9716,
+  "f1_macro": 0.908,
+  "fpr": 0.0941,
+  "per_class_f1": {
+   "benign": 0.9023,
+   "bruteforce": 0.6796,
+   "dos": 0.9817,
+   "probe": 0.9844,
+   "web": 0.9921
+  },
+  "n_test": 258573
+ },
+ "ours + src/dst ip as features": {
+  "accuracy": 0.9698,
+  "f1_macro": 0.9259,
+  "fpr": 0.0956,
+  "per_class_f1": {
+   "benign": 0.9123,
+   "bruteforce": 0.761,
+   "dos": 0.9761,
+   "probe": 0.9886,
+   "web": 0.9912
+  },
+  "n_test": 124402
+ },
+ "naive split: share of test rows with an identical train row": 0.5228
+}

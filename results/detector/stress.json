@@ -1,0 +1,93 @@
+{
+ "feature_sets": {
+  "all": {
+   "accuracy": 0.9623,
+   "f1_macro": 0.9126,
+   "fpr": 0.1413
+  },
+  "context only": {
+   "accuracy": 0.8887,
+   "f1_macro": 0.7512,
+   "fpr": 0.6854
+  },
+  "no port/proto/service": {
+   "accuracy": 0.9604,
+   "f1_macro": 0.9101,
+   "fpr": 0.1458
+  }
+ },
+ "unseen": {
+  "slowloris": {
+   "rows": 8942,
+   "family": "dos",
+   "flagged_attack": 0.905,
+   "right_family": 0.203
+  },
+  "http_flood": {
+   "rows": 18897,
+   "family": "web",
+   "flagged_attack": 0.847,
+   "right_family": 0.0
+  },
+  "xss": {
+   "rows": 402,
+   "family": "web",
+   "flagged_attack": 0.731,
+   "right_family": 0.192
+  },
+  "sql_injection": {
+   "rows": 123,
+   "family": "web",
+   "flagged_attack": 0.667,
+   "right_family": 0.098
+  },
+  "dir_bruteforce": {
+   "rows": 4315,
+   "family": "web",
+   "flagged_attack": 0.648,
+   "right_family": 0.538
+  },
+  "ssh": {
+   "rows": 1771,
+   "family": "bruteforce",
+   "flagged_attack": 0.787,
+   "right_family": 0.018
+  },
+  "ftp": {
+   "rows": 1680,
+   "family": "bruteforce",
+   "flagged_attack": 0.888,
+   "right_family": 0.017
+  },
+  "os_fingerprinting": {
+   "rows": 8886,
+   "family": "probe",
+   "flagged_attack": 0.971,
+   "right_family": 0.737
+  },
+  "portscan_udp": {
+   "rows": 2539,
+   "family": "probe",
+   "flagged_attack": 0.999,
+   "right_family": 0.358
+  },
+  "icmp": {
+   "rows": 3017,
+   "family": "dos",
+   "flagged_attack": 0.917,
+   "right_family": 0.891
+  },
+  "udp": {
+   "rows": 30939,
+   "family": "dos",
+   "flagged_attack": 0.97,
+   "right_family": 0.379
+  },
+  "syn": {
+   "rows": 11387,
+   "family": "dos",
+   "flagged_attack": 0.989,
+   "right_family": 0.438
+  }
+ }
+}

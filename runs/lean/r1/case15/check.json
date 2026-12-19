@@ -1,0 +1,89 @@
+{
+ "investigation_id": "case15-lean-20261218T214815",
+ "case_id": "case15",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 (median 0.0), indicating anomalous behavior.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a web attack with a score of 1.0 for web and negligible scores for benign and dos, with a conformal set of ['web'], indicating strong model confidence in a web attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that http_status_error=1 contributes +5.011 log-odds, the largest feature, followed by files_total_bytes=459.0 (+2.137), indicating that the model attributes the prediction to web attack behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek's conn_state=SF indicates a normal TCP connection establishment and termination, which is benign in itself, but when combined with an HTTP error, it may suggest a malformed or incomplete request, consistent with a web attack like Slowloris.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of an HTTP error in a web service flow, especially with high file transfer, may reflect a web attack such as Slowloris, which sends incomplete HTTP requests to exhaust server resources.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The flow is not a DoS, probe, or brute-force attack as indicated by the absence of high packet rates, port scans, or repeated login attempts in the observed data.",
+   "evidence": [
+    "OBS1",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and http_status_error=1 are consistent with a normal TCP connection (SF) as documented in Zeek, where byte counts are present. DNS over UDP on port 53 may also use SF, and the HTTP error could be a benign service response, such as a 404 or 500 from a misconfigured web server, not necessarily an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [404.0]"
+   ]
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case21-lean-20261219T025546",
+ "case_id": "case21",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection is a DNS UDP query with normal behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign but includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows no strong support for the bruteforce class, with only minor contributions from src_bpp and service=dns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is normal for DNS over UDP, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration is very short (0.002241 seconds), below the benign p05, but this is typical for DNS queries and not indicative of an attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS UDP connection with conn_state=SF is consistent with normal DNS operation. Zeek documentation confirms that SF is a normal state for UDP DNS connections, and that UDP has no inherent state, so SF reflects a typical establishment and termination. This behavior is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts benign but includes bruteforce in its conformal set. SHAP analysis shows only minor contributions from features like src_bpp and service=dns, with no significant positive impact on the bruteforce class. The absence of features such as repeated queries, high packet counts, or error codes supports that this is not a brute-force attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

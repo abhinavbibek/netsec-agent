@@ -1,0 +1,82 @@
+{
+ "case_id": "case02",
+ "record_id": "r1694308",
+ "investigation_id": "case02-lean-20261218T201033",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS traffic on port 53 with conn_state=SF is consistent with legitimate DNS queries. Zeek's documentation confirms that SF indicates normal establishment and termination of a TCP connection, and that UDP has no state, so SF in DNS context is a valid and expected behavior for DNS over UDP. This supports a benign interpretation."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS, which is a benign background service commonly used for domain name resolution.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is consistent with normal, established TCP connections and is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model confidently predicts benign with a score of 1.0 and no other classes in the conformal set, indicating no attack likelihood.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows strong positive contributions from service=dns and src_bpp, supporting the benign classification.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of any attack indicators (e.g., high packet rate, error codes, or unusual port usage) aligns with benign traffic patterns.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The flow record is a single connection and does not capture broader network behavior or attack patterns over time.",
+  "No additional metadata (e.g., source IP, destination IP, or timestamps) is available to confirm the context of the DNS query beyond the edge server.",
+  "While DNS is typically benign, the presence of a DoS or probe attack in a DNS context could be masked if the attack is targeted or low-volume, but no such indicators are present."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic and is not indicative of an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 114.118,
+  "joules": 2833.119,
+  "net_joules": 2479.043,
+  "input_tokens": 8940,
+  "output_tokens": 804,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.064,
+  "llm_seconds": 113.683,
+  "peak_rss_mb": 7265.6
+ }
+}

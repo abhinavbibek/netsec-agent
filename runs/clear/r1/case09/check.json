@@ -1,0 +1,107 @@
+{
+ "investigation_id": "case09-clear-20261219T212405",
+ "case_id": "case09",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is REJ, which is rare in benign traffic (0.0% of benign flows) and indicates a rejected connection attempt.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts a probe with a score of 1.0, and the conformal set contains only 'probe', indicating high confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that duration (9.2e-05), conn_state=REJ, src_bpp=44.0, dst_port=8042, and src_ip_bytes=88 contribute positively to the probe prediction, with no opposing features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 8042 is rare in benign traffic (0.0% of benign flows), and such non-standard ports are often used in probing or attack activity.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The short duration (9.2e-05) is below the 5th percentile of benign flows (median 16.52), indicating an atypical flow that is inconsistent with normal service behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The probe classification is supported by the SHAP contributions, which show that the duration, connection state, and source bandwidth are key drivers of the prediction, consistent with probing behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack technique of probing is consistent with known attack patterns such as Slowloris, which establishes multiple connections with incomplete HTTP headers to exhaust server resources, as described in KB6.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of a non-standard port (8042) and a rejected connection (REJ) is not typical of benign services, which are usually associated with standard ports like 80 or 443, as per KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [80.0, 443.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ and destination port 8042 are observed, and Zeek documentation indicates that conn_state=REJ typically occurs during connection attempts. KB5 notes that DNS over UDP uses port 53, and while port 8042 is uncommon, it is not ruled out for internal services. A benign explanation could be a short-lived internal service or diagnostic tool using a non-standard port, especially if the flow is part of a local network service discovery or configuration.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

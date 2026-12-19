@@ -1,0 +1,92 @@
+{
+ "case_id": "fresh17",
+ "record_id": "r1567211",
+ "investigation_id": "fresh17-policy-20261219T145147",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS7",
+    "KB6"
+   ],
+   "explanation": "The flow uses port 3478, which is not a standard DNS port (standard is 53), and the service is unknown. However, KB6 notes that DNS over UDP on port 53 is a known benign service, and port 3478 may be used for other protocols like SIP or STUN. This suggests the connection could be a legitimate service, not an attack."
+  },
+  {
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "explanation": "SHAP2 shows a strong positive contribution from o_syn (0.4069) and files_total_bytes (0.3249) to the dos class, but CF3 demonstrates that resetting o_syn to benign median increases the dos score from 0.4382 to 0.7305, indicating that the model is sensitive to this feature. This suggests the model may be misaligned or overfit, and the feature may not reflect actual attack behavior."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector's conformal set includes multiple classes ['benign', 'bruteforce', 'dos'], which violates the decision rule for single-class sets, requiring a follow-up to resolve ambiguity.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed conn_state=SF is consistent with normal TCP connection establishment and termination, as documented in KB5 and KB6, and is not a sign of DoS.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The observed traffic is minimal (duration=0.03887, src_pkts=2, dst_pkts=2), with normal byte counts, and no file transfer, which is typical of benign DNS queries.",
+   "evidence": [
+    "OBS7"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model assigns a high score to dos (0.4382) and shows strong SHAP contributions from o_syn and files_total_bytes, but a what-if counterfactual shows that resetting o_syn to benign median increases the dos score, indicating model instability or misalignment.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The dst_port=3478 is rare in benign traffic (0.0674 share), but KB6 notes that port 3478 may be used for SIP or STUN, not DNS, suggesting the service may not be DNS and could be benign or misclassified.",
+   "evidence": [
+    "OBS7",
+    "KB6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes, violating the decision rule for single-class sets, which requires a follow-up to resolve ambiguity.",
+  "The service is unknown (OBS7), and port 3478 is not standard for DNS (KB6), raising uncertainty about the nature of the connection.",
+  "The model's prediction is sensitive to o_syn (CF3), and the SHAP contribution does not reflect real-world attack behavior, indicating potential model bias or overfitting.",
+  "No evidence confirms the presence of a DoS attack pattern such as high packet rate, large volume, or protocol anomalies, which are required for a valid DoS classification."
+ ],
+ "recommended_response": "Human review is required to determine whether the connection is a legitimate service (e.g., SIP, STUN) or a misclassified benign flow. The model's prediction and SHAP features are inconsistent with known benign behavior, and the lack of service identification and protocol context prevents a confident classification.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 262.582,
+  "joules": 6499.346,
+  "net_joules": 5920.242,
+  "input_tokens": 17798,
+  "output_tokens": 1637,
+  "llm_calls": 9,
+  "tool_calls": 6,
+  "tool_seconds": 0.093,
+  "llm_seconds": 261.929,
+  "peak_rss_mb": 6091.1
+ }
+}

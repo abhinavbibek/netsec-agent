@@ -1,0 +1,80 @@
+{
+ "case_id": "case20",
+ "record_id": "r0439613",
+ "investigation_id": "case20-lean-20261218T235729",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "explanation": "The observed conn_state=SF and dst_port=3478 are consistent with STUN (Session Traversal Utilities for NAT), a standard UDP service used in peer-to-peer networking. This service is benign and commonly used in 5G edge server environments for NAT traversal. The SHAP contributions for conn_state=SF and dst_port=3478 strongly support the benign classification, indicating that the flow is not anomalous in behavior."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows benign characteristics in service and protocol, with proto=udp and service=- (benign share 0.171), and conn_state=SF (benign share 0.844).",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.3912, but the conformal set includes 'benign', 'bruteforce', and 'dos', indicating uncertainty and lack of exclusivity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for the benign class shows strong contributions from conn_state=SF (+0.8315) and dst_port=3478 (+0.6017), indicating that these features are key to the model's benign prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed behavior (short duration, low bytes, single packet) is typical of a benign STUN handshake, not a sustained or volumetric attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The presence of UDP port 3478 in standard IETF documentation (e.g., STUN) supports the interpretation that this flow is part of normal NAT traversal, not an attack.",
+   "evidence": [],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, preventing verification of the specific service at port 3478 in the context of 5G O-RAN edge servers.",
+  "The detector's conformal set includes 'benign', which means the model cannot rule out benign activity, and the SHAP values favor benign, yet the prediction is not confident.",
+  "A single flow with low volume and short duration cannot be definitively linked to an attack without additional context or correlation with other flows.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to confirm whether the flow is part of a legitimate service or an undetected attack vector, especially given the absence of supporting evidence from knowledge sources and the conflicting model output.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 138.392,
+  "joules": 3432.148,
+  "net_joules": 2767.938,
+  "input_tokens": 10433,
+  "output_tokens": 1067,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.068,
+  "llm_seconds": 137.907,
+  "peak_rss_mb": 7121.6
+ }
+}

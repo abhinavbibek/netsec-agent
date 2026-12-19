@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case11-lean-20261218T211801",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is ftp, which is a known benign service, and the connection state is SF, which is documented as normal in Zeek for both TCP and UDP connections.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 1.0, but this is contradicted by the observed values and the benign nature of FTP traffic with SF state.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions show strong positive impact from service=ftp (+6.083) and dst_port=21 (+1.177), which are features of legitimate FTP traffic, not attack indicators.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The model's prediction of bruteforce is inconsistent with the benign service and connection state, and KB4 and KB5 confirm that SF and FTP are normal, not indicative of attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 describes Slowloris as an attack that uses incomplete HTTP requests and establishes multiple connections, but this does not apply to FTP or a single TCP flow with SF state.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state is SF, which Zeek documents as normal establishment and termination, consistent with legitimate FTP traffic. KB4 confirms that SF is benign and occurs in normal TCP connections, and KB5 notes that UDP connections with SF state are also normal, indicating no anomalous behavior. This supports a benign interpretation of the flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

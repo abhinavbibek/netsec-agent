@@ -1,0 +1,91 @@
+{
+ "investigation_id": "case06-lean-20261218T203925",
+ "case_id": "case06",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTR, which is rare and typically occurs in normal TCP connections, not in DoS attacks.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 8080 is a common benign service, such as a local web server, not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 1.0, but SHAP contributions show negative values for dst_port=8080 and conn_state=RSTR, which are features associated with normal behavior, contradicting the prediction.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack technique described in KB6 (Slowloris) requires multiple connections and sustained incomplete requests, not a single flow with zero destination bytes and short duration.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction is inconsistent with the observed values and the known behavior of normal connections, suggesting a misclassification.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state RSTR and destination port 8080 are typical of normal HTTP traffic. Zeek documentation (KB4) states that conn_state=RSTR is rare and usually occurs in normal TCP connections, especially when a connection is reset due to client or server behavior. KB5 confirms that DNS over UDP on port 53 uses state SF, indicating that RSTR is not a typical state for standard services. This suggests the flow may represent a benign connection with a reset, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'dos' with a score of 1.0 and a conformal set of ['dos'], but SHAP contributions show negative values for dst_port=8080 and conn_state=RSTR, which are features associated with normal behavior. KB6 describes Slowloris as an attack that establishes multiple connections with incomplete HTTP requests and uses a reset (RSTR) to maintain connections. However, this attack typically involves multiple flows and sustained activity, not a single flow with minimal duration and zero destination bytes. The model's prediction is inconsistent with the observed values and may be overfitting to rare patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

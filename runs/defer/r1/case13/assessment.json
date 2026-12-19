@@ -1,0 +1,100 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-defer-20261219T120209",
+ "config": "defer",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "deference": {
+  "detector": "web",
+  "before": [
+   "insufficient_evidence",
+   "none"
+  ],
+  "after": [
+   "insufficient_evidence",
+   "none"
+  ]
+ },
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The connection state OTH (observed in OBS1) is not a standard state like S1 or SF, and KB4 and KB5 explain that OTH typically indicates half-open or abnormal TCP connections, such as when a SYN is sent without a SYN-ACK. KB6 notes that DNS traffic uses UDP and has no TCP state, suggesting that OTH may be a benign artifact in background services like DNS or web traffic. This implies that the flow could represent a legitimate service interaction rather than an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a prolonged duration of 212.0 seconds, which is above the benign p95 (median 16.52, pct 95.7), as observed in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the flow as a web attack with a score of 0.945, and the conformal set is ['web'], as reported in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that duration (212.0) and src_bpp (60.22) contribute positively to the web prediction, with raw log-odds contributions of +1.724 and +1.683 respectively, as in SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek documentation in KB4 defines OTH as a half-open connection, such as when a SYN is sent without a SYN-ACK, which may indicate a benign or anomalous service interaction rather than an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB5 clarifies that standard connection states like S1 and SF represent normal TCP connections, and that absence of byte counts in S1 indicates a benign, non-terminated connection, suggesting that OTH may not be indicative of an attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 notes that DNS traffic uses UDP and has no TCP state, implying that OTH may be a benign artifact in background services such as DNS, which are common in normal network operations.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model predicts 'web' with high confidence, but the connection state OTH (OBS1) is not a standard benign state and may indicate abnormality. However, KB4 and KB5 show that OTH can be a benign half-open connection, especially in background services, and KB6 suggests it may be a normal artifact in DNS or web traffic.",
+  "The duration is long, but benign traffic can also have long durations (e.g., file downloads or DNS queries), and no error indicators (like HTTP status errors) are present (OBS1), which weakens the attack signal.",
+  "The detector's conformal set is ['web'], and single-class sets for 'web' were right 99.8% of the time on validation data. However, the observed connection state OTH (OBS1) is not a common or standard state in benign traffic, and KB4 and KB5 define it as a half-open or abnormal connection, which contradicts the benign expectation. This specific observed value contradicts the assumption that the flow is benign, and thus the detector's prediction is not fully justified without further validation."
+ ],
+ "recommended_response": "Given that the observed connection state OTH (OBS1) is defined in KB4 and KB5 as a half-open or abnormal TCP connection, and that such states are not typical in standard benign traffic, the detector's prediction of 'web' is not fully supported. The absence of error indicators (OBS1) and the lack of payload or HTTP content make it impossible to confirm a web attack. Therefore, the evidence is insufficient to confirm an attack, and a human review is required to determine whether the flow represents legitimate service interaction or an actual attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 364.91,
+  "joules": 9115.109,
+  "net_joules": 7666.478,
+  "input_tokens": 12168,
+  "output_tokens": 2166,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.065,
+  "llm_seconds": 364.423,
+  "peak_rss_mb": 7458.2
+ }
+}

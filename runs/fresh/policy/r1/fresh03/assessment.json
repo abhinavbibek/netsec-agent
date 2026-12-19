@@ -1,0 +1,85 @@
+{
+ "case_id": "fresh03",
+ "record_id": "r1696569",
+ "investigation_id": "fresh03-policy-20261219T132631",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "explanation": "The service=dns and dst_port=53 are observed in a DNS query over UDP, which is a common benign service. However, KB5 specifies that Multicast DNS (mDNS) uses UDP port 5353, not 53, and queries for names ending in '.local.' are sent to mDNS. This suggests the flow might be mDNS, which is also benign but less common. The observed dst_port=53 and service=dns align with standard DNS, not mDNS, so this is a minor alternative."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts benign with high confidence and a conformal set containing only 'benign'.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed traffic shows a DNS query over UDP on port 53, which is a standard benign service.",
+   "evidence": [
+    "OBS2",
+    "KB3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF indicates a normal establishment and termination, consistent with benign TCP/UDP behavior.",
+   "evidence": [
+    "OBS2",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP explanation shows strong positive contributions from benign features such as service=dns, dst_port=53, and normal duration and byte counts, with no opposing attack indicators.",
+   "evidence": [
+    "SHAP6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction is supported by the observed values and knowledge about DNS and connection states, with no contradiction between the model and the data.",
+   "evidence": [
+    "DET1",
+    "OBS2",
+    "KB3",
+    "KB4",
+    "SHAP6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The service=dns and dst_port=53 could theoretically be part of a mDNS query, though mDNS uses port 5353, not 53. This is a minor alternative, but the observed values do not match mDNS behavior.",
+  "The model's prediction is based on a single flow; a single benign flow does not rule out a broader attack, but no other indicators (e.g., volume, pattern, or multiple flows) are present to suggest otherwise."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic and is classified as benign.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 178.612,
+  "joules": 4418.572,
+  "net_joules": 3897.291,
+  "input_tokens": 15044,
+  "output_tokens": 1126,
+  "llm_calls": 8,
+  "tool_calls": 4,
+  "tool_seconds": 0.063,
+  "llm_seconds": 178.072,
+  "peak_rss_mb": 6320.6
+ }
+}

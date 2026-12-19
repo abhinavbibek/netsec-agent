@@ -1,0 +1,98 @@
+{
+ "investigation_id": "case01-base-20261219T001202",
+ "case_id": "case01",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 2,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which is a normal establishment and termination as defined in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow shows data transfer with no errors or connection resets, as indicated by the history field 'ShADadtTFf' and the absence of RST or error flags.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'benign' with a score of 1.0 and excludes all attack classes (bruteforce: 8.523e-07, dos: 2.765e-08, probe: 2.799e-09, web: 2.321e-07), indicating no attack likelihood.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support from features such as http_trans_depth (shap: 4.745), dst_bytes (shap: 0.5116), and src_bytes (shap: 0.4174), which are consistent with normal HTTP traffic behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow's duration, packet counts, and byte counts fall within the benign percentile ranges (e.g., duration at 54.0%, src_bytes at 98.0%), indicating no anomalous behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The service is HTTP on port 80, a common benign service on edge servers, as confirmed by KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state SF and history Dd are consistent with normal TCP connection establishment and termination, as documented in KB5 for UDP and analogous for TCP. This behavior is typical of benign HTTP traffic on an edge server, where a client establishes a connection to port 80 and terminates it after data exchange. The presence of data packets (d) and no RST or error flags supports this interpretation.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The SHAP contributions show strong support from features like http_trans_depth and dst_bytes, which are indicative of normal HTTP service behavior. The history field 'ShADadtTFf' contains 'd' (data) and 'a' (ACK) packets, which align with standard TCP handshake and data transfer. KB6 defines the history field, confirming that 'd' and 'a' are standard data and ACK packets in a normal connection flow.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

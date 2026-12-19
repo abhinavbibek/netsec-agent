@@ -1,0 +1,94 @@
+{
+ "case_id": "case22",
+ "record_id": "r1587983",
+ "investigation_id": "case22-clear-20261219T220440",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed conn_state=SF and history=FfA are consistent with normal TCP connection establishment and termination, as documented in Zeek's conn_state and history definitions. These are common in benign traffic and do not indicate an attack. The flow has no payload (src_bytes=0.0, dst_bytes=0.0), and dst_port=80 is typical for web services on an O-RAN edge server, such as a DNS or HTTP service. This suggests a legitimate, benign service interaction."
+  },
+  {
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "explanation": "The model predicts dos with a score of 0.4298, which is below the benign score of 0.5684, and the conformal set includes both benign and dos. SHAP analysis shows that src_bpp=40.0 (a value below the benign 5th percentile) contributes positively to the dos class, while conn_state=SF and o_fin=1 contribute negatively. This indicates a conflicting signal: a low src_bpp may be anomalous, but it is not sufficient to justify a dos classification, especially given the absence of payload or data packets."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=SF and history=FfA are normal for TCP connections and are consistent with benign traffic as defined in KB4, KB5, and KB6.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.5684 and dos with 0.4298, and the conformal set includes both classes, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that src_bpp=40.0 (below benign median) contributes positively to the dos class, while conn_state=SF and o_fin=1 contribute negatively, indicating conflicting signals.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "dst_port=80 is common in benign traffic and is typical for web services on an O-RAN edge server, as supported by KB7 and KB8.",
+   "evidence": [
+    "OBS1",
+    "KB7"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The absence of payload bytes (src_bytes=0.0, dst_bytes=0.0) and minimal packet counts (src_pkts=4, dst_pkts=2) aligns with benign service interactions, as seen in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both benign and dos, indicating uncertainty. The SHAP analysis shows conflicting feature contributions, which may reflect noise or a benign service with unusual behavior.",
+  "The flow has no payload, and src_bpp=40.0 is below the benign median, but this does not necessarily indicate an attack. Knowledge sources (KB4\u2013KB6) confirm that SF and FfA are normal for TCP, and dst_port=80 is common in benign services. Without additional flows or context, it is not possible to rule out a rare benign service or misconfiguration."
+ ],
+ "recommended_response": "The flow appears to be benign based on observed behavior and known service patterns. However, due to the detector's uncertainty and conflicting model signals, human review is recommended to confirm whether the low src_bpp or other features indicate a legitimate anomaly or a misclassified benign flow.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 218.532,
+  "joules": 5412.264,
+  "net_joules": 4894.931,
+  "input_tokens": 13190,
+  "output_tokens": 1243,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.07,
+  "llm_seconds": 218.039,
+  "peak_rss_mb": 5841.3
+ }
+}

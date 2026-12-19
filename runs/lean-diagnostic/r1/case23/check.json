@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case23-lean-20261219T000620",
+ "case_id": "case23",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior matches a benign service flow.",
+   "evidence": [
+    "OBS1",
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns significant support to the benign class, with SHAP4 showing strong contributions from conn_state=SF, dst_port=3478, and duration=0.1374.",
+   "evidence": [
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty and inability to rule out benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP3 explanation for bruteforce is less compelling, as features like src_bpp=68.0 and dst_port=3478 are within normal ranges and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "No evidence of malicious behavior (e.g., repeated failed attempts, high packet rate, or abnormal payloads) is present.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows conn_state=SF, dst_port=3478, and duration=0.1374, which are consistent with normal UDP traffic. SHAP4 indicates strong support for the benign class, with contributions from conn_state=SF, dst_port=3478, and duration=0.1374\u2014features typical of legitimate STUN service usage in VoIP or peer-to-peer applications. This suggests the flow is benign, not an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

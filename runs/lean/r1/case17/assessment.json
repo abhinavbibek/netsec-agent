@@ -1,0 +1,75 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-lean-20261218T220509",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed service=dns and dst_port=5353 align with multicast DNS (mDNS) as defined in RFC 6762, where DNS-like queries for names ending in '.local.' are sent over UDP port 5353 using multicast. A connection state of S0 (no reply) is typical for such one-way mDNS queries and does not indicate an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour of service=dns and dst_port=5353 is consistent with multicast DNS (mDNS), a benign service used for local network discovery.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a conformal set including 'benign', indicating uncertainty and the possibility of a benign flow.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong positive contributions to the benign class, with service=dns (+1.884) and src_bpp=166.0 (+1.179), supporting the benign interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state S0 (no reply) is typical for a one-way mDNS query and does not indicate an attack or probing activity.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign' and 'bruteforce', which introduces uncertainty. However, SHAP contributions and service/port observations strongly support benign activity.",
+  "Background services like DNS and mDNS are common and may be misclassified by detectors trained on attack flows. This case lacks sustained traffic or error patterns typical of DoS or brute-force attacks."
+ ],
+ "recommended_response": "No action required; this flow is consistent with benign mDNS activity on a local network.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 114.597,
+  "joules": 2841.608,
+  "net_joules": 2486.043,
+  "input_tokens": 9008,
+  "output_tokens": 808,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.082,
+  "llm_seconds": 114.162,
+  "peak_rss_mb": 11056.2
+ }
+}

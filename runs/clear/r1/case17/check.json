@@ -1,0 +1,71 @@
+{
+ "investigation_id": "case17-clear-20261219T215104",
+ "case_id": "case17",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior of UDP DNS traffic on port 5353 with conn_state S0 is consistent with normal benign operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.3412 and 'bruteforce' with 0.3051, but includes 'benign' in its conformal set, indicating uncertainty between benign and bruteforce.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis supports the benign class with positive contributions from service=dns, src_bpp=166.0, dst_port=5353, and src_pkts=1, indicating alignment with expected benign traffic patterns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state S0 in UDP DNS traffic is a normal connection attempt with no reply, and that UDP has no state concept, making S0 a legitimate benign state.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow shows UDP DNS traffic on port 5353 with conn_state S0, which is a normal connection attempt with no reply. This behavior is consistent with benign DNS queries, as documented in KB4 and KB5. The detector assigns a score of 0.3412 to 'dos' and 0.3051 to 'bruteforce', with a conformal set including 'benign' and 'bruteforce', indicating uncertainty. SHAP analysis supports the benign class with positive contributions from service=dns, src_bpp=166.0, dst_port=5353, and src_pkts=1, aligning with expected benign patterns. KB4 and KB5 confirm that UDP DNS traffic with S0 is a legitimate, non-attack behavior in normal network operations.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

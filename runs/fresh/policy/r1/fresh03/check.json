@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh03-policy-20261219T132631",
+ "case_id": "fresh03",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts benign with high confidence and a conformal set containing only 'benign'.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows a DNS query over UDP on port 53, which is a standard benign service.",
+   "evidence": [
+    "OBS2",
+    "KB3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state SF indicates a normal establishment and termination, consistent with benign TCP/UDP behavior.",
+   "evidence": [
+    "OBS2",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows strong positive contributions from benign features such as service=dns, dst_port=53, and normal duration and byte counts, with no opposing attack indicators.",
+   "evidence": [
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The model's prediction is supported by the observed values and knowledge about DNS and connection states, with no contradiction between the model and the data.",
+   "evidence": [
+    "DET1",
+    "OBS2",
+    "KB3",
+    "KB4",
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The service=dns and dst_port=53 are observed in a DNS query over UDP, which is a common benign service. However, KB5 specifies that Multicast DNS (mDNS) uses UDP port 5353, not 53, and queries for names ending in '.local.' are sent to mDNS. This suggests the flow might be mDNS, which is also benign but less common. The observed dst_port=53 and service=dns align with standard DNS, not mDNS, so this is a minor alternative.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

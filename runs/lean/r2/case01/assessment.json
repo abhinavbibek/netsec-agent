@@ -1,0 +1,102 @@
+{
+ "case_id": "case01",
+ "record_id": "r1595575",
+ "investigation_id": "case01-lean-20261219T001756",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "explanation": "A connection state of SF with service=http could be part of a Slowloris attack, which establishes multiple connections and sends incomplete HTTP headers. However, this scenario requires high packet count, abnormal duration, or malformed headers, none of which are observed in this flow. The presence of normal byte counts and a finite duration contradicts the Slowloris pattern."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "explanation": "The Zeek documentation notes that UDP has no concept of state, and SF is used in TCP flows. This implies that conn_state=SF is a valid and expected state in normal TCP connections, such as HTTP, and does not indicate an attack. This supports the benign interpretation."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=SF is consistent with a normal TCP connection establishment and termination, as defined in Zeek documentation (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The service=http and dst_port=80 are standard for benign HTTP traffic, and no anomalous request patterns are present.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 1.0 and a conformal set of ['benign'], indicating no attack likelihood.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from benign-activating features such as http_trans_depth=20 (+4.745), dst_bpp=1708.0 (+1.54), and files_total_bytes=10290.0 (+1.148), with no significant contributions from attack indicators.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of attack indicators such as high packet rate, malformed headers, or abnormal duration supports the benign interpretation.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "KB5 describes Slowloris as an attack that establishes multiple connections with incomplete headers, but this flow shows normal byte counts and duration, contradicting the attack pattern.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 confirms that SF is a valid and expected state in TCP connections, and that UDP lacks state, reinforcing that SF in TCP is benign.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set is ['benign'], but no attack class is ruled out by the model. However, the scores for bruteforce and web are extremely low (8.523e-07 and 2.321e-07), indicating negligible likelihood.",
+  "The flow record is a single instance; a single benign flow does not prove the absence of attacks in the broader context, but no evidence supports an attack in this case."
+ ],
+ "recommended_response": "No action required. The flow is consistent with normal HTTP traffic and no attack indicators are present.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 228.235,
+  "joules": 5650.049,
+  "net_joules": 4995.738,
+  "input_tokens": 17983,
+  "output_tokens": 1497,
+  "llm_calls": 10,
+  "tool_calls": 6,
+  "tool_seconds": 0.07,
+  "llm_seconds": 227.608,
+  "peak_rss_mb": 5285.8
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "case_id": "case24",
+ "record_id": "r1408596",
+ "investigation_id": "case24-lean-20261218T230719",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS over UDP connection with conn_state=SF is a normal, expected behavior for DNS queries. Zeek documentation confirms that SF is the standard state for both TCP and UDP DNS connections, and that UDP has no concept of state, so SF reflects a normal establishment and termination. This behavior is consistent with benign service operation."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS, which is a standard benign service, as confirmed by OBS1 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is normal for DNS over UDP, as documented in KB5 and confirmed by KB4.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.41, but includes 'benign' in its conformal set (DET2), indicating uncertainty and the possibility of benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation supports benign with strong contributions from service=dns (+1.139), dst_port=53 (+0.5354), and http_status_error=0 (+0.5491), indicating that the model attributes the benign classification to expected DNS behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a benign class in the conformal set (DET2) and the strong SHAP support for benign features (SHAP3) contradicts the model's prediction of 'dos' as the primary class, suggesting the model may be overfit or misaligned with this flow.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's prediction of 'dos' is not supported by the observed values or the model explanation, and the benign interpretation is consistent with known DNS behavior (KB4, KB5).",
+   "evidence": [
+    "DET2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign' and 'bruteforce', which introduces ambiguity. Without further evidence of abnormal behavior (e.g., repeated queries, high packet rate, or port scanning), the presence of 'bruteforce' in the conformal set cannot be validated.",
+  "The flow record is a single connection with minimal traffic (duration=0.00254, src_pkts=1, dst_pkts=1), which is typical for DNS queries and does not indicate an attack pattern.",
+  "The model's prediction of 'dos' is not supported by the observed features or the SHAP explanation, which points to benign DNS activity as the primary driver."
+ ],
+ "recommended_response": "The flow is benign. The observed DNS query with conn_state=SF is standard and expected. The model's prediction of 'dos' is not justified by the data or the SHAP explanation. A human review is recommended to confirm that no other flows in the dataset show anomalous behavior.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 144.848,
+  "joules": 3590.568,
+  "net_joules": 3141.144,
+  "input_tokens": 9122,
+  "output_tokens": 1045,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.06,
+  "llm_seconds": 144.438,
+  "peak_rss_mb": 8029.4
+ }
+}

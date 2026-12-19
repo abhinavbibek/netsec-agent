@@ -1,0 +1,85 @@
+{
+ "case_id": "case10",
+ "record_id": "r0441690",
+ "investigation_id": "case10-base-20261218T210545",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state value 'SF' in OBS1 corresponds to 'Normal establishment and termination' as defined in KB4 and KB5. This is a standard behavior for legitimate SSL/TLS connections, such as those used by web services. The presence of SSL service and a normal connection state, with no errors or anomalies, aligns with benign traffic patterns. KB5 explicitly states that in UDP contexts, SF means 'normal establishment and termination', reinforcing that this is not an attack signature."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits typical benign behavior in all observed features, with all values within the benign percentile ranges defined in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with a score of 0.8913, and the conformal set contains only 'bruteforce' (DET2), indicating high confidence in this classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contributions show that features such as 'service: ssl', 'duration', and 'src_bpp' support the 'bruteforce' prediction, but these are also common in normal SSL traffic as per KB4 and KB5.",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek documentation in KB4 and KB5 confirms that 'conn_state SF' indicates a normal, established connection, which is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The model's prediction of 'bruteforce' is contradicted by the observed connection state and traffic pattern, which are consistent with normal SSL communication as defined in KB6.",
+   "evidence": [
+    "SHAP3",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'bruteforce' is based on feature contributions that are also common in benign SSL traffic, and the SHAP values do not indicate real-world attack behavior.",
+  "The detector's conformal set contains only 'bruteforce', yet the observed connection state (SF) and service (ssl) are standard for benign connections as per KB4 and KB5.",
+  "No error or anomaly is observed in the http_status_error (value 0) or other indicators of attack, which are within benign bounds (OBS1)."
+ ],
+ "recommended_response": "The flow appears to be a legitimate SSL connection with normal establishment and termination (conn_state SF), as documented in KB4 and KB5. The model's prediction of 'bruteforce' is not supported by real-world traffic behavior and is contradicted by the Zeek documentation. Therefore, the case cannot be confidently classified as an attack. A human review is required to validate whether the model is misclassifying benign traffic or if there is an underlying anomaly not captured in the current features.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 286.602,
+  "joules": 7093.11,
+  "net_joules": 6203.862,
+  "input_tokens": 14724,
+  "output_tokens": 1091,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.069,
+  "llm_seconds": 286.195,
+  "peak_rss_mb": 5642.0
+ }
+}

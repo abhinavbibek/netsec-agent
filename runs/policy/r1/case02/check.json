@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case02-policy-20261219T154424",
+ "case_id": "case02",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The flow is classified as benign by the detector with high confidence.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed traffic is DNS over UDP on port 53 with conn_state=SF, which is a standard benign pattern for DNS operations.",
+   "evidence": [
+    "OBS2",
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong positive contributions from benign features such as service=dns, dst_port=53, and normal byte/duration values, with no opposing features indicating an attack.",
+   "evidence": [
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is consistent with normal TCP/UDP establishment and termination, as defined in Zeek documentation, and does not indicate an anomalous or attack-related state.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of DNS over UDP on port 53 is a known benign service, as specified in RFC 6762 for mDNS queries, and is common in local network environments.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow uses DNS over UDP on port 53, which is consistent with Multicast DNS (mDNS) as defined in RFC 6762 for names ending in '.local'. This is a benign service, and such queries are common in local network environments, suggesting the flow could be part of normal device discovery rather than an attack.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

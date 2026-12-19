@@ -1,0 +1,92 @@
+{
+ "case_id": "fresh15",
+ "record_id": "r0666771",
+ "investigation_id": "fresh15-lean-20261219T143635",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "explanation": "The connection state SF and HTTP status error=1 may reflect a benign DNS query, as DNS over UDP uses SF state and does not involve HTTP. KB5 notes that UDP has no concept of state, and SF is used in TCP contexts only, suggesting this flow might be a DNS lookup rather than a web attack."
+  },
+  {
+   "evidence": [
+    "SHAP3",
+    "KB6"
+   ],
+   "explanation": "The SHAP contribution of +5.04 for http_status_error=1 is strong, and KB6 describes Slowloris as using incomplete HTTP requests to exhaust server resources. This suggests a web attack, but only if the requests are incomplete and persistent\u2014this flow does not show such behavior, and the observed values are not sufficient to confirm the attack technique."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behavior shows an HTTP status error of 1, which is above the benign p95 (median 0.0), and is a key indicator of web attack activity.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the class 'web' with a score of 1.0, and the conformal set contains only 'web', indicating a strong prediction of a web attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP values show that http_status_error=1 contributes +5.04 to the web class, which is the largest contribution, indicating it is a primary driver of the prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state SF is consistent with normal TCP connection behavior and is not indicative of an attack, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of an HTTP status error in a TCP flow with service=http may suggest a web attack, such as Slowloris, as described in KB6, but only if incomplete requests are sent\u2014this flow does not show such behavior.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow does not contain any observed incomplete HTTP headers or sustained connection attempts, which are hallmarks of Slowloris or similar attacks. Without such features, the SHAP contribution of http_status_error=1 may not reflect an attack but a benign error (e.g., server misconfiguration).",
+  "The model's prediction of 'web' is based on a single feature (http_status_error), and the benign class has a very low score (1.553e-07), but no other features show strong deviation from benign behavior (e.g., duration, bytes, packets).",
+  "KB5 clarifies that UDP has no state concept, and SF is a TCP-specific state, so the presence of SF in a TCP flow is normal, but does not rule out a web service interaction being attacked."
+ ],
+ "recommended_response": "The flow shows signs of a web attack due to an HTTP status error, but the evidence is insufficient to confirm the attack technique (e.g., Slowloris). The benign alternative\u2014such as a DNS lookup\u2014is plausible given the service and state. A human review is required to verify whether the error is due to a legitimate service interaction or an actual attack.",
+ "severity": "low",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 160.106,
+  "joules": 3970.167,
+  "net_joules": 3618.762,
+  "input_tokens": 9416,
+  "output_tokens": 1144,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.076,
+  "llm_seconds": 159.662,
+  "peak_rss_mb": 6310.1
+ }
+}

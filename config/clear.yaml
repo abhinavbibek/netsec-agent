@@ -1,0 +1,13 @@
+name: clear
+model: qwen3:4b-instruct-2507-q4_K_M
+options: {temperature: 0, seed: 42, num_ctx: 8192, num_thread: 8}
+think: false
+keep_alive: 30m
+max_tool_calls: 10
+max_tokens: 40000      # prompt + output tokens over the whole investigation
+max_seconds: 600
+max_nudges: 2
+compact: true          # short evidence cards instead of full json
+kb_k: 2
+shap_k: 5
+clear: true            # tools say what codes and scores mean; knowledge passages for the other protocol get a note

@@ -1,0 +1,86 @@
+{
+ "case_id": "fresh12",
+ "record_id": "r1722782",
+ "investigation_id": "fresh12-lean-20261219T141952",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state SF and history DTadtfFRRR, as documented in KB4 and KB5, indicate a normal DNS connection. The history field shows a sequence of events consistent with a standard DNS query and response, with upper-case letters indicating originator actions. This is a benign service flow, not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is SF, which corresponds to a normal establishment and termination of a TCP connection, as defined in KB5. This is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with a score of 0.9637, but this is based on features such as duration=204.9 and src_bpp=40.56, which are atypical for web traffic. SHAP3 shows that duration and src_bpp contribute positively to the prediction, yet these values are below the benign median and p05, respectively, indicating a deviation from typical web traffic patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The high duration (204.9 seconds) and low src_bpp (40.56) are inconsistent with typical web traffic, which usually has shorter durations and higher byte per packet rates. This suggests the flow may be a benign DNS query, as supported by KB4, which identifies DNS over UDP using port 53 on 192.168.4.1.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'web' is not supported by the actual traffic pattern. The feature contributions in SHAP3 show that duration and src_bpp are positively weighted, yet these values are outside the benign reference range, indicating a misalignment between model training data and real-world behavior.",
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a DNS connection with conn_state=SF and history=DTadtfFRRR, as described in KB4 and KB5, confirms that this is a standard DNS interaction, which is a benign service flow. This interpretation is consistent with the observed values and contradicts the model's web classification.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is based on features that are not typical of web traffic, such as low src_bpp and high duration. These features may be misaligned with the training data, leading to a false positive in the web classification.",
+  "The detector's conformal set contains only 'web', and no other classes are considered, which limits the ability to rule out other benign services like DNS. Without explicit labeling of DNS in the training data, the model may misclassify such flows."
+ ],
+ "recommended_response": "The flow is benign, as it matches known DNS traffic patterns with a normal connection state and history. The model's prediction of 'web' is not justified by the observed values and is contradicted by Zeek documentation.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 156.399,
+  "joules": 3875.414,
+  "net_joules": 3484.106,
+  "input_tokens": 9503,
+  "output_tokens": 1088,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.06,
+  "llm_seconds": 155.967,
+  "peak_rss_mb": 6553.3
+ }
+}

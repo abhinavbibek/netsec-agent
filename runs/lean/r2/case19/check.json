@@ -1,0 +1,100 @@
+{
+ "investigation_id": "case19-lean-20261219T023840",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 17,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS over UDP, which is a standard benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state SF is normal for UDP DNS traffic and indicates a legitimate, established connection.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction includes benign and bruteforce, but the SHAP analysis shows no significant contribution from features associated with bruteforce attacks.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The presence of a benign reference in the model's conformal set and the absence of attack-related features in SHAP support the benign interpretation.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The lack of any attack-related features in the SHAP contributions, combined with standard DNS behavior, supports that this flow is not an attack.",
+   "evidence": [
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's low score for bruteforce (0.1752) and the absence of any features like high packet counts or repeated queries indicate no brute-force attempt.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS service over UDP with conn_state=SF is consistent with normal DNS operations. KB4 confirms DNS over UDP on port 53, and KB5 explains that SF is a normal state for UDP connections, indicating a legitimate, non-attack flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts benign with a score of 0.3404, and bruteforce with 0.1752, but SHAP contributions show no significant support for bruteforce features. The highest SHAP values (src_bpp=81.0, service=dns) are consistent with normal DNS traffic, not brute-force attempts.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,69 @@
+{
+ "investigation_id": "case21-lean-20261218T235949",
+ "case_id": "case21",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 8,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows typical DNS query behavior with short duration and normal packet counts.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model cannot rule out bruteforce due to the conformal set including both benign and bruteforce.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows positive contributions from dns and src_bpp, which are consistent with normal DNS traffic but do not indicate an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow is a DNS query with very short duration and typical benign characteristics. The service=dns and conn_state=SF are common in normal operations. The SHAP contributions show positive values for dns and src_bpp, which are consistent with normal DNS traffic. The model's inclusion of 'bruteforce' in the conformal set suggests uncertainty, but the observed values do not indicate abnormal activity. This supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The absence of HTTP errors or abnormal packet counts supports benign behavior. The model assigns moderate scores to all classes, with no clear dominance. The SHAP values for http_status_error and src_pkts are consistent with normal traffic. However, the presence of bruteforce in the conformal set indicates a model-level uncertainty, which may reflect a false positive or a legitimate attack that is not captured by current features.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,81 @@
+{
+ "case_id": "fresh02",
+ "record_id": "r1580825",
+ "investigation_id": "fresh02-lean-20261219T131953",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB5"
+   ],
+   "explanation": "The observed connection state S1 and service=ssl are consistent with normal SSL/TLS handshakes. SHAP3 shows a strong contribution from dst_bpp and byte_ratio, which are elevated above benign thresholds, but KB5 explains that Slowloris attacks use incomplete HTTP requests and establish multiple connections, which would not show in SSL service or conn_state=S1. Thus, elevated byte ratios may reflect normal traffic, not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The connection state is S1, which indicates a normal established connection, not terminated, as defined in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.9772, and the conformal set contains only benign, indicating high confidence in the benign classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP3 shows that dst_bpp=1209.0 and byte_ratio=101.0 contribute positively to the benign prediction, with values above benign thresholds, but these are consistent with normal SSL traffic rather than an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "KB5 describes Slowloris as an attack that establishes connections with incomplete HTTP requests, which would not manifest as S1 or high byte ratios in SSL traffic, thus ruling out a DoS or probing attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The absence of http_status_error=0 and no signs of probing or brute-force attempts aligns with benign service behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only benign, but SHAP3 shows elevated byte_ratio and dst_bpp, which could be signs of abnormal traffic. However, KB5 provides a mechanism for such values in normal SSL traffic, reducing the likelihood of an attack.",
+  "No evidence of probing, brute-force, or DoS patterns is present in the observations or model outputs. The absence of error codes or high packet ratios in a suspicious context is consistent with benign behavior."
+ ],
+ "recommended_response": "No action required. The flow record shows normal SSL traffic with established connections and no signs of attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 127.73,
+  "joules": 3106.4,
+  "net_joules": 2733.616,
+  "input_tokens": 9049,
+  "output_tokens": 862,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.063,
+  "llm_seconds": 127.264,
+  "peak_rss_mb": 5308.3
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "case_id": "fresh08",
+ "record_id": "r0516641",
+ "investigation_id": "fresh08-policy-20261219T135611",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state is recorded as 'SF' (established and terminated), which is consistent with a normal TCP handshake. DNS over UDP on port 53 is a benign service, and the protocol-level state history (e.g., 's', 'h', 'a', 'f') indicates a standard connection lifecycle. This suggests the flow may represent a legitimate DNS query rather than a probing attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a probe attack with high confidence.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model attributes strong positive contributions to the probe class from short duration (2e-06), low src_bpp (44.0), and low src_ip_bytes (88), which are consistent with probing behavior.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed duration (2e-06) is below the benign p05 (median 16.52, percentile 0.0), and src_bpp (44.0) is below the benign p05 (median 150.0, percentile 2.0), indicating atypical behavior consistent with probing.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 904 is within the benign share, which does not contradict the probe classification, as such ports can be used in reconnaissance.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The Zeek connection state 'SF' indicates a normal TCP handshake and termination, which is consistent with a legitimate connection, not a probing attack.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "DNS over UDP on port 53 is a benign service, and the protocol-level state history (e.g., 's', 'h', 'a', 'f') indicates a standard connection lifecycle, suggesting the flow may represent a legitimate DNS query.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The connection state 'SF' and protocol-level history suggest a legitimate DNS query, which contradicts the probe classification in terms of protocol-level behavior. The observed values (duration, src_bpp) are atypical, but the benign reference for these features is not clearly defined in the context of DNS traffic.",
+  "The detector's conformal set is single-class ('probe'), yet the observed connection state and protocol-level history align with benign DNS traffic, creating a conflict between model prediction and protocol-level semantics."
+ ],
+ "recommended_response": "Monitor for additional flows from this source or destination that exhibit similar patterns. Investigate whether the port 904 is being used for DNS or other services. Consider whether the flow is part of a legitimate service or a reconnaissance attempt.",
+ "severity": "medium",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 153.746,
+  "joules": 3811.698,
+  "net_joules": 3448.607,
+  "input_tokens": 10203,
+  "output_tokens": 1047,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.063,
+  "llm_seconds": 153.291,
+  "peak_rss_mb": 6102.0
+ }
+}

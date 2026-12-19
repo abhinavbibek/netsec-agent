@@ -1,0 +1,66 @@
+{
+ "investigation_id": "case01-lean-20261218T231001",
+ "case_id": "case01",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 5,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 5,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour matches known benign HTTP traffic patterns.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with full confidence and excludes all attack classes.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation supports benign through high contributions from HTTP-related features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values for service, connection state, and destination port are all consistent with normal HTTP traffic, which is a benign service. The high benign share (0.844 for conn_state) suggests the flow is part of legitimate, expected traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector assigns a score of 1.0 to benign and negligible scores to attack classes (bruteforce and web), with no other class in the conformal set. This indicates the model is confident in the benign classification and does not detect any attack signature.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

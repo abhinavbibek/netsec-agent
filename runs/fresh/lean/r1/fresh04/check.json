@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh04-lean-20261219T133008",
+ "case_id": "fresh04",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTO (OBS1), which is a normal termination event in TCP connections, as documented in Zeek's conn_state values (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 22 (OBS1) is a standard SSH service port, and its use in a TCP connection is benign, as confirmed by Zeek documentation (KB5).",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a 'dos' class (DET2) with a score of 1.0, but the benign class score is extremely low (1.261e-05), indicating a strong model bias toward attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for the benign class shows that duration (0.002995) and src_pkts (6) contribute positively, while src_bpp (40.0) contributes negatively, indicating that the model may be overemphasizing low bandwidth as a sign of attack, which is not consistent with normal SSH termination behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is not supported by the observed values, which align with normal service behavior, and the benign explanation is consistent with Zeek's documentation on SSH and connection states (KB4, KB5).",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state RSTO and destination port 22 are consistent with normal SSH service termination. Zeek documentation (KB4) states that RSTO occurs during connection attempts with no reply, and KB5 clarifies that port 22 is typically used for SSH, which is a benign service. The low src_bpp and short duration are within normal ranges for such service interactions, suggesting this flow is a legitimate termination rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "case05-base-20261218T202624",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits a connection state of RSTO, which is defined in Zeek documentation as 'connection established, originator aborted (sent a RST)', and is a known indicator in attack traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.991 and a conformal set of ['dos'], indicating high confidence in this classification with 98% coverage, and no other classes are considered.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [98.0]"
+   ]
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that 'conn_state' RSTO contributes positively (1.728) to the 'dos' prediction, while 'src_bpp' (46.0) and 'src_pkts' (4) contribute negatively (-0.5233 and -0.1966), indicating that the model sees this as a weak attack pattern with conflicting features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow has minimal data (src_bytes=0.0, dst_bytes=0.0, duration=0.5481), which is below the benign median (16.52 seconds) and within benign percentiles, suggesting a short-lived, possibly benign interaction.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The history field 'ShR' contains a SYN, ACK, and RST, which is consistent with a normal TCP handshake followed by a reset, a behavior that can occur in benign applications such as closing a browser tab or a short-lived service interaction.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of data transfer (src_bytes=0, dst_bytes=0) and the low packet counts (src_pkts=4, dst_pkts=2) are typical of benign interactions, such as a client-initiated connection that quickly terminates.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is supported by the presence of RSTO and pkt_ratio=0.5, which are both positively weighted in the SHAP contributions, but contradicted by low src_bpp and src_pkts, which are within benign ranges.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state value 'RSTO' (originator aborted connection) and history field 'ShR' indicate a connection that was established and then terminated by the originator. This is a common benign behavior in normal TCP sessions, especially when a client closes a connection after a brief exchange. The Zeek documentation (KB4) confirms that RSTO is a valid state, and the history field 'ShR' (SYN, ACK, RST) reflects a handshake followed by a reset, which can occur in normal application behavior, such as closing a browser tab or a short-lived service interaction. This suggests the flow may be benign, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

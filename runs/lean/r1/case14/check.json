@@ -1,0 +1,89 @@
+{
+ "investigation_id": "case14-lean-20261218T214041",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 (median 0.0), indicating abnormal behavior.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a web attack with a score of 1.0 for web and negligible scores for benign (2.309e-05) and dos (3.378e-06), placing the predicted class in the web category.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that the HTTP status error (value 1) contributes +5.136 to the web attack prediction, which is the strongest feature, followed by files_total_bytes and src_bpp, indicating a high volume of file transfer consistent with web interaction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek conn_state=SF indicates a normal TCP connection establishment and termination, which is consistent with benign traffic but may also be part of a web attack like Slowloris, where incomplete requests are sent to exhaust server resources.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 describes Slowloris as an attack that establishes multiple connections and sends incomplete HTTP headers, which matches the observed HTTP status error and high file transfer, suggesting a potential web attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 clarifies that UDP has no concept of state, and DNS over UDP uses port 53, which may explain why a connection with SF state could be benign DNS traffic, but the presence of HTTP status error and port 80 suggests a web service is involved.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [80.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and http_status_error=1 could reflect a benign service such as DNS over UDP, where the connection is established and terminated normally. KB4 explains that SF indicates normal establishment and termination, and KB5 notes that UDP has no state concept, which may be consistent with DNS traffic. This suggests the flow might be a legitimate DNS query rather than a web attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

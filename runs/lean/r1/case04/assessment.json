@@ -1,0 +1,81 @@
+{
+ "case_id": "case04",
+ "record_id": "r0963527",
+ "investigation_id": "case04-lean-20261218T202355",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and destination port 123 (NTP) may indicate a legitimate service interaction, such as a client attempting to synchronize time with an NTP server. Zeek documentation confirms that conn_state=REJ is a rejected connection, and port 123 is typically used for NTP, which is a benign service. This suggests the flow could be a normal, albeit unusual, interaction with a time synchronization service."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is REJ, which is not typical for a benign flow and is strongly associated with a rejected connection, as documented in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 123 is used for NTP, a common service, but its use in a short-lived, rejected TCP connection is atypical and may indicate an attack targeting time synchronization services, as noted in KB5.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 1.0, and the benign class score is 1.766e-06, indicating a strong classification toward a denial-of-service attack, as shown in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that conn_state=REJ and short duration (4.4e-05) contribute negatively to the benign class, indicating these features are strong indicators of an attack, as shown in SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack is interpreted as a DoS, consistent with the mechanism of Slowloris or similar attacks that establish many short-lived connections to exhaust resources, as described in KB6.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow has zero bytes sent (src_bytes=0.0, dst_bytes=0.0), which may indicate a one-way or incomplete connection, but this does not confirm the attack vector or intent. This could be a benign service interaction with minimal data exchange.",
+  "The detector's conformal set contains only 'dos', but the observed features (e.g., REJ, port 123) are not uniquely tied to DoS; they could also be part of a legitimate NTP client interaction, as per KB4 and KB5."
+ ],
+ "recommended_response": "Monitor for additional flows with similar patterns, especially to port 123, and investigate whether the edge server is receiving NTP requests from multiple clients. If such patterns persist, escalate to a full DoS incident response.",
+ "severity": "medium",
+ "suspected_class": "dos",
+ "usage": {
+  "seconds": 147.272,
+  "joules": 3650.425,
+  "net_joules": 3193.478,
+  "input_tokens": 9476,
+  "output_tokens": 1015,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.069,
+  "llm_seconds": 146.852,
+  "peak_rss_mb": 8992.5
+ }
+}

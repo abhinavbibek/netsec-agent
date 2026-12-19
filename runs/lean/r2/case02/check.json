@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case02-lean-20261219T002620",
+ "case_id": "case02",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, which is a benign background service commonly used for domain name resolution.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state SF is consistent with normal, established TCP connections and is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts benign with a score of 1.0 and no other classes in the conformal set, indicating no attack likelihood.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows strong positive contributions from service=dns and src_bpp, supporting the benign classification.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any attack indicators (e.g., high packet rate, error codes, or unusual port usage) aligns with benign traffic patterns.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS traffic on port 53 with conn_state=SF is consistent with legitimate DNS queries. Zeek's documentation confirms that SF indicates normal establishment and termination of a TCP connection, and that UDP has no state, so SF in DNS context is a valid and expected behavior for DNS over UDP. This supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,68 @@
+{
+ "case_id": "case09",
+ "record_id": "r0499172",
+ "investigation_id": "case09-lean-20261218T232959",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: conn_state=REJ (benign share 0.00022)",
+    "OBS1: dst_port=8042 (benign share 0.0)"
+   ],
+   "explanation": "A connection with conn_state=REJ and dst_port=8042 is highly anomalous in benign traffic, as both are outside the benign distribution. This suggests the flow may be a legitimate service (e.g., a local debug port) rather than an attack, though such ports are uncommon in benign flows."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a rare connection state and port combination inconsistent with benign traffic.",
+   "evidence": [
+    "OBS1: conn_state=REJ (benign share 0.00022)",
+    "OBS1: dst_port=8042 (benign share 0.0)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model confidently predicts a probe attack with no benign possibility in its conformal set.",
+   "evidence": [
+    "DET2: predicted probe; scores probe 1.0, benign 1.377e-07; conformal set ['probe']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis confirms that duration, conn_state, and src_bpp are key drivers of the probe prediction.",
+   "evidence": [
+    "SHAP3: duration=9.2e-05 +3.868; conn_state=REJ +3.373; src_bpp=44.0 +1.664"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool was unavailable, so no knowledge passage supports or contradicts the interpretation of conn_state=REJ or dst_port=8042 in a benign context.",
+  "The flow has zero data transfer (src_bytes=0.0, dst_bytes=0.0), which is typical of probes but could also indicate a legitimate ephemeral connection.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Block the flow or log it for further inspection, as it matches a probe pattern with strong model and feature-level support.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 126.136,
+  "joules": 3131.811,
+  "net_joules": 2526.423,
+  "input_tokens": 8932,
+  "output_tokens": 922,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.067,
+  "llm_seconds": 125.7,
+  "peak_rss_mb": 3807.3
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "investigation_id": "fresh23-policy-20261219T153207",
+ "case_id": "fresh23",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions from service=dns and dst_port=5353, which are features of a benign service, not an attack.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed duration=0.000401 is below the benign p05 (2.8%) and median (16.52), but this is consistent with brief UDP DNS queries, not an attack.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The what-if test flips the prediction from bruteforce to benign when features are reset to benign median, indicating the observed values are not sufficient to confirm an attack.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Service=dns and dst_port=5353 are standard for mDNS, a benign local network service, as defined in KB4 and KB5.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "conn_state SF is normal for UDP DNS connections, as documented in KB6, and does not indicate an attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed service=dns and dst_port=5353 are consistent with Multicast DNS (mDNS), a benign service used for local network discovery. According to KB4, DNS over UDP on port 53 is standard, and KB5 specifies that port 5353 is used for mDNS queries for names ending in '.local.'; KB6 confirms that conn_state SF is normal for UDP DNS connections. These features are not indicative of an attack but of a legitimate service.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

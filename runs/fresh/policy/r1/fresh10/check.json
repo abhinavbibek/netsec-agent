@@ -1,0 +1,78 @@
+{
+ "investigation_id": "fresh10-policy-20261219T141002",
+ "case_id": "fresh10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a bruteforce attack with high confidence, as evidenced by DET1: bruteforce 1.0, benign 1.421e-05, dos 1.281e-05; conformal set ['bruteforce'].",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution shows a strong positive impact from service=ssh (+5.985) and dst_port=22 (+0.6477), which are key indicators of SSH brute-force attempts. The feature src_bpp=169.9 (+1.913) and duration=7.83 (+0.5377) are consistent with repeated login attempts, while files_total_bytes=0.0 (+0.3781) indicates no file transfer, typical of credential guessing.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values show service=ssh (benign share 2e-05), dst_port=22 (benign share 0.0), and conn_state=SF (benign share 0.844). The negligible benign share for dst_port=22 indicates it is atypical and consistent with an SSH attack, while the high benign share for conn_state=SF aligns with normal SSH session behavior.",
+   "evidence": [
+    "OBS9",
+    "KB3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack is interpreted as a brute-force attempt on SSH (port 22) based on MITRE ATT&CK T1110.001, which describes password guessing attacks using common credentials, and KB6 confirms that such attacks target SSH services.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The presence of a service=ssh and dst_port=22 with no HTTP status error (http_status_error=0) and no file transfer (files_total_bytes=0.0) is consistent with a login attempt rather than a data transfer or web service interaction.",
+   "evidence": [
+    "SHAP2",
+    "OBS9"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF is documented as normal for SSH sessions in Zeek, and UDP-based DNS connections also show SF. This suggests that the observed conn_state=SF is consistent with benign service behavior, such as DNS or SSH, and does not inherently indicate an attack. The absence of a payload or error in the flow may reflect a normal connection rather than an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

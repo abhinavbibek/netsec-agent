@@ -1,0 +1,71 @@
+{
+ "investigation_id": "case13-clear-20261219T213829",
+ "case_id": "case13",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state OTH (no SYN seen) is atypical for benign traffic, which occurs in only 1.5% of benign flows (OBS1).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with a score of 0.945 (DET2), and SHAP3 shows strong positive contributions from duration (212.0), src_bpp (60.22), dst_pkts (46), and conn_state=OTH, all of which support the web class.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The high duration (212.0) and sustained data flow (46 packets each way) are consistent with web attack patterns such as slowloris or HTTP flood, as defined in KB5 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The absence of any RST or FIN in the history (r_rst=0, r_data=1) suggests a connection that remains open and active, which is typical of sustained web attacks rather than benign service interactions.",
+   "evidence": [
+    "SHAP3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "conn_state=OTH with no SYN seen is atypical for benign traffic (1.5% of benign flows), and KB4 and KB5 define OTH as midstream traffic without handshake, which is inconsistent with normal service establishment. This suggests a non-standard connection, possibly due to a misbehaving client or benign service with abnormal behavior (e.g., a stale connection or misconfigured web server).",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

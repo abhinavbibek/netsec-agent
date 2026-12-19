@@ -1,0 +1,180 @@
+{
+ "OBS1": {
+  "tool": "inspect_traffic",
+  "call_id": "C3",
+  "data": {
+   "record_id": "r1694308",
+   "observations": [
+    {
+     "feature": "proto",
+     "value": "tcp",
+     "benign_share": 0.76,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "service",
+     "value": "dns",
+     "benign_share": 0.216,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "benign_share": 0.844,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "history",
+     "value": "ShADTadtFf"
+    },
+    {
+     "feature": "dst_port",
+     "value": "53",
+     "benign_share": 0.207,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "duration",
+     "value": 0.1171,
+     "benign_median": 16.52,
+     "benign_p05": 0.002365,
+     "benign_p95": 160.0,
+     "benign_percentile": 20.7,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 53.0,
+     "benign_median": 3957.0,
+     "benign_p05": 0.0,
+     "benign_p95": 45000.0,
+     "benign_percentile": 19.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 327.0,
+     "benign_median": 8356.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7642000.0,
+     "benign_percentile": 29.1,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 12,
+     "benign_median": 42.0,
+     "benign_p05": 1.0,
+     "benign_p95": 2956.0,
+     "benign_percentile": 38.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 10,
+     "benign_median": 46.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7254.0,
+     "benign_percentile": 37.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 50.83,
+     "benign_median": 150.0,
+     "benign_p05": 48.17,
+     "benign_p95": 368.8,
+     "benign_percentile": 8.7,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 0.8333,
+     "benign_median": 1.455,
+     "benign_p05": 0.0,
+     "benign_p95": 3.149,
+     "benign_percentile": 19.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 99.0,
+     "flag": "within benign p05-p95"
+    }
+   ],
+   "evidence_id": "OBS1"
+  }
+ },
+ "DET2": {
+  "tool": "run_detector",
+  "call_id": "C5",
+  "data": {
+   "record_id": "r1694308",
+   "model_id": "lgbm-5c-c170d7ef",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 1.0,
+    "bruteforce": 5.047e-07,
+    "dos": 1.461e-05,
+    "probe": 6.583e-06,
+    "web": 1.796e-07
+   },
+   "conformal_set": [
+    "benign"
+   ],
+   "conformal_alpha": 0.02,
+   "ambiguous": false,
+   "evidence_id": "DET2"
+  }
+ },
+ "SHAP3": {
+  "tool": "explain_prediction",
+  "call_id": "C7",
+  "data": {
+   "record_id": "r1694308",
+   "target_class": "benign",
+   "method": "TreeSHAP (lightgbm pred_contrib)",
+   "output_scale": "raw multiclass log-odds (softmax margin) for target_class",
+   "base_value": -5.987,
+   "raw_score": 5.164,
+   "predicted_class": "benign",
+   "contributions": [
+    {
+     "feature": "src_bpp",
+     "value": 50.83,
+     "shap": 1.848,
+     "effect": "supports"
+    },
+    {
+     "feature": "service",
+     "value": "dns",
+     "shap": 1.79,
+     "effect": "supports"
+    },
+    {
+     "feature": "byte_ratio",
+     "value": 6.056,
+     "shap": 1.233,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_bpp",
+     "value": 107.8,
+     "shap": 0.9122,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 53,
+     "shap": 0.8347,
+     "effect": "supports"
+    }
+   ],
+   "evidence_id": "SHAP3"
+  }
+ }
+}

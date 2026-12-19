@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case03-lean-20261218T201651",
+ "case_id": "case03",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS over UDP, which is a standard, benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state SF indicates a normal establishment and termination, consistent with benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts benign with a score of 0.9934, and the conformal set contains only benign, indicating no attack is likely.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that service=dns and dst_port=53 are strong contributors to the benign prediction, supporting the benign interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Background services like DNS are common and expected in network traffic, and their presence does not imply an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS UDP connection with conn_state=SF and dst_port=53 is consistent with normal DNS traffic. Zeek's documentation confirms that SF is a normal establishment and termination state for UDP connections, and DNS over UDP is a standard, benign service. This indicates the flow is part of routine network operations, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

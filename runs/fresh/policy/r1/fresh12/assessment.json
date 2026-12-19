@@ -1,0 +1,81 @@
+{
+ "case_id": "fresh12",
+ "record_id": "r1722782",
+ "investigation_id": "fresh12-policy-20261219T142230",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "OBS6"
+   ],
+   "explanation": "The model predicts 'web' with high confidence (0.9637), and SHAP contributions show positive values for duration (204.9), src_bpp (40.56), and conn_state=SF. However, src_bpp is below the benign p05 (median 150.0, pct 1.1), and o_rst=3 is above the benign p95 (median 0.0, pct 100.0). These values are outliers but consistent with DNS traffic, which typically has low byte counts and high packet ratios. KB4 explains that UDP DNS uses port 53 and has no TCP state, so conn_state=SF is normal for such flows. Thus, the observed values are not contradictory to benign behavior."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts 'web' with high confidence (0.9637), and the model's prediction is supported by SHAP contributions showing positive values for duration (204.9), src_bpp (40.56), and conn_state=SF.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed values show duration (204.9) above the benign p95 (median 16.52, pct 95.6), src_bpp (40.56) below the benign p05 (median 150.0, pct 1.1), and o_rst=3 above the benign p95 (median 0.0, pct 100.0), which are outliers but consistent with DNS traffic patterns.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "KB4 confirms that DNS over UDP on port 53 uses conn_state=SF, which is normal for such connections, and that UDP has no concept of state, leaving it to higher-level protocols. This explains why conn_state=SF is benign in this context.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB3 defines conn_state=SF as normal establishment and termination, which is consistent with benign service behavior, and differentiates it from S1 by the presence of byte counts in the summary.",
+   "evidence": [
+    "KB3"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB5 provides the full state history letter mapping, confirming that r_rst=0 and o_rst=3 are consistent with normal packet types (r: RST, o: RST), and that o_rst=3 may reflect a small number of reset packets in a DNS exchange, which is plausible.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The observed src_bpp (40.56) is below the benign p05, which may suggest low data volume, but this is typical for DNS queries and not indicative of an attack. Without a full traffic stream or deeper protocol analysis, the low byte count could be misinterpreted, though KB4 and KB5 support its benign interpretation.",
+  "The detector's conformal set is single-class ['web'], and no observation contradicts the benign nature of the connection state or service. However, the high duration and elevated o_rst may be interpreted as suspicious by some heuristics, though KB4 and KB5 explain these as normal for DNS."
+ ],
+ "recommended_response": "No action required. This flow is consistent with benign DNS traffic on port 53, as confirmed by Zeek documentation and observed values.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 203.218,
+  "joules": 5012.084,
+  "net_joules": 4503.634,
+  "input_tokens": 12609,
+  "output_tokens": 1341,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.073,
+  "llm_seconds": 202.728,
+  "peak_rss_mb": 6904.6
+ }
+}

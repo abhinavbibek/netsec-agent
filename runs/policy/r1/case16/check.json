@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case16-policy-20261219T162811",
+ "case_id": "case16",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a dos attack with a score of 0.6814, and a conformal set of ['benign', 'dos'], indicating uncertainty.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model attributes a strong positive contribution to dos via conn_state=RSTO (+1.544), which is a known TCP state in DoS attacks, but also shows a negative contribution from duration (-1.118) and src_bpp (-0.632).",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "When features are reset to benign medians, the dos score increases to 0.9983, indicating the prediction is robust and not easily overturned by benign-like values.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed src_bpp=46.0 is below the benign p05 (median 150.0) and is in the 2.8 percentile of benign flows, suggesting anomalous behavior, but this is not sufficient to confirm an attack.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state RSTO occurs in only 2.39% of benign flows, indicating it is rare in normal traffic, but KB6 clarifies that UDP has no TCP state, and port 443 is HTTPS, not DNS, so this state is not a sign of a benign service.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow has duration=0.1874, src_bytes=0.0, dst_bytes=0.0, src_pkts=4, dst_pkts=2, and dst_port=443. These values are within normal ranges, and the connection state RSTO occurs in only 2.39% of benign flows. The service on port 443 is HTTPS, a common benign service. KB6 notes that DNS over UDP uses no TCP state, but port 443 is not DNS. This suggests the flow may be a legitimate, minimal HTTPS connection terminated early, possibly due to a client-side timeout or misconfiguration, not an attack.",
+   "evidence": [
+    "OBS7",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

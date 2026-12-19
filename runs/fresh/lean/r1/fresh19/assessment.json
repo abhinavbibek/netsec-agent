@@ -1,0 +1,78 @@
+{
+ "case_id": "fresh19",
+ "record_id": "r0996727",
+ "investigation_id": "fresh19-lean-20261219T150257",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "SHAP6"
+   ],
+   "explanation": "The flow shows a TCP connection with dst_port=8080, conn_state=SF, and duration below benign p05. While the model assigns significant SHAP contributions to bruteforce (e.g., src_bpp=79.09 +1.245, dst_port=8080 +1.022), these features are not typical of brute-force attacks. SHAP3 shows strong support for benign (e.g., src_bpp=79.09 +0.5296), and the absence of http_status_error=0 (normal) and low duration (0.000467) contradicts attack patterns. KB4 and KB5 confirm that conn_state=SF with dst_port=8080 is consistent with a normal service, such as a local application, not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behavior shows a benign connection with dst_port=8080 and conn_state=SF, which is consistent with a normal service flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.3522 and includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP3 shows strong support for benign, with contributions from src_bpp, dst_port, and conn_state=SF, while SHAP6 shows higher contributions for bruteforce, but these are inconsistent with attack patterns.",
+   "evidence": [
+    "SHAP3",
+    "SHAP6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge confirms that conn_state=SF with dst_port=8080 is consistent with a normal service, such as a local application, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty despite the observed features being benign.",
+  "The model's SHAP contribution for bruteforce is higher than for benign, but this does not reflect real-world attack behavior, as features like src_bpp and byte_ratio are not typical of brute-force attacks."
+ ],
+ "recommended_response": "No action required. The flow is benign and consistent with normal service behavior on a local or internal port.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 184.085,
+  "joules": 4553.056,
+  "net_joules": 4126.093,
+  "input_tokens": 13727,
+  "output_tokens": 1080,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.13,
+  "llm_seconds": 183.465,
+  "peak_rss_mb": 4632.8
+ }
+}

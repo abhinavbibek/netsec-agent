@@ -1,0 +1,83 @@
+{
+ "case_id": "case12",
+ "record_id": "r1722260",
+ "investigation_id": "case12-policy-20261219T161713",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "OBS6"
+   ],
+   "explanation": "The model predicts 'web' with a score of 0.9981, supported by SHAP contributions such as src_bpp=255.4 (+2.964), r_data=1 (+1.191), and is_GET_mthd=1 (+1.189). All observed values in OBS6 are within normal ranges for benign HTTP traffic, indicating a legitimate web request. This suggests the flow is a standard HTTP GET request with no signs of attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow is classified as benign based on the detector's single-class conformal set ['web'] and all observed feature values being normal.",
+   "evidence": [
+    "DET1",
+    "OBS6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows strong support for the 'web' class through features like src_bpp=255.4, r_data=1, and is_GET_mthd=1, all of which are typical of benign HTTP traffic.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state is consistent with established HTTP communication, as documented in KB3 and KB5, where conn_state S1 (or SF) indicates a normal TCP connection with no termination or reset, which is expected in legitimate web traffic.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The absence of any anomalous values\u2014such as high error rates, large data transfers, or abnormal packet ratios\u2014supports the benign interpretation, as all values in OBS6 are labeled 'normal'.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The presence of a GET method and HTTP status error=0 indicates a successful, standard web request, which is consistent with benign activity and not indicative of probing or brute-force attempts.",
+   "evidence": [
+    "SHAP2",
+    "OBS6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction is based on a single flow, and while all features are normal, a single flow cannot rule out the possibility of a targeted attack in a broader context.",
+  "The connection state (S1/SF) is consistent with benign traffic, but UDP-based services like DNS (KB5) may also use similar states, so the protocol context must be considered in broader network analysis."
+ ],
+ "recommended_response": "No action required. This flow represents a legitimate, benign web request with no signs of attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 138.91,
+  "joules": 3445.575,
+  "net_joules": 3140.936,
+  "input_tokens": 10135,
+  "output_tokens": 950,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.067,
+  "llm_seconds": 138.473,
+  "peak_rss_mb": 6801.1
+ }
+}

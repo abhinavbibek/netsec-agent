@@ -1,0 +1,81 @@
+{
+ "case_id": "case02",
+ "record_id": "r1694308",
+ "investigation_id": "case02-policy-20261219T154424",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "explanation": "The flow uses DNS over UDP on port 53, which is consistent with Multicast DNS (mDNS) as defined in RFC 6762 for names ending in '.local'. This is a benign service, and such queries are common in local network environments, suggesting the flow could be part of normal device discovery rather than an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow is classified as benign by the detector with high confidence.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed traffic is DNS over UDP on port 53 with conn_state=SF, which is a standard benign pattern for DNS operations.",
+   "evidence": [
+    "OBS2",
+    "KB3",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "SHAP analysis shows strong positive contributions from benign features such as service=dns, dst_port=53, and normal byte/duration values, with no opposing features indicating an attack.",
+   "evidence": [
+    "SHAP6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state SF is consistent with normal TCP/UDP establishment and termination, as defined in Zeek documentation, and does not indicate an anomalous or attack-related state.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The use of DNS over UDP on port 53 is a known benign service, as specified in RFC 6762 for mDNS queries, and is common in local network environments.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow is a single connection and may not represent a full attack pattern; a single benign flow does not rule out the presence of other malicious flows in the same network.",
+  "The SHAP contributions do not capture protocol-level anomalies such as malformed packets or repeated queries, which could be signs of probing or brute-force attacks, though these are not observed here."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS service operation in a local network environment.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 167.115,
+  "joules": 4142.589,
+  "net_joules": 3785.385,
+  "input_tokens": 15070,
+  "output_tokens": 1067,
+  "llm_calls": 8,
+  "tool_calls": 4,
+  "tool_seconds": 0.067,
+  "llm_seconds": 166.617,
+  "peak_rss_mb": 5055.9
+ }
+}

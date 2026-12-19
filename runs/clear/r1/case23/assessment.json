@@ -1,0 +1,79 @@
+{
+ "case_id": "case23",
+ "record_id": "r0431317",
+ "investigation_id": "case23-clear-20261219T220821",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed values\u2014protocol UDP, conn_state=SF, dst_port=3478\u2014are consistent with DNS over UDP, a common benign service. Zeek documentation confirms that conn_state=SF is normal for UDP connections and that UDP has no concept of state, which is handled at a higher protocol level. DNS over UDP on port 3478 is not a known attack vector and is typically used for DNS queries in local networks, supporting a benign interpretation."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour shows a UDP connection with normal establishment and termination (conn_state=SF) and destination port 3478, which is uncommon in benign traffic according to OBS1 but is actually consistent with DNS over UDP.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts bruteforce with a score of 0.4854 and benign with 0.3246, and the conformal set includes both classes, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP3 shows that features such as src_bpp, dst_port, and conn_state contribute positively to the bruteforce prediction, while SHAP7 shows that conn_state, dst_port, and duration contribute positively to the benign prediction, with no features pushing against either class.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation confirms that conn_state=SF is normal for UDP connections and that UDP has no concept of state, which is handled at a higher protocol level, and that port 3478 is not a standard DNS port (port 53), but may be used in local network configurations.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification.",
+  "The dst_port=3478 is not a standard DNS port (port 53), and its use in UDP traffic is not well documented, creating ambiguity about its purpose.",
+  "The model's prediction is not definitive due to the lack of a clear distinguishing feature between benign and bruteforce in this flow."
+ ],
+ "recommended_response": "Further investigation is required to determine the actual service using port 3478 and to verify whether this flow is part of a known benign service or an attack. Without additional context or traffic analysis, the evidence is insufficient to confirm an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 198.533,
+  "joules": 4916.946,
+  "net_joules": 4446.957,
+  "input_tokens": 15611,
+  "output_tokens": 1113,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.13,
+  "llm_seconds": 197.932,
+  "peak_rss_mb": 6356.3
+ }
+}

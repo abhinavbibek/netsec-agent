@@ -1,0 +1,80 @@
+{
+ "case_id": "case15",
+ "record_id": "r0705627",
+ "investigation_id": "case15-lean-20261218T234449",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: http_status_error=1 (above benign p95, median 0.0, pct 100.0)"
+   ],
+   "explanation": "An HTTP status error (e.g., 404, 500) may result from a legitimate service error or a benign request failure, such as a missing resource or temporary server issue. This does not necessarily indicate an attack."
+  },
+  {
+   "evidence": [
+    "DET2: predicted web; scores web 1.0, benign 2.757e-07, dos 1.585e-07"
+   ],
+   "explanation": "The model classifies the flow as 'web' with high confidence, but this is based on features like http_status_error=1 and file transfer size. Without knowledge of whether such errors are common in benign or malicious traffic, the classification cannot be validated."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows an HTTP status error (http_status_error=1) that is above the benign p95 (median 0.0, pct 100.0), indicating an error response from the HTTP service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with a score of 1.0 and assigns negligible scores to benign (2.757e-07) and dos (1.585e-07), indicating strong model confidence in a web-based classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that http_status_error=1 contributes +5.011 (raw log-odds), files_total_bytes=459.0 contributes +2.137, and src_bpp=77.0 contributes +1.147, all of which support the 'web' prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed error response and traffic metrics are consistent with a web service behavior, but without knowledge of whether such errors are typical in benign or malicious traffic, the interpretation remains ambiguous.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool failed to return any results for queries about Zeek conn_state=SF or http_status_error=1, preventing validation of whether this error is indicative of an attack or a benign service behavior.",
+  "The model's prediction of 'web' is not confirmed by real-world attack mechanisms or benign service behaviors due to missing knowledge about the significance of HTTP status errors in traffic patterns.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to determine whether the HTTP status error is part of a legitimate service failure or an attack vector, especially given the absence of supporting knowledge about the behavior of such errors in benign or malicious flows.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 147.664,
+  "joules": 3662.874,
+  "net_joules": 2954.16,
+  "input_tokens": 10737,
+  "output_tokens": 1121,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.07,
+  "llm_seconds": 147.146,
+  "peak_rss_mb": 5478.0
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "case_id": "case11",
+ "record_id": "r0442313",
+ "investigation_id": "case11-lean-20261218T211801",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed connection state is SF, which Zeek documents as normal establishment and termination, consistent with legitimate FTP traffic. KB4 confirms that SF is benign and occurs in normal TCP connections, and KB5 notes that UDP connections with SF state are also normal, indicating no anomalous behavior. This supports a benign interpretation of the flow."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed service is ftp, which is a known benign service, and the connection state is SF, which is documented as normal in Zeek for both TCP and UDP connections.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts bruteforce with a score of 1.0, but this is contradicted by the observed values and the benign nature of FTP traffic with SF state.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contributions show strong positive impact from service=ftp (+6.083) and dst_port=21 (+1.177), which are features of legitimate FTP traffic, not attack indicators.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is inconsistent with the benign service and connection state, and KB4 and KB5 confirm that SF and FTP are normal, not indicative of attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 describes Slowloris as an attack that uses incomplete HTTP requests and establishes multiple connections, but this does not apply to FTP or a single TCP flow with SF state.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of bruteforce is not supported by the observed values, as FTP on port 21 with SF state is a normal benign flow.",
+  "The model may be trained on attack data that includes FTP, leading to false positives, and SHAP contributions do not reflect real-world causality.",
+  "No evidence of probing, high packet rate, or error responses (e.g., http_status_error=0) supports a DoS or web attack, and the flow duration and byte counts are normal."
+ ],
+ "recommended_response": "The flow is likely benign FTP traffic. The detector's prediction of bruteforce is not justified by the observed values or Zeek documentation. A human review is required to validate whether the flow is part of a larger attack pattern or a legitimate service interaction.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 139.918,
+  "joules": 3466.779,
+  "net_joules": 3032.653,
+  "input_tokens": 9300,
+  "output_tokens": 972,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.065,
+  "llm_seconds": 139.494,
+  "peak_rss_mb": 6867.9
+ }
+}

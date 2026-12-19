@@ -1,0 +1,413 @@
+{
+ "base": {
+  "agent": {
+   "n": 48,
+   "accuracy_all": 0.4792,
+   "accuracy_decided": 0.7931,
+   "coverage": 0.6042,
+   "macro_f1": 0.5634,
+   "binary_accuracy": 0.7931,
+   "fpr": 0.0,
+   "abstain_rate": 0.3958
+  },
+  "detector_same_cases": {
+   "n": 48,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "incomplete_rate": 0.0,
+  "required_tools_complete": 1.0,
+  "evidence_resolve_rate": 1.0,
+  "unsupported_claim_rate": 0.0232,
+  "valid_rate": 1.0,
+  "human_review_rate": 0.3958,
+  "agent_fixes_detector": 0,
+  "agent_breaks_detector": 13,
+  "resources_per_investigation": {
+   "seconds": {
+    "mean": 323.97,
+    "std_cases": 38.45,
+    "std_reps": 1.95
+   },
+   "llm_seconds": {
+    "mean": 323.44,
+    "std_cases": 38.3,
+    "std_reps": 1.9
+   },
+   "tool_seconds": {
+    "mean": 0.1,
+    "std_cases": 0.06,
+    "std_reps": 0.01
+   },
+   "input_tokens": {
+    "mean": 17748.54,
+    "std_cases": 3939.21,
+    "std_reps": 26.52
+   },
+   "output_tokens": {
+    "mean": 1191.08,
+    "std_cases": 90.26,
+    "std_reps": 2.83
+   },
+   "llm_calls": {
+    "mean": 6.83,
+    "std_cases": 1.0,
+    "std_reps": 0.0
+   },
+   "tool_calls": {
+    "mean": 4.46,
+    "std_cases": 0.58,
+    "std_reps": 0.0
+   },
+   "joules": {
+    "mean": 8010.12,
+    "std_cases": 939.93,
+    "std_reps": 35.67
+   },
+   "net_joules": {
+    "mean": 7139.72,
+    "std_cases": 860.11,
+    "std_reps": 161.0
+   },
+   "peak_rss_mb": {
+    "mean": 7515.91,
+    "std_cases": 2040.66,
+    "std_reps": 465.62,
+    "max": 11288.1
+   }
+  },
+  "by_group": {
+   "ambiguous": {
+    "n": 6,
+    "accuracy_all": 0.3333,
+    "accuracy_decided": 0.5,
+    "coverage": 0.6667,
+    "macro_f1": 0.1333,
+    "binary_accuracy": 0.5,
+    "fpr": 0.0,
+    "abstain_rate": 0.3333
+   },
+   "misclassified": {
+    "n": 12,
+    "accuracy_all": 0.0,
+    "accuracy_decided": 0.0,
+    "coverage": 0.3333,
+    "macro_f1": 0.0,
+    "binary_accuracy": 0.0,
+    "fpr": 0.0,
+    "abstain_rate": 0.6667
+   },
+   "standard": {
+    "n": 30,
+    "accuracy_all": 0.7,
+    "accuracy_decided": 1.0,
+    "coverage": 0.7,
+    "macro_f1": 0.7253,
+    "binary_accuracy": 1.0,
+    "fpr": 0.0,
+    "abstain_rate": 0.3
+   }
+  },
+  "plausible_only": {
+   "agent": {
+    "n": 32,
+    "accuracy_all": 0.5625,
+    "accuracy_decided": 0.9,
+    "coverage": 0.625,
+    "macro_f1": 0.5933,
+    "binary_accuracy": 0.9,
+    "fpr": 0.0,
+    "abstain_rate": 0.375
+   },
+   "detector": {
+    "n": 32,
+    "accuracy_all": 0.75,
+    "accuracy_decided": 0.75,
+    "coverage": 1.0,
+    "macro_f1": 0.781,
+    "binary_accuracy": 0.75,
+    "fpr": 0.4286,
+    "abstain_rate": 0.0
+   }
+  }
+ },
+ "lean": {
+  "agent": {
+   "n": 48,
+   "accuracy_all": 0.4792,
+   "accuracy_decided": 0.6571,
+   "coverage": 0.7292,
+   "macro_f1": 0.4973,
+   "binary_accuracy": 0.6571,
+   "fpr": 0.0,
+   "abstain_rate": 0.2708
+  },
+  "detector_same_cases": {
+   "n": 48,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "incomplete_rate": 0.0,
+  "required_tools_complete": 1.0,
+  "evidence_resolve_rate": 1.0,
+  "unsupported_claim_rate": 0.0315,
+  "valid_rate": 1.0,
+  "human_review_rate": 0.4375,
+  "agent_fixes_detector": 4,
+  "agent_breaks_detector": 17,
+  "resources_per_investigation": {
+   "seconds": {
+    "mean": 150.67,
+    "std_cases": 27.81,
+    "std_reps": 1.51
+   },
+   "llm_seconds": {
+    "mean": 150.21,
+    "std_cases": 27.75,
+    "std_reps": 1.5
+   },
+   "tool_seconds": {
+    "mean": 0.08,
+    "std_cases": 0.04,
+    "std_reps": 0.01
+   },
+   "input_tokens": {
+    "mean": 10347.33,
+    "std_cases": 2301.99,
+    "std_reps": 80.79
+   },
+   "output_tokens": {
+    "mean": 1049.77,
+    "std_cases": 166.46,
+    "std_reps": 13.52
+   },
+   "llm_calls": {
+    "mean": 6.48,
+    "std_cases": 0.99,
+    "std_reps": 0.03
+   },
+   "tool_calls": {
+    "mean": 4.25,
+    "std_cases": 0.53,
+    "std_reps": 0.0
+   },
+   "joules": {
+    "mean": 3732.43,
+    "std_cases": 684.39,
+    "std_reps": 33.98
+   },
+   "net_joules": {
+    "mean": 3327.13,
+    "std_cases": 612.18,
+    "std_reps": 58.67
+   },
+   "peak_rss_mb": {
+    "mean": 7571.7,
+    "std_cases": 1979.2,
+    "std_reps": 14.27,
+    "max": 11056.2
+   }
+  },
+  "by_group": {
+   "ambiguous": {
+    "n": 6,
+    "accuracy_all": 0.3333,
+    "accuracy_decided": 0.3333,
+    "coverage": 1.0,
+    "macro_f1": 0.1,
+    "binary_accuracy": 0.3333,
+    "fpr": 0.0,
+    "abstain_rate": 0.0
+   },
+   "misclassified": {
+    "n": 12,
+    "accuracy_all": 0.3333,
+    "accuracy_decided": 0.4,
+    "coverage": 0.8333,
+    "macro_f1": 0.1,
+    "binary_accuracy": 0.4,
+    "fpr": 0.0,
+    "abstain_rate": 0.1667
+   },
+   "standard": {
+    "n": 30,
+    "accuracy_all": 0.5667,
+    "accuracy_decided": 0.8947,
+    "coverage": 0.6333,
+    "macro_f1": 0.6053,
+    "binary_accuracy": 0.8947,
+    "fpr": 0.0,
+    "abstain_rate": 0.3667
+   }
+  },
+  "plausible_only": {
+   "agent": {
+    "n": 32,
+    "accuracy_all": 0.6875,
+    "accuracy_decided": 0.9167,
+    "coverage": 0.75,
+    "macro_f1": 0.6314,
+    "binary_accuracy": 0.9167,
+    "fpr": 0.0,
+    "abstain_rate": 0.25
+   },
+   "detector": {
+    "n": 32,
+    "accuracy_all": 0.75,
+    "accuracy_decided": 0.75,
+    "coverage": 1.0,
+    "macro_f1": 0.781,
+    "binary_accuracy": 0.75,
+    "fpr": 0.4286,
+    "abstain_rate": 0.0
+   }
+  }
+ },
+ "lean-diagnostic": {
+  "agent": {
+   "n": 24,
+   "accuracy_all": 0.2917,
+   "accuracy_decided": 0.5385,
+   "coverage": 0.5417,
+   "macro_f1": 0.2676,
+   "binary_accuracy": 0.5385,
+   "fpr": 0.1429,
+   "abstain_rate": 0.4583
+  },
+  "detector_same_cases": {
+   "n": 24,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "incomplete_rate": 1.0,
+  "required_tools_complete": 0.0,
+  "evidence_resolve_rate": 1.0,
+  "unsupported_claim_rate": 0.0547,
+  "valid_rate": 0.0,
+  "human_review_rate": 1.0,
+  "agent_fixes_detector": 1,
+  "agent_breaks_detector": 12,
+  "resources_per_investigation": {
+   "seconds": {
+    "mean": 151.19,
+    "std_cases": 28.94,
+    "std_reps": null
+   },
+   "llm_seconds": {
+    "mean": 150.68,
+    "std_cases": 28.89,
+    "std_reps": null
+   },
+   "tool_seconds": {
+    "mean": 0.09,
+    "std_cases": 0.03,
+    "std_reps": null
+   },
+   "input_tokens": {
+    "mean": 10462.04,
+    "std_cases": 1684.48,
+    "std_reps": null
+   },
+   "output_tokens": {
+    "mean": 1133.04,
+    "std_cases": 197.94,
+    "std_reps": null
+   },
+   "llm_calls": {
+    "mean": 6.88,
+    "std_cases": 0.8,
+    "std_reps": null
+   },
+   "tool_calls": {
+    "mean": 4.75,
+    "std_cases": 0.61,
+    "std_reps": null
+   },
+   "joules": {
+    "mean": 3741.46,
+    "std_cases": 710.54,
+    "std_reps": null
+   },
+   "net_joules": {
+    "mean": 3015.83,
+    "std_cases": 571.72,
+    "std_reps": null
+   },
+   "peak_rss_mb": {
+    "mean": 6161.44,
+    "std_cases": 1746.72,
+    "std_reps": null,
+    "max": 8629.5
+   }
+  },
+  "by_group": {
+   "ambiguous": {
+    "n": 3,
+    "accuracy_all": 0.3333,
+    "accuracy_decided": 1.0,
+    "coverage": 0.3333,
+    "macro_f1": 0.2,
+    "binary_accuracy": 1.0,
+    "fpr": 0.0,
+    "abstain_rate": 0.6667
+   },
+   "misclassified": {
+    "n": 6,
+    "accuracy_all": 0.1667,
+    "accuracy_decided": 0.3333,
+    "coverage": 0.5,
+    "macro_f1": 0.08,
+    "binary_accuracy": 0.3333,
+    "fpr": 0.3333,
+    "abstain_rate": 0.5
+   },
+   "standard": {
+    "n": 15,
+    "accuracy_all": 0.3333,
+    "accuracy_decided": 0.5556,
+    "coverage": 0.6,
+    "macro_f1": 0.3333,
+    "binary_accuracy": 0.5556,
+    "fpr": 0.0,
+    "abstain_rate": 0.4
+   }
+  },
+  "plausible_only": {
+   "agent": {
+    "n": 16,
+    "accuracy_all": 0.4375,
+    "accuracy_decided": 0.6364,
+    "coverage": 0.6875,
+    "macro_f1": 0.3467,
+    "binary_accuracy": 0.6364,
+    "fpr": 0.1429,
+    "abstain_rate": 0.3125
+   },
+   "detector": {
+    "n": 16,
+    "accuracy_all": 0.75,
+    "accuracy_decided": 0.75,
+    "coverage": 1.0,
+    "macro_f1": 0.781,
+    "binary_accuracy": 0.75,
+    "fpr": 0.4286,
+    "abstain_rate": 0.0
+   }
+  }
+ }
+}

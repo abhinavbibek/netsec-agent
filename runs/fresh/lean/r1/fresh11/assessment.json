@@ -1,0 +1,78 @@
+{
+ "case_id": "fresh11",
+ "record_id": "r0426353",
+ "investigation_id": "fresh11-lean-20261219T141406",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state SF and service=ftp are standard for normal FTP traffic. Zeek documentation confirms that SF indicates normal establishment and termination, and that such flows are typical for benign services like FTP. KB5 notes that UDP connections may lack state, but TCP SF is standard and benign. This suggests the flow is a legitimate service interaction, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is SF, which is documented in Zeek as normal establishment and termination (OBS1, KB4). This is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts bruteforce (DET2), but the SHAP explanation shows that service=ftp and dst_port=21 are standard for FTP, and the absence of errors or high byte counts (SHAP3) contradicts a brute-force attack, which typically involves repeated failed login attempts or high-volume requests.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution for service=ftp is +5.984, which is the strongest feature driving the model, but this is expected for a standard FTP service, not an attack indicator (KB4, KB5).",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "KB6 describes Slowloris as an attack that uses incomplete HTTP requests to exhaust server resources, but this does not apply to FTP or a TCP connection with normal byte counts and termination (SF). No HTTP or incomplete request indicators are present.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector predicts bruteforce (DET2), but this is based on features that are standard for FTP (OBS1, SHAP3), and no actual failed login attempts or error codes are observed (OBS1, SHAP3). The model may be misaligned with the actual service.",
+  "The detector's conformal set contains only 'bruteforce', yet the observed behavior (OBS1) and knowledge (KB4, KB5) confirm this is a normal FTP session, not an attack.",
+  "No evidence of HTTP traffic, error codes, or high-volume requests is present, which would be expected in a brute-force or probing attack (OBS1, SHAP3)."
+ ],
+ "recommended_response": "The flow is benign. The connection state SF and service=ftp are standard for normal FTP traffic, and no attack indicators are present. The model's prediction of bruteforce is not supported by the observed values or the service context. A human review is recommended to validate the model's behavior in this service context.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 141.743,
+  "joules": 3515.502,
+  "net_joules": 3160.863,
+  "input_tokens": 9264,
+  "output_tokens": 996,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.062,
+  "llm_seconds": 141.308,
+  "peak_rss_mb": 5812.3
+ }
+}

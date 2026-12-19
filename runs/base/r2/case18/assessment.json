@@ -1,0 +1,97 @@
+{
+ "case_id": "case18",
+ "record_id": "r1561140",
+ "investigation_id": "case18-base-20261219T022311",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow has service DNS, conn_state SF, and dst_port 53, which are standard for DNS traffic. SHAP contributions show support from DNS service and src_bpp, consistent with benign DNS operations. KB4 and KB5 confirm that SF conn_state in DNS traffic indicates normal establishment and termination, a benign behavior. This supports the interpretation that the flow is a legitimate DNS query, not an attack."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP7",
+    "KB6"
+   ],
+   "explanation": "The model assigns a score of 0.3543 to 'bruteforce' and 0.2678 to 'benign', with both classes in the conformal set. SHAP7 shows that 'benign' is supported by features like DNS service and byte_ratio, indicating that the model sees benign characteristics. KB6 describes mDNS queries over UDP port 5353, which are distinct from standard DNS, but the flow uses port 53, not 5353. This suggests the flow is not mDNS-based, reducing the likelihood of a probing attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow is observed to use DNS service on port 53 with conn_state SF, which is common in benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with a score of 0.3543 and 'benign' with a score of 0.2678, with both classes in the conformal set.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show that both 'bruteforce' and 'benign' are supported by features such as DNS service and high byte ratios, indicating no clear distinction.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "KB4 and KB5 confirm that SF conn_state in DNS traffic represents normal, benign behavior, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The flow uses UDP port 53, not the mDNS port 5353, so it is not a mDNS probe as described in KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both 'benign' and 'bruteforce', indicating uncertainty in classification.",
+  "SHAP contributions do not clearly differentiate between attack and benign features, as both classes are supported by similar features.",
+  "The model may be trained on a dataset where DNS traffic is mislabeled or includes benign flows that resemble attacks.",
+  "No evidence of actual attack behavior (e.g., repeated failed attempts, high packet rate, or error codes) is present in the flow record."
+ ],
+ "recommended_response": "Further investigation is required to confirm whether the flow is a legitimate DNS query or part of a larger attack pattern. A deeper analysis of the full traffic stream and context (e.g., source IP, frequency, and volume) is needed before concluding any attack activity.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 363.685,
+  "joules": 8996.574,
+  "net_joules": 8230.644,
+  "input_tokens": 22528,
+  "output_tokens": 1272,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.125,
+  "llm_seconds": 363.108,
+  "peak_rss_mb": 9542.9
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "investigation_id": "case02-lean-20261218T231215",
+ "case_id": "case02",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 7,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 7,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, which is a common benign service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state is established (SF), which is typical for normal traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 1.0 and no attack scores, and the conformal set contains only benign.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for benign features, including src_bpp=50.83 (+1.848), service=dns (+1.79), and byte_ratio=6.056 (+1.233).",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values for duration, bytes, and packets are within normal ranges, indicating no anomalous traffic volume or duration.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "DNS queries with established connections (SF) are common benign traffic. The observed values align with normal DNS operations, such as name resolution for edge server services.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

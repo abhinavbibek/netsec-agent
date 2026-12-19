@@ -1,0 +1,88 @@
+{
+ "case_id": "fresh02",
+ "record_id": "r1580825",
+ "investigation_id": "fresh02-policy-20261219T132203",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB5",
+    "OBS2"
+   ],
+   "explanation": "The observed connection state S1 and service SSL could be consistent with a Slowloris attack, which establishes multiple connections and sends incomplete HTTP headers. However, the flow record shows only one connection, a short duration (0.08075), and no signs of incomplete headers or prolonged connection attempts. This contradicts the behavior of Slowloris, which relies on sustained, incomplete requests over time."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts benign with high confidence (0.9772) and a single-class conformal set ['benign'], indicating no attack classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed traffic shows a typical SSL connection with service=ssl, conn_state=S1, and normal byte and packet counts, which aligns with benign behavior.",
+   "evidence": [
+    "OBS2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model explanation supports benign through strong contributions from dst_bytes, dst_bpp, and service=ssl, with no opposing features indicating attack behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation confirms that conn_state=S1 indicates a connection established and not terminated, which is consistent with legitimate SSL traffic and not a sign of an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The absence of signs such as high packet ratio, repeated connection attempts, or error codes contradicts known attack patterns like Slowloris or brute-force attempts.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a normal SSL connection on port 443 with no unusual traffic patterns or state transitions supports a benign interpretation.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The observed packet ratio (9.182) is above the benign p95, which may suggest unusual traffic, though it is not sufficient to indicate an attack given the absence of other attack indicators.",
+  "The detector's conformal set is single-class, but the packet ratio and high dst_bytes could be interpreted as anomalies in some contexts; however, no known attack pattern matches the full profile of this flow."
+ ],
+ "recommended_response": "No action required. This flow is consistent with benign SSL traffic and does not exhibit characteristics of a known attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 144.456,
+  "joules": 3527.131,
+  "net_joules": 3105.534,
+  "input_tokens": 10038,
+  "output_tokens": 888,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.061,
+  "llm_seconds": 144.019,
+  "peak_rss_mb": 5628.6
+ }
+}

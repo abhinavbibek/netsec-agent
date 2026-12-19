@@ -1,0 +1,81 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-lean-20261218T233931",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: conn_state=OTH (benign share 0.0149)",
+    "SHAP3: conn_state=OTH +1.152"
+   ],
+   "explanation": "The value conn_state=OTH is rare in benign traffic (only 0.0149 share), and its presence is strongly supported by SHAP contributions. This may indicate a legitimate but unusual connection state, such as a long-lived HTTPS session, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a long duration of 212.0 seconds, which exceeds the benign p95 (16.52) and is above the median, suggesting an ordinary, sustained connection.",
+   "evidence": [
+    "OBS1: duration=212.0 (above benign p95, median 16.52, pct 95.7)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts 'web' with high confidence (score 0.945) and excludes other classes (dos: 0.05465, probe: 0.0001365), indicating a classification of web traffic as the most likely class.",
+   "evidence": [
+    "DET2: predicted web; scores web 0.945, dos 0.05465, probe 0.0001365; conformal set ['web']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from duration (+1.724), src_bpp (+1.683), and conn_state=OTH (+1.152), all of which support the 'web' prediction and are consistent with legitimate web traffic.",
+   "evidence": [
+    "SHAP3: duration=212.0 +1.724; src_bpp=60.22 +1.683; dst_pkts=46 +1.413; conn_state=OTH +1.152"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of dst_port=443 and normal packet counts (src_pkts=46, dst_pkts=46) aligns with standard HTTPS web traffic, which is benign.",
+   "evidence": [
+    "OBS1: dst_port=443 (benign share 0.186); src_pkts=46 (normal); dst_pkts=46 (normal)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The absence of any signs of probing, brute-force, or DoS (e.g., high packet rate, port scans, error codes) supports a benign interpretation.",
+   "evidence": [
+    "OBS1: http_status_error=0 (normal)"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The conn_state=OTH is rare (benign share 0.0149) and not well explained by available knowledge, which is unavailable in this run. Without knowledge about what OTH means in context, we cannot rule out an anomalous state.",
+  "The detector's conformal set is ['web'], which excludes benign, but the observed values (e.g., long duration, 443 port) are consistent with benign web traffic. However, the model's prediction does not include a benign class in its conformal set, which may indicate a limitation in the detector's training or calibration.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required; this flow is consistent with benign web traffic.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 162.146,
+  "joules": 4019.132,
+  "net_joules": 3240.915,
+  "input_tokens": 8894,
+  "output_tokens": 1279,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.066,
+  "llm_seconds": 161.734,
+  "peak_rss_mb": 4967.6
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "case_id": "case12",
+ "record_id": "r1722260",
+ "investigation_id": "case12-base-20261218T212023",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "explanation": "The observed conn_state value 'SF' and service 'http' are consistent with normal HTTP connection establishment and termination, as documented in Zeek's conn_state values and UDP connection handling. This behavior is typical of benign web traffic, especially when both parties exchange data (history: 'ShADTadtfF') and no errors occur. The presence of HTTP headers and GET methods supports normal web service interaction."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow record shows typical benign HTTP traffic characteristics.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a 'web' class with a score of 0.9981, but this is not conclusive evidence of an attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show strong support from features like src_bpp and is_GET_mthd, which are common in normal web traffic, and opposition from http_status_error (value 0), which is consistent with benign behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration (37.47 seconds) and packet counts (src_pkts=30, dst_pkts=23) are within the benign percentile range (p05-p95), indicating no anomalous duration or volume.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The absence of HTTP status errors (value 0) and the presence of normal HTTP headers support a benign web service interaction.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The Zeek documentation confirms that 'SF' conn_state indicates normal establishment and termination, which is typical of benign web connections, not an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The KB6 passage notes that in UDP, 'SF' means normal establishment and termination, reinforcing that this is a benign state, not indicative of an attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The KB5 passage describes Slowloris as an attack that uses incomplete HTTP requests to keep connections open, but this flow shows no such behavior (e.g., no partial requests or sustained open connections), and the observed values do not match the attack profile.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' class is not sufficient to confirm an attack, as the benign explanation is strongly supported by observed values and knowledge.",
+  "The detector's conformal set contains only 'web', but this class includes both benign and malicious web traffic; without additional evidence of malicious intent (e.g., high packet ratio, abnormal byte counts, or error rates), the classification cannot be trusted as an attack.",
+  "The SHAP contributions show support for normal web features, but SHAP values do not represent real-world causality and cannot confirm an attack mechanism."
+ ],
+ "recommended_response": "The evidence is insufficient to confirm an attack. The observed behavior and knowledge sources support a benign interpretation of this HTTP flow. A human review is required to assess whether this flow is part of a larger attack pattern or a legitimate service interaction.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 287.944,
+  "joules": 7126.021,
+  "net_joules": 6232.607,
+  "input_tokens": 14523,
+  "output_tokens": 1142,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.066,
+  "llm_seconds": 287.541,
+  "peak_rss_mb": 7396.2
+ }
+}

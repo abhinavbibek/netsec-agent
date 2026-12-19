@@ -1,0 +1,89 @@
+{
+ "investigation_id": "case24-lean-20261219T032155",
+ "case_id": "case24",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, which is a standard benign service, as confirmed by OBS1 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state SF is normal for DNS over UDP, as documented in KB5 and confirmed by KB4.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.41, but includes 'benign' in its conformal set (DET2), indicating uncertainty and the possibility of benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation supports benign with strong contributions from service=dns (+1.139), dst_port=53 (+0.5354), and http_status_error=0 (+0.5491), indicating that the model attributes the benign classification to expected DNS behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The presence of a benign class in the conformal set (DET2) and the strong SHAP support for benign features (SHAP3) contradicts the model's prediction of 'dos' as the primary class, suggesting the model may be overfit or misaligned with this flow.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's prediction of 'dos' is not supported by the observed values or the model explanation, and the benign interpretation is consistent with known DNS behavior (KB4, KB5).",
+   "evidence": [
+    "DET2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS over UDP connection with conn_state=SF is a normal, expected behavior for DNS queries. Zeek documentation confirms that SF is the standard state for both TCP and UDP DNS connections, and that UDP has no concept of state, so SF reflects a normal establishment and termination. This behavior is consistent with benign service operation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

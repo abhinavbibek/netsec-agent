@@ -1,0 +1,78 @@
+{
+ "case_id": "case12",
+ "record_id": "r1722260",
+ "investigation_id": "case12-lean-20261218T233712",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=http (benign share 0.476)",
+    "OBS1: conn_state=SF (benign share 0.844)",
+    "OBS1: dst_port=80 (benign share 0.477)"
+   ],
+   "explanation": "HTTP traffic on port 80 with conn_state=SF is a standard benign behavior, commonly seen in normal web browsing or service access. The high benign share for these features indicates that such flows are typically classified as benign in the dataset."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed traffic is consistent with normal web service behavior.",
+   "evidence": [
+    "OBS1: service=http (benign share 0.476)",
+    "OBS1: conn_state=SF (benign share 0.844)",
+    "OBS1: dst_port=80 (benign share 0.477)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with high confidence (score 0.9981) and excludes benign (score 0.00171), indicating a strong classification toward web traffic.",
+   "evidence": [
+    "DET2: predicted web; scores web 0.9981, benign 0.00171, dos 7.264e-05"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that features like src_bpp=255.4 and r_data=1 contribute positively to the web prediction, which aligns with typical HTTP traffic patterns.",
+   "evidence": [
+    "SHAP3: src_bpp=255.4 +2.964; r_data=1 +1.191; is_GET_mthd=1 +1.189"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of errors (http_status_error=0) and normal packet and byte metrics support benign behavior.",
+   "evidence": [
+    "OBS1: http_status_error=0 (normal)",
+    "OBS1: duration=37.47 (normal); src_bytes=3219.0 (normal); dst_bytes=7520.0 (normal)"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool was unavailable, so no direct knowledge passage about Zeek conn_state=SF and service=http was retrieved to validate the benign interpretation. This limits the ability to confirm the benign nature of the flow from a known mechanism perspective.",
+  "The model's prediction of 'web' is not inherently malicious; however, without a benign reference in the conformal set, there is a potential for misclassification if the model is overfit to web traffic patterns.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal web traffic and no malicious activity is detected.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 136.751,
+  "joules": 3393.197,
+  "net_joules": 2736.862,
+  "input_tokens": 8798,
+  "output_tokens": 1067,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.061,
+  "llm_seconds": 136.337,
+  "peak_rss_mb": 4644.8
+ }
+}

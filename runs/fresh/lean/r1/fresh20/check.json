@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh20-lean-20261219T150943",
+ "case_id": "fresh20",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior shows a DNS UDP connection with service=dns, dst_port=53, and conn_state=SF, which is consistent with normal DNS operation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.3083 and includes 'benign' in its conformal set, indicating uncertainty and a lack of confidence in the attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows strong positive contributions to the benign class, with service=dns (+1.434), dst_bpp=122.0 (+0.6875), and dst_port=53 (+0.5856), indicating that the features align with normal DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The presence of benign in the conformal set and the lack of any anomalous feature values (e.g., duration below median, normal byte counts) contradicts the assertion of a DoS attack.",
+   "evidence": [
+    "DET2",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge from KB4 and KB5 confirms that conn_state=SF for DNS is normal and expected, as UDP has no inherent state, and SF is the standard state for a completed connection.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow shows a DNS UDP connection with service=dns, dst_port=53, conn_state=SF, and normal byte and packet counts. SHAP3 indicates strong positive contributions from dns, dst_bpp, and dst_port, all of which are consistent with normal DNS behavior. KB4 and KB5 confirm that conn_state=SF in DNS is a normal state for UDP, as UDP lacks connection state, and SF is the standard state for a completed connection. This supports a benign interpretation of the flow.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

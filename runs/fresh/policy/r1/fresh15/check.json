@@ -1,0 +1,82 @@
+{
+ "investigation_id": "fresh15-policy-20261219T143917",
+ "case_id": "fresh15",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The connection state is SF, which is a normal establishment and termination as defined in KB3 and KB4, and is common in benign DNS traffic.",
+   "evidence": [
+    "DET1",
+    "KB3",
+    "KB4"
+   ],
+   "supported": false,
+   "issues": [
+    "observed claim without OBS/CF evidence"
+   ]
+  },
+  {
+   "kind": "model",
+   "claim": "The observed http_status_error=1 is above the benign median (0.0) and at the 100th percentile, but is consistent with DNS query responses as described in KB4 and KB5.",
+   "evidence": [
+    "SHAP2",
+    "OBS6",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "All byte and duration values are within normal ranges (src_bytes=138.0, dst_bytes=686.0, duration=0.2145), indicating no anomalous traffic volume or duration.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for files_total_bytes=459.0 is +2.073, which is consistent with DNS query responses, not malicious file transfers.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set is single-class ['web'], and no observed value contradicts the benign interpretation of SF or DNS traffic.",
+   "evidence": [
+    "DET1",
+    "KB3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'web' with a score of 1.0, and SHAP contributions show elevated values for http_status_error=1 and files_total_bytes=459.0, which are consistent with DNS query responses. The observed values for src_bytes=138.0, dst_bytes=686.0, and duration=0.2145 are within normal ranges. These features align with benign DNS traffic, as documented in KB4 and KB5, which describe SF as a normal connection state for DNS over UDP.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case23-policy-20261219T165535",
+ "case_id": "case23",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts bruteforce with a conformal set ['benign', 'bruteforce'], indicating uncertainty.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions from src_bpp, dst_port, and duration, supporting the bruteforce prediction.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test resetting key features to benign median flips the prediction to dos, showing instability in the model's confidence.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed dst_port=3478 and conn_state=SF are within benign ranges, with SF being common in normal traffic like DNS.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The model's prediction is contradicted by the benign nature of the connection state and port, which are typical of DNS traffic.",
+   "evidence": [
+    "OBS7",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state SF and dst_port 3478 are typical of benign services such as DNS, which operates on UDP port 53 and uses SF as a normal connection state. This indicates the flow may represent a legitimate DNS query, not an attack.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

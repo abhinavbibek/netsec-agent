@@ -1,0 +1,83 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-policy-20261219T163227",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "inspect_traffic"
+ ],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed values\u2014service=dns, dst_port=5353, duration=0.0, src_bpp=166\u2014are consistent with multicast DNS (mDNS) traffic, as defined in RFC 6762 and supported by Zeek documentation. mDNS is a standard background service used for local device discovery in networks, and such flows are common and benign in normal operation. This interpretation is supported by KB4, which specifies that DNS queries for names ending in '.local.' are sent over UDP port 5353 using mDNS, and KB5/KB6 clarify that Zeek identifies such connections as DNS over UDP with conn_state SF, which is typical for benign service interactions."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector predicted bruteforce with a conformal set including benign and bruteforce (DET1), but this prediction is contradicted by the observed values and background knowledge.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed service=dns, dst_port=5353, duration=0.0, and src_bpp=166 are consistent with standard multicast DNS (mDNS) traffic, a benign service used for local device discovery.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP contribution for bruteforce is driven by features such as src_bpp=166 and service=dns, which are typical of normal DNS queries and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's prediction of bruteforce is invalid because no attack behavior\u2014such as repeated attempts, high packet ratio, or error responses\u2014is present in this flow.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes benign and bruteforce, which introduces uncertainty in the initial prediction. However, this uncertainty is resolved by the observed values and knowledge of mDNS behavior.",
+  "The flow has a duration of 0.0, which may be interpreted as a brief or ephemeral connection, but this is consistent with mDNS queries and not a sign of attack.",
+  "The absence of a full traffic inspection (inspect_traffic) limits the ability to verify the full packet stream, though the observed features and knowledge are sufficient to classify the flow as benign.",
+  "required evidence missing from: inspect_traffic"
+ ],
+ "recommended_response": "No action required. This flow is a benign multicast DNS (mDNS) query, consistent with normal network operations in a local network environment.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 225.298,
+  "joules": 5579.14,
+  "net_joules": 5098.867,
+  "input_tokens": 15118,
+  "output_tokens": 1508,
+  "llm_calls": 8,
+  "tool_calls": 4,
+  "tool_seconds": 0.082,
+  "llm_seconds": 224.796,
+  "peak_rss_mb": 6284.8
+ }
+}

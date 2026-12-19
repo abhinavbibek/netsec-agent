@@ -1,0 +1,105 @@
+{
+ "investigation_id": "case22-policy-20261219T165129",
+ "case_id": "case22",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.5684, and the conformal set includes both benign and dos, indicating uncertainty.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that conn_state=SF (+1.621), duration=0.002871 (+0.8074), and dst_port=80 (+0.4772) support the benign classification.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test resetting duration and dst_port to benign median values flips the prediction to dos (dos 0.8122), indicating that these features are critical and that the model is sensitive to small changes.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values\u2014conn_state=SF, duration=0.002871, dst_port=80\u2014are within benign ranges and consistent with normal traffic.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB4 confirms that conn_state=SF is normal for established connections, such as DNS, which is a benign service.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 explains that UDP DNS connections use conn_state=SF, which is benign and not indicative of an attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 provides context that conn_state=SF is the same as S1 and indicates normal establishment and termination, which is consistent with benign traffic.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts benign with a score of 0.5684, and the SHAP contributions show that features such as conn_state=SF (+1.621), duration=0.002871 (+0.8074), and dst_port=80 (+0.4772) support the benign classification. A what-if test resetting duration and dst_port to benign median values flips the prediction to dos (dos 0.8122), indicating that these features are critical. However, the observed values are within benign ranges, and KB4 confirms that conn_state=SF is normal for established connections like DNS, which is benign. This suggests the flow is not an attack.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The conformal set ['benign', 'dos'] includes two classes, and the model's prediction is not confident. The what-if test shows that changing duration and dst_port to median values flips the prediction to dos, indicating model instability. This suggests that the flow may be misclassified, and the observed values (e.g., duration=0.002871, dst_port=80) are not sufficient to rule out a DoS attack. However, no actual attack behavior (e.g., RST, SYN flood) is observed, and KB5 notes that UDP DNS connections use SF state, which is benign. Thus, the flow may represent a benign service, such as DNS over UDP, rather than an attack.",
+   "evidence": [
+    "DET1",
+    "CF3",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,81 @@
+{
+ "case_id": "case02",
+ "record_id": "r1694308",
+ "investigation_id": "case02-clear-20261219T210052",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "explanation": "The observed service=dns and conn_state=SF are typical of benign DNS queries. DNS is a common background service, and SF indicates normal TCP connection lifecycle. KB4 notes that DNS is often over UDP, but the flow is TCP, and SF is standard for TCP DNS connections, supporting a benign interpretation."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "explanation": "The detector predicts benign with a score of 1.0 and no dos/probe signals. SHAP shows features like service=dns and src_bpp pushing toward benign, with no opposing features. This indicates strong model confidence in benign behavior, with no evidence of attack indicators."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state SF and service dns are consistent with normal, benign DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model confidently predicts benign with a score of 1.0 and no attack scores, and the conformal set contains only benign.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that features such as service=dns, src_bpp, and dst_bpp contribute positively to the benign prediction, with no features pushing away from benign.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge confirms that conn_state=SF is standard for normal TCP connection establishment and termination, and that DNS over TCP is a legitimate background service.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow record is a single TCP connection, and background services like DNS may appear in benign traffic without indicating attack. No attack-specific features (e.g., high retransmission, port scanning, or payload anomalies) are observed.",
+  "The detector's conformal set is limited to benign, but the model does not rule out other benign services or background flows that may be misclassified if not properly calibrated."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic and is classified as benign based on observed behavior, model confidence, and domain knowledge.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 130.23,
+  "joules": 3206.414,
+  "net_joules": 2611.269,
+  "input_tokens": 9738,
+  "output_tokens": 825,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.076,
+  "llm_seconds": 129.779,
+  "peak_rss_mb": 5100.5
+ }
+}

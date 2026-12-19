@@ -1,0 +1,71 @@
+{
+ "investigation_id": "case07-defer-20261219T114817",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state S1 is a normal, benign state for a TCP connection, as defined in Zeek documentation (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is contradicted by the observed value of conn_state=S1 and the absence of data transfer (src_bytes=0, dst_bytes=0), which are typical in benign flows.",
+   "evidence": [
+    "DET2",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The behavior of this flow\u2014short duration, zero data, and S1 state\u2014does not match known DoS attack patterns like Slowloris, which require incomplete HTTP requests and sustained connection establishment (KB6).",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state is S1, which in Zeek documentation (KB4) is defined as 'Connection established, not terminated'. This is a normal, benign state for a TCP connection, especially when no data is transferred. The absence of byte counts (src_bytes=0, dst_bytes=0) in the summary is consistent with S1, as noted in KB4. This behavior is typical of benign services such as HTTPS or DNS, not a DoS attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector predicts 'dos' with a score of 0.9511 and a conformal set of ['dos'], yet SHAP contributions show positive values for src_bpp=52.0 and conn_state=S1, which are features associated with benign flows. KB6 describes Slowloris as an attack that establishes multiple connections with incomplete HTTP headers and does not send full requests. This flow has no data transfer and no HTTP headers, so it does not exhibit the behavior of a DoS attack. Thus, the model prediction is inconsistent with the actual observed behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

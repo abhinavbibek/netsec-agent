@@ -1,0 +1,105 @@
+{
+ "case_id": "case14",
+ "record_id": "r0904749",
+ "investigation_id": "case14-base-20261218T213536",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "explanation": "The observed http_status_error=1 is consistent with a malformed or incomplete HTTP request, which is a hallmark of the Slowloris attack. However, this could also be a benign service behavior, such as a client-side timeout or a server-side error response during normal operation, especially if the connection was short-lived and the service is handling transient errors."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The benign service of DNS (mDNS) or other background services may also use HTTP-like protocols or port 80, and a brief connection with a status error could be part of normal service discovery or configuration. Additionally, SYN flooding (KB6) involves half-open connections, but the observed conn_state='SF' and http_status_error=1 do not match the typical pattern of SYN flooding, which primarily involves high volume of SYN packets and no HTTP status errors."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows an HTTP connection with a status error (http_status_error=1), which is a key indicator of a partial or malformed HTTP request.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the class as 'web' with a score of 1.0, and the conformal set is ['web'], indicating no ambiguity.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that http_status_error=1 contributes 5.136 to the prediction score, strongly supporting the 'web' class, while other features like src_bpp and duration also contribute positively.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The knowledge passage KB4 explains that Slowloris attacks use incomplete HTTP requests to keep connections open, which matches the observed http_status_error=1 and the service being HTTP on port 80.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The benign reference for http_status_error is 0.0, and the observed value of 1 is above the benign p95 (100.0 percentile), indicating it is an outlier in the benign distribution.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The duration (0.1074) is within the benign p05-p95 range, and the connection state 'SF' is common in benign flows, suggesting the connection was short and not a sustained attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The presence of a web service on port 80 with a status error is consistent with a web-based attack, such as Slowloris, rather than a DoS or probe attack, which would show different traffic patterns (e.g., high volume of SYN or ICMP packets).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The attack is inferred from a single flow record, and the duration is very short (0.1074 seconds), which may not be sufficient to confirm a sustained attack like Slowloris.",
+  "The benign share for http_status_error is 100.0, meaning no benign flows have this value, which may indicate a data gap or a rare error, but this does not rule out benign service behavior.",
+  "The model's prediction is confident, but the SHAP contributions do not directly link to a specific attack vector beyond 'web', and no other features (e.g., packet rate, source IP patterns) are available to confirm the attack."
+ ],
+ "recommended_response": "Monitor for additional flows with similar patterns, especially from the same source IP, and consider deploying rate limiting or connection timeout policies on HTTP services to mitigate potential Slowloris attacks.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 303.589,
+  "joules": 7512.437,
+  "net_joules": 6570.482,
+  "input_tokens": 14340,
+  "output_tokens": 1278,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.069,
+  "llm_seconds": 303.168,
+  "peak_rss_mb": 9242.5
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case14-base-20261219T015226",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows an HTTP connection with http_status_error=1, which is above the benign p95 (100.0%) as observed in OBS1.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts the class as 'web' with a raw score of 5.525 and a contribution of 5.136 from http_status_error, which is a strong indicator of a web-based attack as per SHAP3.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack is interpreted as a Slowloris DoS variant, as described in KB4, where incomplete HTTP requests are sent to keep connections open, matching the observed http_status_error=1.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The benign alternative is not supported, as KB5 and KB6 describe unrelated services (mDNS and XSS) that do not explain the observed values or the HTTP status error in this context.",
+   "evidence": [
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed http_status_error=1 is above the benign p95 (100.0%) and is strongly supported by SHAP (5.136), but KB5 describes mDNS DNS queries on port 5353, which is unrelated to HTTP status errors. This suggests that the error may be a benign service behavior, such as a local DNS query, rather than an attack. However, no such service is indicated in the flow record.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The presence of an HTTP connection with http_status_error=1 could be interpreted as a cross-site scripting (XSS) attack, as described in KB6. However, XSS typically involves user input injection and is not associated with a single connection with a short duration and low packet counts. The observed values (duration=0.1074, src_pkts=14, dst_pkts=12) are inconsistent with the volume and duration of a typical XSS attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

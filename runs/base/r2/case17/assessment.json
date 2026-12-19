@@ -1,0 +1,88 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-base-20261219T021444",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB6"
+   ],
+   "explanation": "The observed connection state S0 and history D, along with UDP DNS traffic on port 5353, are consistent with normal DNS queries as documented in Zeek. The duration is 0.0, below the benign p05, but this is within the benign percentile range for such short-lived UDP connections. The SHAP contribution of 0.9608 for conn_state S0 supports this benign interpretation, and KB6 confirms that UDP DNS with S0 and history D is considered a normal establishment and termination. This indicates a legitimate service interaction."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP7",
+    "KB5"
+   ],
+   "explanation": "The model assigns a score of 0.3051 to the 'bruteforce' class, with strong SHAP contributions from 'src_bpp', 'service', and 'dst_port'. However, these features are within benign ranges: src_bpp=166.0 (benign percentile 88.5), service='dns' (benign share 0.216), and dst_port=5353 (benign share 0.011). KB5 explains that the history field D indicates data packets, which is normal for DNS. The model's support for 'bruteforce' is therefore not grounded in actual anomalous behavior and may reflect overfitting or misalignment with benign service patterns."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state S0 and history D are common in benign traffic, as documented in KB4 and KB6.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'dos' is not supported by strong evidence, as the SHAP contributions for 'dos' are dominated by opposing features like duration=0.0 and dst_port=5353, which are within benign ranges.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The 'bruteforce' class is also not justified, as SHAP7 shows strong support from features that are common in benign DNS traffic, such as service='dns' and src_bpp=166.0, which are within benign percentiles.",
+   "evidence": [
+    "DET2",
+    "SHAP7",
+    "KB5"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration of 0.0 is below the benign p05 (0.002365), but this is not anomalous for UDP DNS connections, which are typically short-lived and have low duration, as confirmed in KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both 'benign' and 'bruteforce', indicating uncertainty in classification.",
+  "The SHAP contributions for 'dos' are dominated by opposing features, which contradict the model's prediction.",
+  "Background services like DNS are common in benign traffic and may be misclassified as attacks due to model overfitting or poor feature alignment."
+ ],
+ "recommended_response": "Further investigation is required to validate whether the model's detection logic is correctly calibrated for benign DNS traffic. A retraining or recalibration of the detector with more representative benign UDP DNS flows is recommended.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 384.873,
+  "joules": 9519.719,
+  "net_joules": 8709.167,
+  "input_tokens": 22889,
+  "output_tokens": 1321,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.106,
+  "llm_seconds": 384.316,
+  "peak_rss_mb": 8605.3
+ }
+}

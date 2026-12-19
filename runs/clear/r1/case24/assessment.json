@@ -1,0 +1,77 @@
+{
+ "case_id": "case24",
+ "record_id": "r1408596",
+ "investigation_id": "case24-clear-20261219T221142",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow shows DNS over UDP on port 53 with conn_state=SF, which is a normal and expected behavior for benign DNS queries. Zeek documentation confirms that SF indicates normal establishment and termination, and that UDP DNS traffic on port 53 is common and benign in context. This supports the interpretation that the flow is part of standard network operations."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behavior matches expected benign traffic patterns.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' as the top class, but with a small score advantage (0.41 vs 0.3758) and includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis supports the benign classification, with positive contributions from service=dns, dst_port=53, and http_status_error=0, which are consistent with normal DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge confirms that conn_state=SF with DNS over UDP is a standard, expected flow and not indicative of attack behavior.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', 'bruteforce', and 'dos', indicating it cannot rule out attack classes with confidence.",
+  "The model score for 'dos' is only 0.03 higher than 'benign', suggesting weak discrimination.",
+  "No evidence of attack-specific features (e.g., high packet rate, repeated requests, or error codes) is present in the flow."
+ ],
+ "recommended_response": "No action required; this flow is consistent with normal DNS traffic and is classified as benign based on observed and contextual evidence.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 120.421,
+  "joules": 2988.71,
+  "net_joules": 2703.636,
+  "input_tokens": 9552,
+  "output_tokens": 796,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.071,
+  "llm_seconds": 119.996,
+  "peak_rss_mb": 6693.4
+ }
+}

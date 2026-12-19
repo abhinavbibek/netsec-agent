@@ -1,0 +1,81 @@
+{
+ "investigation_id": "case08-lean-20261219T011156",
+ "case_id": "case08",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The flow exhibits probe-like behavior as indicated by the detector's prediction and supporting features.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration (7.4e-05) is extremely short, below the benign median (16.52), and contributes significantly to the probe classification.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state REJ (reset) and history Sr (SYN followed by RST) are consistent with a probe attempting to establish a connection that is rejected by the target service.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 43446 is non-standard and not associated with common benign services, increasing suspicion of probing behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The source byte and packet counts are minimal (0.0), which is typical of a probe rather than a data transfer.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ and history Sr indicate a TCP reset due to a SYN packet without ACK (S), followed by a RST (r), which is typical in DNS or other service discovery traffic. KB4 and KB5 explain that conn_state=REJ and history=Sr are common in DNS or UDP-based service probing, where a service does not respond, leading to a reset. This suggests a benign service discovery flow rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

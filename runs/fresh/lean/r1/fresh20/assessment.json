@@ -1,0 +1,86 @@
+{
+ "case_id": "fresh20",
+ "record_id": "r0428020",
+ "investigation_id": "fresh20-lean-20261219T150943",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow shows a DNS UDP connection with service=dns, dst_port=53, conn_state=SF, and normal byte and packet counts. SHAP3 indicates strong positive contributions from dns, dst_bpp, and dst_port, all of which are consistent with normal DNS behavior. KB4 and KB5 confirm that conn_state=SF in DNS is a normal state for UDP, as UDP lacks connection state, and SF is the standard state for a completed connection. This supports a benign interpretation of the flow."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behavior shows a DNS UDP connection with service=dns, dst_port=53, and conn_state=SF, which is consistent with normal DNS operation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.3083 and includes 'benign' in its conformal set, indicating uncertainty and a lack of confidence in the attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP3 shows strong positive contributions to the benign class, with service=dns (+1.434), dst_bpp=122.0 (+0.6875), and dst_port=53 (+0.5856), indicating that the features align with normal DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of benign in the conformal set and the lack of any anomalous feature values (e.g., duration below median, normal byte counts) contradicts the assertion of a DoS attack.",
+   "evidence": [
+    "DET2",
+    "OBS1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge from KB4 and KB5 confirms that conn_state=SF for DNS is normal and expected, as UDP has no inherent state, and SF is the standard state for a completed connection.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', which contradicts its prediction of 'dos'. This indicates the model is uncertain.",
+  "The duration is below the benign p05, but this is not an outlier given the median of 16.52 seconds and the value of 0.002355 seconds, which is extremely short but typical for DNS queries.",
+  "No evidence of probing, brute-force, or web attack indicators (e.g., repeated requests, high packet rates, HTTP status errors) is present in the observations or model explanation."
+ ],
+ "recommended_response": "The flow record r0428020 is consistent with normal DNS traffic. The model's prediction of 'dos' is not supported by the observed features or the explanation. Given the presence of benign in the conformal set and strong SHAP support for benign, the evidence is insufficient to conclude an attack. A human review is required to validate whether this flow is part of a larger pattern or anomaly.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 146.355,
+  "joules": 3630.299,
+  "net_joules": 3290.847,
+  "input_tokens": 9047,
+  "output_tokens": 1098,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.066,
+  "llm_seconds": 145.924,
+  "peak_rss_mb": 5706.8
+ }
+}

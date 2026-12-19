@@ -1,0 +1,84 @@
+{
+ "case_id": "case11",
+ "record_id": "r0442313",
+ "investigation_id": "case11-lean-20261218T233451",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=ftp (benign share 0.0)",
+    "OBS1: conn_state=SF (benign share 0.844)",
+    "OBS1: history=ShAdtDTaFf"
+   ],
+   "explanation": "FTP service with established connection state (SF) and a history indicating a stable session (ShAdtDTaFf) is consistent with a legitimate, benign file transfer. The low benign share for service=ftp may reflect rarity in training data, not actual malicious intent."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows a service=ftp with a benign share of 0.0, indicating it is not typical in benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts bruteforce with a score of 1.0, and the conformal set includes only bruteforce, suggesting a high model confidence in an attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows a strong negative contribution from dst_port=21 and service=ftp, which supports the model's prediction of bruteforce.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state is SF (established), and the history includes stable patterns (ShAdtDTaFf), which are typical of legitimate, benign sessions.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is contradicted by the observed connection state and history, which align with benign service behavior.",
+   "evidence": [
+    "OBS1",
+    "DET2"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, so no knowledge passage confirms whether FTP service in established connections is typically benign or malicious.",
+  "The benign share for service=ftp is 0.0, which may reflect data bias rather than actual absence of benign use.",
+  "The detector's conformal set includes only bruteforce, yet the observed connection state and history suggest a legitimate session.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to validate whether FTP service in established connections is typically benign or if the model is misclassifying legitimate traffic as bruteforce.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 139.003,
+  "joules": 3447.46,
+  "net_joules": 2780.318,
+  "input_tokens": 8873,
+  "output_tokens": 1062,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.072,
+  "llm_seconds": 138.573,
+  "peak_rss_mb": 4349.2
+ }
+}

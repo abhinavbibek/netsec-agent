@@ -1,0 +1,109 @@
+{
+ "investigation_id": "case14-base-20261218T213536",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows an HTTP connection with a status error (http_status_error=1), which is a key indicator of a partial or malformed HTTP request.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts the class as 'web' with a score of 1.0, and the conformal set is ['web'], indicating no ambiguity.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that http_status_error=1 contributes 5.136 to the prediction score, strongly supporting the 'web' class, while other features like src_bpp and duration also contribute positively.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The knowledge passage KB4 explains that Slowloris attacks use incomplete HTTP requests to keep connections open, which matches the observed http_status_error=1 and the service being HTTP on port 80.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [80.0]"
+   ]
+  },
+  {
+   "kind": "observed",
+   "claim": "The benign reference for http_status_error is 0.0, and the observed value of 1 is above the benign p95 (100.0 percentile), indicating it is an outlier in the benign distribution.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration (0.1074) is within the benign p05-p95 range, and the connection state 'SF' is common in benign flows, suggesting the connection was short and not a sustained attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a web service on port 80 with a status error is consistent with a web-based attack, such as Slowloris, rather than a DoS or probe attack, which would show different traffic patterns (e.g., high volume of SYN or ICMP packets).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed http_status_error=1 is consistent with a malformed or incomplete HTTP request, which is a hallmark of the Slowloris attack. However, this could also be a benign service behavior, such as a client-side timeout or a server-side error response during normal operation, especially if the connection was short-lived and the service is handling transient errors.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The benign service of DNS (mDNS) or other background services may also use HTTP-like protocols or port 80, and a brief connection with a status error could be part of normal service discovery or configuration. Additionally, SYN flooding (KB6) involves half-open connections, but the observed conn_state='SF' and http_status_error=1 do not match the typical pattern of SYN flooding, which primarily involves high volume of SYN packets and no HTTP status errors.",
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,93 @@
+{
+ "investigation_id": "case11-defer-20261219T113217",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 10,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is FTP, which has a benign share of 0.0 in the observation, indicating it is not classified as benign in the data.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state is SF, which has a benign share of 0.844, indicating it is a normal, benign connection lifecycle.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 1.0, but the benign class score is 2.025e-05, indicating a very low probability of benign.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for bruteforce from service=ftp (+6.083), dst_port=21 (+1.177), and src_bpp=56.86 (+1.779), which are all features associated with FTP traffic, not brute-force attacks.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB4 explains that conn_state=SF is normal and equivalent to S1, and that SF is typical for standard TCP connections with byte counts, which is consistent with benign FTP traffic.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 notes that UDP has no concept of state, but TCP SF is standard and benign, and does not imply an attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 describes Slowloris as an attack using incomplete HTTP requests, but FTP traffic does not use HTTP, and the observed flow does not exhibit such behavior.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "FTP traffic on port 21 with conn_state=SF is a normal, benign connection. The Zeek documentation confirms that SF indicates a standard TCP connection lifecycle, which is typical for FTP. The absence of any anomalous behavior (e.g., high packet rate, large data volume, or error codes) supports this as a legitimate service flow.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

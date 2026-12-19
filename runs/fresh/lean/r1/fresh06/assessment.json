@@ -1,0 +1,83 @@
+{
+ "case_id": "fresh06",
+ "record_id": "r1096829",
+ "investigation_id": "fresh06-lean-20261219T134154",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=RSTR and dst_port=8080 are consistent with benign services such as DNS or internal HTTP services. KB4 explains that conn_state=RSTR is not typical for benign connections, while KB5 notes that DNS over UDP uses port 53 and has a different state model. However, port 8080 is not standard for DNS, and RSTR in TCP is not a typical state for benign flows. This suggests a possible benign service, but the combination of RSTR and 8080 is atypical."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is RSTR, which is not typical for benign flows as per KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 8080 is not a standard port for common benign services like DNS or NTP, as confirmed by KB5.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 1.0 and excludes benign from its conformal set, indicating a strong classification toward an attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that features like conn_state=RSTR and dst_port=8080 contribute negatively to the benign class, indicating they are strong indicators of non-benign behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The combination of RSTR, port 8080, and a short duration aligns with a DoS attack pattern as defined in the detector's conformal set.",
+   "evidence": [
+    "DET2",
+    "OBS1"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set only includes 'dos', but the model does not rule out other attack types such as probe or brute-force. Without additional features or traffic patterns, the specific attack type remains unverified.",
+  "The observed service is http, which is benign by default, but port 8080 is not standard for HTTP, and RSTR state is not typical for normal HTTP connections as per KB4 and KB5."
+ ],
+ "recommended_response": "Block traffic to port 8080 on the edge server and investigate for DoS activity. Monitor for repeated RSTR connections with short durations to confirm attack patterns.",
+ "severity": "medium",
+ "suspected_class": "dos",
+ "usage": {
+  "seconds": 127.027,
+  "joules": 3147.343,
+  "net_joules": 2761.315,
+  "input_tokens": 8937,
+  "output_tokens": 931,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.068,
+  "llm_seconds": 126.563,
+  "peak_rss_mb": 6464.8
+ }
+}

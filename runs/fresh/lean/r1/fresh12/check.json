@@ -1,0 +1,81 @@
+{
+ "investigation_id": "fresh12-lean-20261219T141952",
+ "case_id": "fresh12",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which corresponds to a normal establishment and termination of a TCP connection, as defined in KB5. This is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with a score of 0.9637, but this is based on features such as duration=204.9 and src_bpp=40.56, which are atypical for web traffic. SHAP3 shows that duration and src_bpp contribute positively to the prediction, yet these values are below the benign median and p05, respectively, indicating a deviation from typical web traffic patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The high duration (204.9 seconds) and low src_bpp (40.56) are inconsistent with typical web traffic, which usually has shorter durations and higher byte per packet rates. This suggests the flow may be a benign DNS query, as supported by KB4, which identifies DNS over UDP using port 53 on 192.168.4.1.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'web' is not supported by the actual traffic pattern. The feature contributions in SHAP3 show that duration and src_bpp are positively weighted, yet these values are outside the benign reference range, indicating a misalignment between model training data and real-world behavior.",
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a DNS connection with conn_state=SF and history=DTadtfFRRR, as described in KB4 and KB5, confirms that this is a standard DNS interaction, which is a benign service flow. This interpretation is consistent with the observed values and contradicts the model's web classification.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF and history DTadtfFRRR, as documented in KB4 and KB5, indicate a normal DNS connection. The history field shows a sequence of events consistent with a standard DNS query and response, with upper-case letters indicating originator actions. This is a benign service flow, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

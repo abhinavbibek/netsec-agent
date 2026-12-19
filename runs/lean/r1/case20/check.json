@@ -1,0 +1,90 @@
+{
+ "investigation_id": "case20-lean-20261218T223154",
+ "case_id": "case20",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection behavior is consistent with a benign service operation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns a high score to the benign class, supported by strong SHAP contributions from conn_state=SF, dst_port=3478, and duration.",
+   "evidence": [
+    "DET2",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for the benign class shows strong positive contributions from features like conn_state=SF (+0.8315), dst_port=3478 (+0.6017), and duration (+0.4169), indicating alignment with known benign patterns.",
+   "evidence": [
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes 'benign', 'bruteforce', and 'dos', indicating uncertainty, but the benign class is well-supported by both model and observed values.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for the 'dos' class shows weak support, with negative contributions from src_pkts=1, src_bpp=68.0, and duration=0.285, which are all normal and not indicative of a DoS attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Port 3478 is not a standard DNS port (which is 53), and its use in UDP connections is typically associated with STUN or SIP, which are benign services, not attacks.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection uses UDP on port 3478 with conn_state=SF, which is consistent with benign DNS or mDNS traffic. KB4 explains that conn_state=SF indicates normal establishment and termination, and KB5 specifies that UDP connections to port 3478 are typically used for DNS or mDNS queries. KB6 confirms that mDNS queries use UDP port 5353, but port 3478 is not standard for DNS; however, it may be used for STUN or SIP in VoIP, which are benign services. Thus, this flow may represent a legitimate service operation.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

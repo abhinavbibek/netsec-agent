@@ -1,0 +1,76 @@
+{
+ "investigation_id": "case10-policy-20261219T161029",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a bruteforce attack with high confidence (0.8913) and a conformal set containing only 'bruteforce'.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model attributes a strong positive contribution to bruteforce via SSL service (+1.962), duration (+1.604), and source byte rate (+0.8051), but these features are also common in normal SSL traffic.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "Observed values for service (SSL), duration (16.33), src_bpp (75.27), hist_len (13), http_status_error (0), dst_ip_bytes (9326), byte_ratio (10.35), and src_bytes (375.0) are all within normal ranges and consistent with benign SSL traffic.",
+   "evidence": [
+    "OBS3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that SSL connections with state SF represent normal establishment and termination, and that the history field records handshake states (e.g., SYN, ACK, data), which are standard in benign TLS sessions.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a DNS connection over UDP on port 53 (as noted in KB5) suggests that the edge server may be serving legitimate services, and such background traffic is common in benign environments.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The service is SSL, which is a common benign service. The connection state is SF, which corresponds to normal establishment and termination as defined in KB6. The history field (hist_len=13) and protocol behavior (e.g., SYN/ACK handshake) are consistent with standard SSL/TLS handshakes. This indicates that the flow is a legitimate, benign SSL connection, possibly for a web service or internal application.",
+   "evidence": [
+    "OBS3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,86 @@
+{
+ "investigation_id": "case19-lean-20261218T235501",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 9,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, which is a benign background service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state is established (SF), which is typical for normal DNS queries and not indicative of attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with score 0.3404 and includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show that service=dns and src_bpp=81.0 are positively associated with the bruteforce class, but these features are consistent with normal DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "No evidence of probing, DoS, or web attack behaviors is present in the flow.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "DNS queries with established connection state (SF) are normal and benign. The observed values align with standard DNS behavior, indicating no malicious intent.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model attributes increased likelihood of 'bruteforce' to DNS service and high src_bpp, but these features are typical of legitimate DNS traffic and do not indicate attack behavior.",
+   "evidence": [
+    "SHAP3",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,85 @@
+{
+ "case_id": "case20",
+ "record_id": "r0439613",
+ "investigation_id": "case20-policy-20261219T164324",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The flow shows conn_state=SF, which is normal for TCP connections and DNS traffic. KB4, KB5, and KB6 confirm that SF is a standard connection state in TCP and that DNS over UDP uses SF state. The src_ip_bytes value is low but within the benign distribution (p05), and no other feature deviates from benign norms. This indicates the flow is consistent with a benign DNS service interaction."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The model predicts a DoS attack with a conformal set ['benign', 'bruteforce', 'dos'], indicating uncertainty.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that conn_state=SF and o_syn=0 contribute positively to the DoS prediction, but these features are not sufficient to justify an attack.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting key features to benign median values does not flip the prediction, indicating these features are not decisive for the model.",
+   "evidence": [
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed conn_state=SF is common in benign traffic (84.4% share), and o_syn=0 is normal, with all other features within benign ranges except src_ip_bytes, which is below the p05 but still within the benign distribution.",
+   "evidence": [
+    "OBS7"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "KB4, KB5, and KB6 confirm that SF is a standard connection state in TCP and that DNS traffic uses SF state, which is benign and not indicative of an attack.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes (benign, bruteforce, dos), which reduces confidence in a single classification.",
+  "The src_ip_bytes value is below the benign p05, though it is still within the benign distribution's 3rd percentile, and no outlier threshold is defined for this feature.",
+  "The model's prediction is not robust under feature perturbation (what-if test), suggesting that the features used are not sufficient to distinguish attack from benign traffic.",
+  "No evidence of protocol-level anomalies (e.g., malformed packets, high rate of SYN floods) or service-specific attack patterns (e.g., repeated failed login attempts) is present."
+ ],
+ "recommended_response": "Do not classify this flow as an attack. The observed values and knowledge confirm it is consistent with a benign DNS service interaction. Further monitoring of traffic volume and service behavior is recommended to detect anomalies in the broader context.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 191.238,
+  "joules": 4738.262,
+  "net_joules": 4329.025,
+  "input_tokens": 14992,
+  "output_tokens": 1247,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.091,
+  "llm_seconds": 190.675,
+  "peak_rss_mb": 5066.8
+ }
+}

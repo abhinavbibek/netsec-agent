@@ -1,0 +1,69 @@
+{
+ "investigation_id": "case04-policy-20261219T154948",
+ "case_id": "case04",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a DoS attack with high confidence (dos score 1.0 vs benign 1.766e-06), and the conformal set is single-class ['dos'].",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed duration (4.4e-05 seconds) is below the benign p05 (median 16.52), and src_bytes and dst_bytes are zero, which is normal for short-lived connections.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows strong positive contributions from src_bpp=40.0 (+2.608) and dst_port=123 (+1.74), which may support the attack classification, but includes a negative contribution from conn_state=REJ (-0.8274), which contradicts the attack interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "conn_state=REJ is a benign state, as documented in KB4 and KB6, and is commonly observed in DNS traffic, which uses port 123.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [123.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection uses dst_port=123, which is typically used by NTP (Network Time Protocol), a common benign service. The connection state REJ is observed in DNS traffic, as documented in KB5, and is not inherently indicative of an attack. This suggests the flow may represent a legitimate NTP connection that was terminated early due to protocol behavior or configuration.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

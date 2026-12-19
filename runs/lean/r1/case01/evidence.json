@@ -1,0 +1,219 @@
+{
+ "OBS1": {
+  "tool": "inspect_traffic",
+  "call_id": "C7",
+  "data": {
+   "record_id": "r1595575",
+   "observations": [
+    {
+     "feature": "proto",
+     "value": "tcp",
+     "benign_share": 0.76,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "service",
+     "value": "http",
+     "benign_share": 0.476,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "benign_share": 0.844,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "history",
+     "value": "ShADadtTFf"
+    },
+    {
+     "feature": "dst_port",
+     "value": "80",
+     "benign_share": 0.477,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "duration",
+     "value": 16.52,
+     "benign_median": 16.52,
+     "benign_p05": 0.002365,
+     "benign_p95": 160.0,
+     "benign_percentile": 54.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 45000.0,
+     "benign_median": 3957.0,
+     "benign_p05": 0.0,
+     "benign_p95": 45000.0,
+     "benign_percentile": 98.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 1418000.0,
+     "benign_median": 8356.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7642000.0,
+     "benign_percentile": 92.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 410,
+     "benign_median": 42.0,
+     "benign_p05": 1.0,
+     "benign_p95": 2956.0,
+     "benign_percentile": 66.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 851,
+     "benign_median": 46.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7254.0,
+     "benign_percentile": 66.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 150.0,
+     "benign_median": 150.0,
+     "benign_p05": 48.17,
+     "benign_p95": 368.8,
+     "benign_percentile": 87.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 2.076,
+     "benign_median": 1.455,
+     "benign_p05": 0.0,
+     "benign_p95": 3.149,
+     "benign_percentile": 80.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 99.0,
+     "flag": "within benign p05-p95"
+    }
+   ],
+   "evidence_id": "OBS1"
+  }
+ },
+ "DET2": {
+  "tool": "run_detector",
+  "call_id": "C9",
+  "data": {
+   "record_id": "r1595575",
+   "model_id": "lgbm-5c-c170d7ef",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 1.0,
+    "bruteforce": 8.523e-07,
+    "dos": 2.765e-08,
+    "probe": 2.799e-09,
+    "web": 2.321e-07
+   },
+   "conformal_set": [
+    "benign"
+   ],
+   "conformal_alpha": 0.02,
+   "ambiguous": false,
+   "evidence_id": "DET2"
+  }
+ },
+ "SHAP3": {
+  "tool": "explain_prediction",
+  "call_id": "C11",
+  "data": {
+   "record_id": "r1595575",
+   "target_class": "benign",
+   "method": "TreeSHAP (lightgbm pred_contrib)",
+   "output_scale": "raw multiclass log-odds (softmax margin) for target_class",
+   "base_value": -5.987,
+   "raw_score": 5.651,
+   "predicted_class": "benign",
+   "contributions": [
+    {
+     "feature": "http_trans_depth",
+     "value": 20,
+     "shap": 4.745,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_bpp",
+     "value": 1708.0,
+     "shap": 1.54,
+     "effect": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 10290.0,
+     "shap": 1.148,
+     "effect": "supports"
+    },
+    {
+     "feature": "byte_ratio",
+     "value": 31.5,
+     "shap": 1.13,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 1418000.0,
+     "shap": 0.5116,
+     "effect": "supports"
+    }
+   ],
+   "evidence_id": "SHAP3"
+  }
+ },
+ "KB4": {
+  "tool": "search_knowledge",
+  "call_id": "C15",
+  "data": {
+   "passage_id": "zeek-conn-1",
+   "title": "Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) \u2013 conn_state values (part 1)",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25": 11.3,
+   "text": "Possible conn_state values: S0: Connection attempt seen, no reply. S1: Connection established, not terminated. SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. REJ: Connection attempt rejected. S2: Connection established and close attempt by originator seen (but no reply from responder). S3: Connection established and close attempt by responder seen (but no reply from originator). RSTO: Connection established, originator aborted (sent a RST). RSTR: Responder sent a RST.",
+   "evidence_id": "KB4"
+  }
+ },
+ "KB5": {
+  "tool": "search_knowledge",
+  "call_id": "C15",
+  "data": {
+   "passage_id": "zeek-conn-6",
+   "title": "Zeek documentation: conn.log",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25": 10.5,
+   "text": "They spoke the Domain Name System (DNS) protocol, identified by Zeek as DNS over UDP using UDP port 53 listening on 192.168.4.1. The connection state for this conversation is listed as SF, the same as the TCP version. However, UDP has no concept of state, leaving that duty to a higher level protocol. In the context of UDP, SF means that Zeek assesses the conversations as \u201cnormal establishment and termination\u201d of the \u201cconnection.\u201d Similarly, the history field is simply Dd, indicating that each party to the conversation sent data to the other.",
+   "evidence_id": "KB5"
+  }
+ },
+ "KB6": {
+  "tool": "search_knowledge",
+  "call_id": "C15",
+  "data": {
+   "passage_id": "imperva-slowloris-1",
+   "title": "What is Slowloris? | Examples & Mitigation Techniques",
+   "source": "Imperva Learning Center",
+   "url": "https://www.imperva.com/learn/ddos/slowloris/",
+   "bm25": 8.75,
+   "text": "Slowloris is an attack tool designed to enable a single machine to take down a server by flooding it with incomplete HTTP requests, without using a lot of bandwidth. ... The attack starts by Slowloris establishing multiple connections to the target\u2019s web server. It sends HTTP headers at regular intervals but does not terminate them, leaving the connection open indefinitely. This is referred to as a \u201cpartial request\u201d. HTTP headers are sent at a rate slow enough to keep the connection alive, but not so fast as to complete the request and free the slot.",
+   "evidence_id": "KB6"
+  }
+ }
+}

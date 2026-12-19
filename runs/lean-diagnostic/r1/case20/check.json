@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case20-lean-20261218T235729",
+ "case_id": "case20",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 6,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows benign characteristics in service and protocol, with proto=udp and service=- (benign share 0.171), and conn_state=SF (benign share 0.844).",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.3912, but the conformal set includes 'benign', 'bruteforce', and 'dos', indicating uncertainty and lack of exclusivity.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for the benign class shows strong contributions from conn_state=SF (+0.8315) and dst_port=3478 (+0.6017), indicating that these features are key to the model's benign prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed behavior (short duration, low bytes, single packet) is typical of a benign STUN handshake, not a sustained or volumetric attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of UDP port 3478 in standard IETF documentation (e.g., STUN) supports the interpretation that this flow is part of normal NAT traversal, not an attack.",
+   "evidence": [],
+   "supported": false,
+   "issues": [
+    "no evidence cited",
+    "numbers not in cited evidence [3478.0]",
+    "knowledge claim without KB evidence"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and dst_port=3478 are consistent with STUN (Session Traversal Utilities for NAT), a standard UDP service used in peer-to-peer networking. This service is benign and commonly used in 5G edge server environments for NAT traversal. The SHAP contributions for conn_state=SF and dst_port=3478 strongly support the benign classification, indicating that the flow is not anomalous in behavior.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

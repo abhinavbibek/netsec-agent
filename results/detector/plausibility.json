@@ -1,0 +1,150 @@
+{
+ "rule": "icmp->proto icmp; udp floods/scans->udp; syn/ack/tcp scans->tcp; web attacks->tcp and http or port 80/8080/8000; ssh->tcp and ssh or 22; ftp->tcp and ftp or 21",
+ "raw": {
+  "benign": {
+   "plausible": 1.0,
+   "rows": 170865
+  },
+  "dir_bruteforce": {
+   "plausible": 1.0,
+   "rows": 28566
+  },
+  "ftp": {
+   "plausible": 0.5293,
+   "rows": 13664
+  },
+  "http_flood": {
+   "plausible": 1.0,
+   "rows": 254314
+  },
+  "icmp": {
+   "plausible": 0.0241,
+   "rows": 24739
+  },
+  "os_fingerprinting": {
+   "plausible": 0.9465,
+   "rows": 62957
+  },
+  "portscan_tcp": {
+   "plausible": 0.9986,
+   "rows": 100000
+  },
+  "portscan_udp": {
+   "plausible": 0.9995,
+   "rows": 20336
+  },
+  "slowloris": {
+   "plausible": 0.8348,
+   "rows": 94887
+  },
+  "sql_injection": {
+   "plausible": 0.4577,
+   "rows": 1763
+  },
+  "ssh": {
+   "plausible": 0.1215,
+   "rows": 14902
+  },
+  "syn": {
+   "plausible": 0.9941,
+   "rows": 506451
+  },
+  "tcp_ack": {
+   "plausible": 0.9775,
+   "rows": 199304
+  },
+  "udp": {
+   "plausible": 0.8425,
+   "rows": 227408
+  },
+  "xss": {
+   "plausible": 0.3417,
+   "rows": 3661
+  }
+ },
+ "test_unique": {
+  "benign": {
+   "plausible": 1.0,
+   "rows": 11589
+  },
+  "dir_bruteforce": {
+   "plausible": 1.0,
+   "rows": 4315
+  },
+  "ftp": {
+   "plausible": 0.6631,
+   "rows": 1680
+  },
+  "http_flood": {
+   "plausible": 1.0,
+   "rows": 18897
+  },
+  "icmp": {
+   "plausible": 0.0232,
+   "rows": 3017
+  },
+  "os_fingerprinting": {
+   "plausible": 0.9596,
+   "rows": 8886
+  },
+  "portscan_tcp": {
+   "plausible": 0.9983,
+   "rows": 12078
+  },
+  "portscan_udp": {
+   "plausible": 1.0,
+   "rows": 2539
+  },
+  "slowloris": {
+   "plausible": 0.7792,
+   "rows": 8942
+  },
+  "sql_injection": {
+   "plausible": 0.1951,
+   "rows": 123
+  },
+  "ssh": {
+   "plausible": 0.1378,
+   "rows": 1771
+  },
+  "syn": {
+   "plausible": 0.9663,
+   "rows": 11387
+  },
+  "tcp_ack": {
+   "plausible": 0.9338,
+   "rows": 7837
+  },
+  "udp": {
+   "plausible": 0.8504,
+   "rows": 30939
+  },
+  "xss": {
+   "plausible": 0.2488,
+   "rows": 402
+  }
+ },
+ "test_unique_attack_plausible": 0.8819,
+ "detector_errors": {
+  "benign->dos": {
+   "rows": 1513,
+   "dns_or_stun": 0.518,
+   "port_443": 0.301
+  },
+  "bruteforce->dos": {
+   "rows": 830,
+   "dns_or_stun": 0.683,
+   "port_443": 0.088
+  }
+ },
+ "cases_implausible": [
+  "case05",
+  "case07",
+  "case10",
+  "case13",
+  "case20",
+  "case21",
+  "case23",
+  "case24"
+ ]
+}

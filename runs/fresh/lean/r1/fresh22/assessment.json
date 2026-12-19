@@ -1,0 +1,85 @@
+{
+ "case_id": "fresh22",
+ "record_id": "r1707079",
+ "investigation_id": "fresh22-lean-20261219T152147",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "explanation": "The observed flow shows UDP on port 3478 with conn_state=SF, which is consistent with DNS over UDP. KB4 confirms that DNS uses UDP port 53, but port 3478 is not standard for DNS. However, port 3478 is commonly used for STUN (Session Traversal Utilities for NAT), which is a benign service in 5G O-RAN edge server setups. SHAP3 shows positive contributions from dst_port=3478 and src_bpp=68.0 to the bruteforce class, but these values are typical of normal traffic. KB5 clarifies that conn_state=SF indicates a normal establishment and termination, which is benign. KB6 notes that SF is not a state for UDP but a label used in connection tracking, consistent with normal behavior. Thus, the flow is likely a benign service interaction."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behavior matches a benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign, with a score of 0.3803, and includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that features such as dst_port=3478 and src_bpp=68.0 contribute positively to the bruteforce class, but these values are typical of normal UDP traffic and not indicative of an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state SF is consistent with normal establishment and termination, as defined in KB5 and KB6, and is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "Port 3478 is used for STUN in 5G O-RAN edge servers, which is a benign service, as supported by KB4.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty. SHAP contributions do not represent real-world causality but model behavior, and thus cannot confirm an attack. Port 3478 is not standard for DNS or common services, and its use in STUN may be context-specific, requiring further validation in the testbed environment.",
+  "The flow record is a single connection; a single benign flow does not rule out broader attack patterns, but the observed values and service context support a benign interpretation."
+ ],
+ "recommended_response": "No action required. The flow is consistent with normal operation of a 5G O-RAN edge server service, specifically STUN, which is a benign component.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 165.251,
+  "joules": 4118.47,
+  "net_joules": 3758.629,
+  "input_tokens": 9386,
+  "output_tokens": 1032,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.093,
+  "llm_seconds": 164.776,
+  "peak_rss_mb": 4605.4
+ }
+}

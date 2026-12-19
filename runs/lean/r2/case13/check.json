@@ -1,0 +1,85 @@
+{
+ "investigation_id": "case13-lean-20261219T014943",
+ "case_id": "case13",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits a prolonged duration of 212.0 seconds, which is above the benign p95 (median 16.52, pct 95.7), as observed in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts the flow as a web attack with a score of 0.945, and the conformal set is ['web'], as reported in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that duration (212.0) and src_bpp (60.22) contribute positively to the web prediction, with raw log-odds contributions of +1.724 and +1.683 respectively, as in SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek documentation in KB4 defines OTH as a half-open connection, such as when a SYN is sent without a SYN-ACK, which may indicate a benign or anomalous service interaction rather than an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 clarifies that standard connection states like S1 and SF represent normal TCP connections, and that absence of byte counts in S1 indicates a benign, non-terminated connection, suggesting that OTH may not be indicative of an attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 notes that DNS traffic uses UDP and has no TCP state, implying that OTH may be a benign artifact in background services such as DNS, which are common in normal network operations.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state OTH (observed in OBS1) is not a standard state like S1 or SF, and KB4 and KB5 explain that OTH typically indicates half-open or abnormal TCP connections, such as when a SYN is sent without a SYN-ACK. KB6 notes that DNS traffic uses UDP and has no TCP state, suggesting that OTH may be a benign artifact in background services like DNS or web traffic. This implies that the flow could represent a legitimate service interaction rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,108 @@
+{
+ "investigation_id": "case01-base-20261218T195718",
+ "case_id": "case01",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 2,
+ "cited_ids": 17,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which in Zeek denotes normal establishment and termination of a TCP connection, as defined in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow's history 'ShADadtTFf' includes data (d) and FIN (f) packets, consistent with standard HTTP session behavior as described in KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "All traffic metrics (e.g., src_bytes, dst_bytes, duration) fall within the benign percentile ranges of the training data, as reported in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'benign' with a score of 1.0 and no other classes in the conformal set, indicating high confidence in the benign classification, as reported in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions show strong support from features such as http_trans_depth (SHAP: 4.745), dst_bpp (SHAP: 1.54), and dst_bytes (SHAP: 0.5116), which are indicative of normal HTTP traffic, as per SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The absence of any attack-related features (e.g., http_status_error = 0, which is benign) and the lack of any deviation from benign baselines confirm that this flow is not an attack, as per OBS1 and SHAP3.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of HTTP service on port 80 and normal TCP handshake behavior, as described in KB4 and KB5, supports the interpretation that this is a legitimate web service interaction.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF and history ShADadtTFf, as described in KB5, indicate normal establishment and termination of a UDP-based DNS or HTTP session. This is consistent with benign service behavior, where Zeek records the flow as 'normal' without any signs of attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The SHAP contributions show strong support from features like http_trans_depth and dst_bpp, which are associated with normal HTTP traffic. The history field 'ShADadtTFf' includes 'd' (data) and 'f' (FIN), which align with standard HTTP session behavior as defined in KB6, suggesting a legitimate user session rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

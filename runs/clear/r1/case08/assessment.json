@@ -1,0 +1,77 @@
+{
+ "case_id": "case08",
+ "record_id": "r0500917",
+ "investigation_id": "case08-clear-20261219T212050",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=REJ and dst_port=43446 are rare in benign traffic, but Zeek documentation shows that conn_state=REJ (RSTOS0) occurs during legitimate service initialization, such as DNS or other background services. KB5 notes that DNS over UDP uses port 53 and has a conn_state of SF, indicating that similar connection patterns may be benign. The absence of payload and short duration aligns with service discovery or initialization, not an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The connection attempt has a rare conn_state=REJ (OBS1), which is not common in benign traffic (0.0% of benign flows), but is documented in Zeek as a state where an originator sends a SYN followed by a RST (KB6). This is consistent with a legitimate service initialization attempt, not a malicious probe.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts 'probe' with a score of 1.0 (DET2), but the conformal set contains only 'probe', and no other class is present. However, SHAP analysis shows that duration, conn_state, and dst_port are strong contributors to the probe prediction, with positive log-odds (SHAP3), indicating the model is confident in this classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The dst_port=43446 is rare in benign traffic (0.0% of benign flows), but background services like DNS or mDNS may use non-standard ports during initialization. KB5 notes that DNS over UDP uses port 53, and while this is not 43446, the documentation implies that such initialization attempts are part of normal network behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The flow has no payload bytes (src_bytes=0.0, dst_bytes=0.0), a duration below the 5th percentile (7.4e-05), and a single packet (src_pkts=1, dst_pkts=1), which are typical of short, non-data-bearing connections such as service discovery or handshake attempts.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'probe' is based on model features, but the model may not distinguish between legitimate service initialization and malicious probing. The dst_port=43446 is not a known service port, and its use in a short connection with REJ state is not well documented in benign traffic.",
+  "The SHAP analysis shows strong contributions from duration and conn_state, but these features are also common in legitimate service initialization, as per KB4 and KB6. Without a known service or payload, the model cannot confirm whether this is a probe or a benign handshake."
+ ],
+ "recommended_response": "No action required. This flow is consistent with a benign service initialization attempt, such as a background service probing for availability. The connection was rejected, and no data was transferred, which is typical for such flows.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 192.112,
+  "joules": 4776.101,
+  "net_joules": 3891.49,
+  "input_tokens": 10241,
+  "output_tokens": 1117,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.08,
+  "llm_seconds": 191.615,
+  "peak_rss_mb": 4624.8
+ }
+}

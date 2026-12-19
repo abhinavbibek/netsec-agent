@@ -1,0 +1,84 @@
+{
+ "investigation_id": "case13-lean-20261218T213251",
+ "case_id": "case13",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits a duration of 212.0 seconds, which is significantly above the benign median of 16.52 seconds (pct 95.7), indicating prolonged activity.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts the class 'web' with a score of 0.945, and the conformal set contains only 'web', indicating high confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that duration (+1.724), src_bpp (+1.683), and conn_state=OTH (+1.152) are the strongest contributors to the web prediction, suggesting these features are key to the model's reasoning.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek documentation (KB4) defines conn_state=OTH as a half-open connection, such as when a SYN is sent but no SYN-ACK is received, which may not be typical of a legitimate web session and could indicate an attack or anomalous behavior.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 clarifies that conn_state values like S1 and SF indicate established connections, while OTH is not part of the standard established states, suggesting the flow is not a normal, fully established session.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 notes that DNS over UDP uses port 53 and has no TCP state, implying that a TCP OTH state in a DNS flow would be anomalous and may not be consistent with a benign service.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state OTH (Observed in OBS1) is defined in KB4 and KB5 as a half-open or abnormal TCP connection, such as when a SYN is sent but no SYN-ACK is received. This could indicate a benign service initialization or a failed handshake, especially if the flow is part of a normal service like DNS (KB6), which may use UDP but is not directly tied to TCP OTH. This suggests a benign alternative where the flow is a normal service probe or handshake failure.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

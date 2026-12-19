@@ -1,0 +1,108 @@
+{
+ "investigation_id": "case07-base-20261219T005813",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is S1, which in Zeek documentation (KB4) is defined as a connection established and not terminated, with no byte counts in the summary. This is distinct from SF (normal establishment and termination) and is consistent with a half-open connection.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The history field 'Sh' indicates that the originator sent a SYN followed by a FIN without receiving a SYN-ACK, as defined in KB6. This is a known pattern in half-open connections and is often exploited in DoS attacks to consume server resources.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.9511 and a conformal set of only 'dos', indicating high confidence in the classification, supported by SHAP contributions showing strong support from conn_state S1 and service '-', and opposition from src_bpp and src_pkts.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values for src_bytes, dst_bytes, and src_pkts are all low (0.0, 0.0, 4), which are within benign percentiles (6.0%, 10.0%, 23.0%), suggesting limited data transfer and low activity, which is typical of benign background services.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's SHAP contribution for conn_state S1 is +1.626, which strongly supports the 'dos' class, while contributions from src_bpp and src_pkts are negative, indicating that these features oppose the prediction. This suggests the model is sensitive to connection state and flow characteristics.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a half-open connection (Sh) and the absence of data transfer (src_bytes=0, dst_bytes=0) are consistent with a DoS attack pattern, as described in KB6, where such connections can be used to exhaust server resources without actual service delivery.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.0]"
+   ]
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection to port 443 (HTTPS) is common in benign traffic (OBS1), and the service field is '-', which is common in benign flows (OBS1), suggesting the flow may be part of a legitimate service, such as a web server or background service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state S1 and history Sh, as defined in KB5, indicate a half-open connection where the originator sent a SYN followed by a FIN without receiving a SYN-ACK. This is consistent with normal DNS or UDP traffic, where the connection is established and terminated without full handshake completion. In such cases, the flow may represent benign background service activity, especially if the service is DNS or a lightweight protocol with no data transfer.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The Zeek documentation in KB4 and KB6 defines S1 as a connection established and not terminated, with no byte counts in the summary. This is distinct from SF (normal establishment and termination), which would show byte counts. The history 'Sh' in KB6 specifically describes a half-open connection due to a SYN followed by a FIN without a SYN-ACK. This pattern is not inherently malicious but may be exploited in DoS attacks to consume resources. However, the absence of data transfer (src_bytes=0, dst_bytes=0) and low packet counts (src_pkts=4, dst_pkts=12) suggests limited activity, which is typical of benign background services.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

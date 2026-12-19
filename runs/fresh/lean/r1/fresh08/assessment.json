@@ -1,0 +1,89 @@
+{
+ "case_id": "fresh08",
+ "record_id": "r0516641",
+ "investigation_id": "fresh08-lean-20261219T135341",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "explanation": "The connection state S0 and history S indicate a TCP handshake attempt with no reply, which is consistent with a DNS or service discovery probe. KB6 notes that UDP connections use no state, and DNS over UDP is common on local networks. This suggests the flow may be a benign service discovery, such as a device querying DNS for a service, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a connection attempt with no reply, as indicated by conn_state=S0 and history=S, which is outside the benign baseline for duration and packet behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts 'probe' with a score of 0.9999 and a conformal set containing only 'probe', indicating high confidence in the probe classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that duration (2e-06) and src_bpp (44.0) are major contributors to the probe prediction, with contributions of +5.091 and +1.884 respectively, both significantly above benign baselines.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed duration (2e-06) is below the benign p05 (median 16.52) and src_bpp (44.0) is below the benign p05 (median 150.0), indicating anomalous behavior consistent with probing.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "KB4 and KB5 confirm that conn_state=S0 means a connection attempt with no reply, and history=S indicates a SYN without ACK, which is typical of a probe rather than a normal connection.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 notes that DNS over UDP is common on local networks and that UDP has no state, suggesting that a local DNS query could explain the observed connection, but this does not explain the short duration and lack of data transfer.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The benign alternative (e.g., DNS service discovery) is plausible given KB6, but the observed duration and src_bpp are far below benign baselines, making a benign explanation less likely.",
+  "The detector's conformal set contains only 'probe', but no feature-level analysis rules out benign service discovery, and the model does not provide a confidence in distinguishing between probe and benign service query."
+ ],
+ "recommended_response": "Block the source IP or initiate a deeper inspection of the flow for service-specific behavior, as the probe characteristics are consistent with a scanning or reconnaissance attack.",
+ "severity": "medium",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 147.16,
+  "joules": 3649.239,
+  "net_joules": 3301.704,
+  "input_tokens": 9447,
+  "output_tokens": 1004,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.061,
+  "llm_seconds": 146.722,
+  "peak_rss_mb": 5779.9
+ }
+}

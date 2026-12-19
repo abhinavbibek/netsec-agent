@@ -1,0 +1,58 @@
+diagnostic done Sat Dec 19 12:11:26 AM +0545 2026
+chunk 01 02 03 04 05 06 Sat Dec 19 12:11:39 AM +0545 2026
+{"model": "qwen3:4b-instruct-2507-q4_K_M", "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0", "params": "4.0B", "quant": "Q4_K_M", "host": "pop-os", "cpu": "x86_64", "python": "3.10.12", "idle_watts": 2.87, "rapl": true}
+base             case01 r2 benign                none       complete   valid=True unsupported=0/8 351s 18542+1252tok 8705.278J
+lean             case01 r2 benign                none       complete   valid=True unsupported=0/9 228s 17983+1497tok 5650.049J
+base             case02 r2 benign                none       complete   valid=True unsupported=1/8 272s 14417+1076tok 6725.377J
+lean             case02 r2 benign                none       complete   valid=True unsupported=0/6 112s 8940+804tok 2792.484J
+base             case03 r2 benign                none       complete   valid=True unsupported=0/7 260s 14384+1016tok 6442.124J
+lean             case03 r2 benign                none       complete   valid=True unsupported=0/6 108s 8897+765tok 2670.879J
+base             case04 r2 attack                dos        complete   valid=True unsupported=0/8 313s 14548+1248tok 7740.7J
+lean             case04 r2 attack                dos        complete   valid=True unsupported=0/6 144s 9476+1015tok 3563.484J
+base             case05 r2 attack                dos        complete   valid=True unsupported=1/8 342s 14625+1375tok 8472.733J
+lean             case05 r2 insufficient_evidence none       complete   valid=True unsupported=1/6 130s 9065+963tok 3221.91J
+base             case06 r2 insufficient_evidence none       complete   valid=True unsupported=0/7 300s 14726+1143tok 7416.438J
+lean             case06 r2 insufficient_evidence none       complete   valid=True unsupported=0/7 152s 9137+1135tok 3755.778J
+chunk 07 08 09 10 11 12 Sat Dec 19 12:57:52 AM +0545 2026
+{"model": "qwen3:4b-instruct-2507-q4_K_M", "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0", "params": "4.0B", "quant": "Q4_K_M", "host": "pop-os", "cpu": "x86_64", "python": "3.10.12", "idle_watts": 2.06, "rapl": true}
+base             case07 r2 attack                dos        complete   valid=True unsupported=1/9 366s 14529+1429tok 9069.172J
+lean             case07 r2 insufficient_evidence none       complete   valid=True unsupported=0/6 145s 9133+1077tok 3588.93J
+base             case08 r2 attack                probe      complete   valid=True unsupported=0/8 306s 14538+1224tok 7579.55J
+lean             case08 r2 attack                probe      complete   valid=True unsupported=0/6 130s 9491+884tok 3220.777J
+base             case09 r2 attack                probe      complete   valid=True unsupported=0/9 298s 14486+1191tok 7368.063J
+lean             case09 r2 attack                probe      complete   valid=True unsupported=0/8 150s 9384+1101tok 3730.43J
+base             case10 r2 insufficient_evidence none       complete   valid=True unsupported=0/6 286s 14724+1091tok 7080.12J
+lean             case10 r2 benign                none       complete   valid=True unsupported=0/7 151s 9056+1172tok 3748.619J
+base             case11 r2 insufficient_evidence none       complete   valid=True unsupported=0/8 287s 14625+1114tok 7099.669J
+lean             case11 r2 insufficient_evidence none       complete   valid=True unsupported=0/6 136s 9300+972tok 3380.9J
+base             case12 r2 insufficient_evidence none       complete   valid=True unsupported=0/9 288s 14523+1142tok 7116.695J
+lean             case12 r2 insufficient_evidence none       complete   valid=True unsupported=0/8 161s 9303+1200tok 3994.407J
+chunk 13 14 15 16 17 18 Sat Dec 19 01:43:55 AM +0545 2026
+{"model": "qwen3:4b-instruct-2507-q4_K_M", "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0", "params": "4.0B", "quant": "Q4_K_M", "host": "pop-os", "cpu": "x86_64", "python": "3.10.12", "idle_watts": 2.11, "rapl": true}
+base             case13 r2 attack                web        complete   valid=True unsupported=0/7 324s 14548+1217tok 8029.387J
+lean             case13 r2 insufficient_evidence none       complete   valid=True unsupported=0/7 161s 9430+1154tok 3982.13J
+base             case14 r2 attack                web        complete   valid=True unsupported=0/6 267s 14279+1103tok 6615.557J
+lean             case14 r2 attack                web        complete   valid=True unsupported=0/7 160s 9368+1178tok 3964.107J
+base             case15 r2 attack                web        complete   valid=True unsupported=0/8 279s 14407+1120tok 6912.323J
+lean             case15 r2 attack                web        complete   valid=True unsupported=0/6 136s 9371+954tok 3367.091J
+base             case16 r2 insufficient_evidence none       complete   valid=True unsupported=0/7 362s 22802+1231tok 8957.079J
+lean             case16 r2 insufficient_evidence none       complete   valid=True unsupported=1/5 122s 8999+898tok 3022.902J
+base             case17 r2 insufficient_evidence none       complete   valid=True unsupported=1/6 385s 22889+1321tok 9519.719J
+lean             case17 r2 benign                none       complete   valid=True unsupported=0/5 118s 9010+860tok 2937.05J
+base             case18 r2 insufficient_evidence none       complete   valid=True unsupported=0/7 364s 22528+1272tok 8996.574J
+lean             case18 r2 benign                none       complete   valid=True unsupported=0/6 183s 14293+1185tok 4527.825J
+chunk 19 20 21 22 23 24 Sat Dec 19 02:32:35 AM +0545 2026
+{"model": "qwen3:4b-instruct-2507-q4_K_M", "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0", "params": "4.0B", "quant": "Q4_K_M", "host": "pop-os", "cpu": "x86_64", "python": "3.10.12", "idle_watts": 2.07, "rapl": true}
+base             case19 r2 benign                none       complete   valid=True unsupported=0/7 341s 21734+1209tok 8449.431J
+lean             case19 r2 benign                none       complete   valid=True unsupported=0/8 131s 9266+925tok 3245.363J
+base             case20 r2 insufficient_evidence none       complete   valid=True unsupported=0/6 362s 23070+1195tok 8949.506J
+lean             case20 r2 benign                none       complete   valid=True unsupported=1/7 202s 14383+1323tok 5010.194J
+base             case21 r2 benign                none       complete   valid=True unsupported=0/6 323s 22425+1074tok 7995.814J
+lean             case21 r2 benign                none       complete   valid=True unsupported=0/7 126s 9366+866tok 3125.875J
+base             case22 r2 benign                none       complete   valid=True unsupported=0/6 356s 22675+1196tok 8818.434J
+lean             case22 r2 benign                none       complete   valid=True unsupported=0/6 173s 13484+1223tok 4273.728J
+base             case23 r2 insufficient_evidence none       complete   valid=True unsupported=0/6 361s 23062+1186tok 8917.335J
+lean             case23 r2 benign                none       complete   valid=True unsupported=1/7 190s 14450+1228tok 4710.242J
+base             case24 r2 benign                none       complete   valid=True unsupported=0/6 350s 22429+1209tok 8660.495J
+lean             case24 r2 benign                none       complete   valid=True unsupported=0/7 142s 9122+1045tok 3516.605J
+all done Sat Dec 19 03:24:19 AM +0545 2026

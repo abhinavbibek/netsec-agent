@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case23-base-20261218T225207",
+ "case_id": "case23",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 21,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior is consistent with benign UDP traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 0.4854 but includes benign in its conformal set, indicating ambiguity.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show that features like conn_state and dst_port support both benign and bruteforce classes, indicating no clear attack signature.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state SF and history Dd represent normal establishment and data exchange in UDP, typical of benign services like DNS.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014conn_state SF, history Dd, UDP on port 3478, and short duration\u2014are consistent with normal UDP connection establishment and data exchange. SHAP contributions show that features like conn_state, dst_port, and duration support both benign and bruteforce classes, indicating no unique attack signature. KB4, KB5, and KB6 confirm that SF and Dd represent benign behavior in UDP, typical of services like DNS. This supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "SHAP7",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model assigns a higher score to bruteforce (0.4854) than to benign (0.3246), and the conformal set includes both classes, indicating uncertainty. SHAP3 shows that features such as src_bpp and dst_port support bruteforce, while SHAP7 shows that conn_state and dst_bpp support benign. This conflicting model behavior suggests that the classifier is not confident in its prediction, and the attack classification lacks independent validation.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

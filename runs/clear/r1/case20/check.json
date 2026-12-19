@@ -1,0 +1,81 @@
+{
+ "investigation_id": "case20-clear-20261219T215842",
+ "case_id": "case20",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed flow shows a UDP connection with conn_state=SF and history=Dd, which are common in benign traffic (84.4% and 17.1% of benign flows respectively), as documented in KB5 and KB6.",
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts 'dos' with a score of 0.3912, but the conformal set includes 'benign', 'bruteforce', and 'dos', indicating uncertainty, as per DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows that features like conn_state=SF and src_pkts=1 push against the 'dos' classification, while o_syn=0 and files_total_bytes=0 push toward it. This indicates conflicting model behavior, as the model is not confident in attributing the flow to a dos attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test (CF7) resets dst_port, duration, src_bytes, and dst_bytes to benign medians, resulting in a dos score of 0.7541, which is higher than the original, suggesting that these features are not sufficient to justify a dos classification and that the model may be overfitting to non-essential values.",
+   "evidence": [
+    "CF7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The dst_port=3478 is uncommon in benign traffic (6.7%), but KB4 does not identify port 3478 as a known benign service. However, KB5 and KB6 confirm that conn_state=SF and history=Dd are normal for UDP, so the flow may represent a benign service on a non-standard port, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow has proto=udp, conn_state=SF, history=Dd, and dst_port=3478. KB4 explains that UDP DNS traffic uses port 53, but port 3478 is not DNS. However, KB5 and KB6 clarify that conn_state=SF and history=Dd are normal for UDP connections, and that UDP has no state, so SF is a valid and common state. The flow may represent a benign DNS-over-UDP service on a non-standard port, possibly a misconfiguration or edge server service. This is a plausible benign alternative.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

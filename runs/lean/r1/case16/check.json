@@ -1,0 +1,68 @@
+{
+ "investigation_id": "case16-lean-20261218T215648",
+ "case_id": "case16",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTO, which is a termination state and not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.6814, but includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that benign is supported by duration, dst_port, and src_bpp, all of which are within benign ranges or below median values.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The benign alternative is supported by Zeek documentation, which describes RSTO and history ShR as typical of normal connection termination, especially in DNS or other background services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTO and history ShR are consistent with a normal TCP connection termination, as documented in Zeek's conn_state values. KB4 explains that RSTO is a termination state, and KB5 notes that such states are typical in DNS over UDP, where state is managed at the protocol level. This supports a benign interpretation of the flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

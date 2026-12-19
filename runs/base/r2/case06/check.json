@@ -1,0 +1,90 @@
+{
+ "investigation_id": "case06-base-20261219T005003",
+ "case_id": "case06",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state is RSTR, which is a normal termination event in benign HTTP connections.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 1.0 and a conformal set of ['dos'], but this is contradicted by the benign context of the service and connection state.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution of 2.313 for 'conn_state' RSTR supports the model's prediction, but the contribution of -0.3382 for 'src_bpp' opposes it, indicating conflicting feature behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service is HTTP on port 8080, a common benign service, and all other features are within benign percentiles, as per OBS1.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The history field 'ShADTar' indicates a standard handshake and data flow, consistent with normal HTTP traffic as described in KB5.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state value 'RSTR' (Responder sent a RST) is a normal termination event, as documented in KB4. In benign services like HTTP, RSTR can occur during normal connection termination. The history field 'ShADTar' (as per KB5) indicates a handshake, data, and termination sequence, consistent with standard HTTP traffic. This supports a benign interpretation of the flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'dos' with a score of 1.0 and a conformal set of ['dos'], supported by SHAP contributions such as 2.313 for 'conn_state' RSTR. However, SHAP contributions do not imply real-world causality; the model may be overfitting to common benign patterns. The opposing SHAP contribution of -0.3382 for 'src_bpp' suggests a feature that contradicts the attack hypothesis, indicating model uncertainty.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

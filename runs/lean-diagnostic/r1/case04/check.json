@@ -1,0 +1,70 @@
+{
+ "investigation_id": "case04-lean-20261218T231620",
+ "case_id": "case04",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 9,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a dos attack with high confidence.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits atypical benign characteristics, including a very short duration and low src_bpp.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows strong negative contributions from conn_state=REJ and short duration, which are atypical for benign flows.",
+   "evidence": [
+    "SHAP3",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The dst_port=123 is a known benign service port (NTP), but its presence is not sufficient to override the detector's prediction.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "dst_port=123 is a known port for NTP, a benign service. The positive SHAP contribution suggests this feature supports the benign interpretation, indicating the flow may be a legitimate service request rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

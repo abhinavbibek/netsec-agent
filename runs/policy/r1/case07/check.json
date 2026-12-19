@@ -1,0 +1,93 @@
+{
+ "investigation_id": "case07-policy-20261219T155855",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 18,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a DoS attack with a score of 0.9511, and the conformal set is ['dos'], indicating a single-class prediction.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is S1, which is documented as a benign state in Zeek, where no byte counts are recorded and the connection is established but not terminated.",
+   "evidence": [
+    "OBS2",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for conn_state=S1 is +1.626, indicating a strong positive influence on the dos prediction, yet this feature is common in benign traffic and does not imply an attack.",
+   "evidence": [
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow has zero byte counts (src_bytes=0.0, dst_bytes=0.0), a duration of 16.27 seconds, and a service of '-', which are typical of short, non-data-heavy connections, such as DNS or TLS handshakes.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The dst_port=443 suggests a legitimate HTTPS connection, which is a common benign service, and the absence of file transfer (files_total_bytes=0.0) supports that this is not a file-based attack.",
+   "evidence": [
+    "OBS2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is contradicted by the observed values, which align with normal benign behavior, and the connection state S1 is explicitly defined as benign in Zeek documentation.",
+   "evidence": [
+    "OBS2",
+    "SHAP3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state S1 is defined in Zeek documentation as 'Connection established, not terminated', which is a standard benign state. Zero byte counts and a duration of 16.27 seconds are typical of short, established connections, such as those for DNS or other services. The service field is '-' and dst_port is 443, which may indicate a legitimate HTTPS connection. This flow is consistent with normal benign traffic, such as a client establishing a secure session with a server.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

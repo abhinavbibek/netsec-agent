@@ -1,0 +1,91 @@
+{
+ "investigation_id": "fresh24-policy-20261219T153712",
+ "case_id": "fresh24",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state=SF is consistent with benign traffic patterns.",
+   "evidence": [
+    "OBS7",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 53 is a known benign service (DNS), and its presence is not anomalous.",
+   "evidence": [
+    "OBS7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is contradicted by feature behavior when reset to benign medians, flipping to benign with a score of 0.6218.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution of conn_state=SF (-0.6328) indicates it is a strong feature of benign traffic, not an attack.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits no signs of attack behavior, such as high packet counts, large byte ratios, or SYN floods.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicted 'dos' with a score of 0.4501, but when features associated with DNS traffic\u2014such as conn_state=SF, dst_port=53, and files_total_bytes=0.0\u2014are reset to benign medians, the prediction flips to benign with a score of 0.6218. This indicates that the model's 'dos' classification is driven by features that are actually typical of benign DNS traffic. The observed values in OBS7 show that conn_state=SF is common in benign traffic (share 0.844), and dst_port=53 is present in 20.7% of benign flows, suggesting it is not anomalous. The SHAP contributions show that conn_state=SF contributes -0.6328 (a strong negative contribution), indicating it is a key feature distinguishing this flow from attack patterns. This supports the interpretation that the flow is benign.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "Zeek documentation (KB4) defines conn_state SF as normal establishment and termination, identical to S1, and notes that for SF there will be byte counts in the summary\u2014consistent with this flow's data. KB5 explains that DNS over UDP uses port 53 and that SF is the connection state for such traffic, with no UDP state concept, leaving state to higher-level protocols. KB6 details the state history letters, where 'h' (SYN+ACK) and 'd' (data) are typical in DNS handshakes. These passages confirm that a flow with SF and port 53 is a legitimate DNS query, a common benign service, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

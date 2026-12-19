@@ -1,0 +1,102 @@
+{
+ "investigation_id": "case02-base-20261218T200559",
+ "case_id": "case02",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 17,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state SF and service DNS are consistent with normal DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "All feature values fall within benign percentiles and are consistent with normal DNS behavior.",
+   "evidence": [
+    "OBS1",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns a high score to benign and negligible scores to attack classes, with no conformal uncertainty.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support from DNS-related features such as service dns, dst_port 53, and src_bpp, which are typical of benign DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of DNS over UDP on port 53 with SF state is a known benign pattern, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of port 5353 for mDNS queries is distinct from standard DNS on port 53, suggesting a potential misclassification or data anomaly.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed service DNS and conn_state SF are consistent with normal DNS traffic, where SF indicates a normal establishment and termination of a connection. This is supported by Zeek documentation stating that SF means 'normal establishment and termination' and that UDP has no concept of state, leaving it to higher-level protocols. The history field 'ShADTadtFf' shows data exchange, which is typical for DNS queries and responses.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'benign' with a score of 1.0 and no significant contributions from attack classes. SHAP contributions show strong support from features like src_bpp, service dns, and dst_port 53, which are typical of benign DNS traffic. However, KB6 notes that DNS queries for names ending in '.local' use mDNS over UDP port 5353, which is distinct from standard DNS on port 53. This suggests the flow might be mDNS, a benign service, but the observed port 53 and service dns do not align with this, indicating a potential misclassification or outlier in the data.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

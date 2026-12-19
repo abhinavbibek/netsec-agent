@@ -1,0 +1,86 @@
+{
+ "case_id": "fresh04",
+ "record_id": "r0033655",
+ "investigation_id": "fresh04-policy-20261219T133257",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The connection state RSTO, combined with zero byte counts and a dst_port of 22, is consistent with a DNS query initiated by a client to a server. KB4 and KB5 describe RSTO as a half-open connection that may occur during legitimate DNS or service discovery traffic. KB6 notes that DNS over UDP uses port 53 and has no TCP state, but the observed flow shows a TCP connection with RSTO, which may be a misclassification or a benign service interaction. The absence of data transfer (src_bytes=0.0, dst_bytes=0.0) and low src_bpp (40.0) aligns with benign DNS queries, which are common and typically short-lived."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a DOS attack with high confidence (score 1.0 vs. benign 1.26e-05), and the conformal set is single-class ['dos'].",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed connection state is RSTO, which is a half-open TCP connection. This is not a typical indicator of a DOS attack, as RSTO is commonly seen in legitimate traffic such as DNS queries or service discovery.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The flow shows zero data transfer (src_bytes=0.0, dst_bytes=0.0) and low src_bpp (40.0), which is consistent with a benign DNS query and not with a volumetric or sustained DOS attack.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model explanation shows a strong positive contribution from src_bpp=40.0 (+2.03) and conn_state=RSTO (+1.584), which are features that may be misaligned with a DOS attack. The absence of data transfer (files_total_bytes=0.0) and low packet counts (src_pkts=6) are not typical of a sustained attack and contradict the model's prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed dst_port=22 is unusual for a DNS query (which uses port 53), and this may indicate a misclassification or a misaligned service detection. However, KB6 notes that DNS over UDP uses port 53, and port 22 is typically used for SSH, which is not a DNS service.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'dos' is based on a single flow with minimal data transfer and a half-open connection, which is not typical of a DOS attack. The model's SHAP contributions highlight features that are more consistent with benign DNS traffic, contradicting the prediction.",
+  "The service field is missing (service=-), and the dst_port=22 is not typical for DNS, which may indicate a misclassification or a lack of service detection in the flow.",
+  "The flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which is inconsistent with a volumetric DOS attack, and the low src_bpp (40.0) is below the benign median (150.0), suggesting a benign interaction rather than an attack."
+ ],
+ "recommended_response": "The evidence does not support a DOS attack. The flow appears to be a benign service interaction, possibly a DNS query or a failed SSH connection, with a half-open connection state. The model prediction is likely incorrect due to misalignment with observed values. A human review is required to validate the service and port context and to confirm whether the connection state and data transfer are consistent with a legitimate service or an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 213.832,
+  "joules": 5278.735,
+  "net_joules": 4628.909,
+  "input_tokens": 12095,
+  "output_tokens": 1319,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.062,
+  "llm_seconds": 213.332,
+  "peak_rss_mb": 5318.4
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "case_id": "case23",
+ "record_id": "r0431317",
+ "investigation_id": "case23-policy-20261219T165535",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed connection state SF and dst_port 3478 are typical of benign services such as DNS, which operates on UDP port 53 and uses SF as a normal connection state. This indicates the flow may represent a legitimate DNS query, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector predicts bruteforce with a conformal set ['benign', 'bruteforce'], indicating uncertainty.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from src_bpp, dst_port, and duration, supporting the bruteforce prediction.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting key features to benign median flips the prediction to dos, showing instability in the model's confidence.",
+   "evidence": [
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed dst_port=3478 and conn_state=SF are within benign ranges, with SF being common in normal traffic like DNS.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction is contradicted by the benign nature of the connection state and port, which are typical of DNS traffic.",
+   "evidence": [
+    "OBS7",
+    "KB6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The conformal set includes both benign and bruteforce, and the model prediction is unstable under feature reset.",
+  "The observed conn_state=SF is normal and common in benign traffic such as DNS, which is not consistent with a brute-force attack.",
+  "No evidence of attack-specific behaviors (e.g., repeated failed login attempts, high volume of requests) is present in the flow record."
+ ],
+ "recommended_response": "Do not classify this flow as an attack. The observed values align with benign DNS traffic, and the model's prediction is unstable. Further analysis or a different detection model is required to resolve uncertainty.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 162.694,
+  "joules": 4032.753,
+  "net_joules": 3684.599,
+  "input_tokens": 14816,
+  "output_tokens": 1046,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.094,
+  "llm_seconds": 162.121,
+  "peak_rss_mb": 6422.5
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "case_id": "case15",
+ "record_id": "r0705627",
+ "investigation_id": "case15-base-20261218T214316",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB5"
+   ],
+   "explanation": "The observed value of http_status_error=1 is above the benign p95 threshold (100.0% percentile), and SHAP shows it contributes 5.011 to the web class. However, KB5 describes mDNS (Multicast DNS) as a benign service using UDP port 5353 for local network discovery. This suggests that a DNS-like query on .local could be a legitimate service, and an error in such a query might be misclassified. If the flow is part of a local service discovery, this could represent a benign event rather than an attack."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "explanation": "The feature 'conn_state' is 'SF' (SYN-Flushed), which is common in benign flows (benign_share=0.844), and SHAP shows a contribution of 0.5611. However, KB6 describes SYN flooding as a DoS attack that creates half-open connections. While this flow has a short duration and low packet counts, the presence of 'SF' state and a high 'http_status_error' could be consistent with a partial request attack. This raises the possibility of a DoS attack, though the model does not classify it as 'dos'."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 threshold (100.0%) and is a key indicator of a web-based attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with a raw score of 7.879 and a class score of 1.0, and the conformal set is ['web'], indicating high confidence in this classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution of 5.011 from 'http_status_error' strongly supports the web class, while other features like 'src_bpp' and 'duration' also contribute positively.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack mechanism described in KB4\u2014Slowloris\u2014matches the observed behavior of incomplete HTTP requests and status errors, which are typical in such attacks.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The benign alternative (e.g., mDNS or local DNS queries) is possible, as described in KB5, but does not explain the high http_status_error value or the model's prediction.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of 'SF' connection state and short duration is consistent with benign behavior, but KB6 links SYN flooding to DoS attacks, suggesting a potential misalignment with the model's 'web' class.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model does not classify 'dos' or 'probe' as likely, and the 'web' class is not explicitly tied to a DoS mechanism in the training data.",
+  "The benign share for 'http_status_error' is 100.0%, which contradicts the observed value of 1, suggesting a possible data labeling issue or misclassification.",
+  "The flow has a very short duration (0.155 seconds) and low packet counts (src_pkts=6, dst_pkts=5), which are typical of benign traffic, but the model still assigns high weight to web features."
+ ],
+ "recommended_response": "Block the flow or trigger a web-based DoS detection rule, as the observed status error and model prediction align with Slowloris-style attacks. Monitor for similar flows with repeated status errors and incomplete HTTP requests.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 297.288,
+  "joules": 7356.412,
+  "net_joules": 6434.007,
+  "input_tokens": 14297,
+  "output_tokens": 1252,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.067,
+  "llm_seconds": 296.885,
+  "peak_rss_mb": 10157.1
+ }
+}

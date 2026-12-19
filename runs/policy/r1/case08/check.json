@@ -1,0 +1,98 @@
+{
+ "investigation_id": "case08-policy-20261219T160223",
+ "case_id": "case08",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a probe attack with high confidence.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state REJ is rare in benign traffic and is strongly associated with probing.",
+   "evidence": [
+    "OBS9",
+    "KB3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 43446 is not a known service port and is outside typical benign usage, supporting probe behavior.",
+   "evidence": [
+    "OBS9",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The source byte and bandwidth metrics (src_bpp=44.0, src_ip_bytes=44) are below benign percentiles, indicating low-volume, one-way traffic typical of probing.",
+   "evidence": [
+    "OBS9",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model explanation supports probe as the primary class with strong contributions from conn_state=REJ and dst_port=43446.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack is consistent with active reconnaissance, as defined in MITRE ATT&CK T1595.",
+   "evidence": [
+    "KB8"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The benign alternative is possible due to UDP DNS traffic, where conn_state=REJ may be a result of protocol-level state handling, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ and low src_bpp and src_ip_bytes values are consistent with a benign DNS query over UDP, as UDP has no TCP state, and DNS queries are typically short-lived and low-volume. KB4 notes that DNS over UDP uses port 53 and has no concept of state, which may explain the REJ state being benign in this context.",
+   "evidence": [
+    "OBS9",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

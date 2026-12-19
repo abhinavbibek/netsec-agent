@@ -1,0 +1,81 @@
+{
+ "investigation_id": "case18-base-20261218T220706",
+ "case_id": "case18",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits typical benign DNS behavior with service DNS, dst_port 53, and conn_state SF.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns 0.2678 to benign and 0.3543 to bruteforce, with both classes in the conformal set.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that DNS service, src_bpp, and src_bytes support the bruteforce prediction, while DNS service, byte_ratio, and dst_port support the benign prediction.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values are within benign percentiles for duration, src_bytes, dst_bytes, src_pkts, dst_pkts, and src_bpp, indicating no deviation from typical benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB4 and KB5 confirm that SF conn_state in DNS traffic indicates normal establishment and termination, consistent with benign operations.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014DNS service, UDP port 53, conn_state SF, and short duration\u2014are typical of benign DNS traffic. SHAP contributions show that DNS service, byte_ratio, and http_status_error support both benign and bruteforce classes, indicating no unique attack signature. KB4 and KB5 confirm that SF conn_state in DNS traffic denotes normal establishment and termination, consistent with benign behavior. This suggests the flow is a legitimate DNS query, not an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "SHAP7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,71 @@
+{
+ "investigation_id": "case12-lean-20261218T233712",
+ "case_id": "case12",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 10,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed traffic is consistent with normal web service behavior.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with high confidence (score 0.9981) and excludes benign (score 0.00171), indicating a strong classification toward web traffic.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that features like src_bpp=255.4 and r_data=1 contribute positively to the web prediction, which aligns with typical HTTP traffic patterns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of errors (http_status_error=0) and normal packet and byte metrics support benign behavior.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "HTTP traffic on port 80 with conn_state=SF is a standard benign behavior, commonly seen in normal web browsing or service access. The high benign share for these features indicates that such flows are typically classified as benign in the dataset.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

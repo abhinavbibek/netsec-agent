@@ -1,0 +1,83 @@
+{
+ "investigation_id": "fresh19-policy-20261219T150604",
+ "case_id": "fresh19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a conformal set ['benign', 'bruteforce'], indicating uncertainty, but SHAP analysis supports benign with strong contributions from src_bpp, dst_port, byte_ratio, and conn_state.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values (OBS7) show that src_bpp=79.09, dst_port=8080, byte_ratio=0.4364, http_status_error=0, and conn_state=SF are all within benign ranges and medians, consistent with normal traffic.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test confirms that resetting src_bpp, dst_port, and byte_ratio to benign median values still results in a benign prediction (benign 0.3522 \u2192 0.9542), indicating robustness of the benign classification.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "conn_state SF corresponds to normal establishment and termination, as documented in Zeek's Conn::Info record (KB4), and is consistent with benign services like DNS over UDP (KB5), which is a common benign service on port 8080.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [8080.0]"
+   ]
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a DNS service on port 8080 (KB5) and the normal state history (KB6) support that this flow is part of a benign service, not an attack.",
+   "evidence": [
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [8080.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes both 'benign' and 'bruteforce', but SHAP contributions show strong support for benign (src_bpp=79.09 +0.5296; dst_port=8080 +0.4712; byte_ratio=0.4364 +0.4525; http_status_error=0 +0.4441; conn_state=SF +0.4335). A what-if test confirms that resetting these features to benign median values still results in a benign prediction (benign 0.3522 \u2192 0.9542). The observed values (OBS7) are within benign ranges: src_bpp=79.09 (normal), dst_port=8080 (benign share 0.0221), byte_ratio=0.4364 (normal), http_status_error=0 (normal), conn_state=SF (benign share 0.844). This indicates that the flow is consistent with benign service behavior, such as DNS over UDP on port 8080, which is a common benign service.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

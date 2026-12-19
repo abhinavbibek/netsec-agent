@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh22-policy-20261219T152434",
+ "case_id": "fresh22",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits characteristics consistent with DNS traffic, which is a benign service.",
+   "evidence": [
+    "OBS7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction includes bruteforce, but SHAP analysis shows strong contributions from dst_port=3478 and src_bpp=68.0, which are not indicative of brute-force attacks.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes both benign and bruteforce, but the observed values align with benign traffic, and conn_state=SF has a benign share of 84.4% in the dataset.",
+   "evidence": [
+    "DET1",
+    "OBS7",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The feature 'conn_state=SF' is normal for established connections and is specifically documented as standard for DNS in Zeek, indicating a benign origin.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The feature 'dst_port=3478' is a valid DNS port, and its presence in benign traffic is confirmed by OBS7 with a benign share of 0.0674.",
+   "evidence": [
+    "OBS7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed dst_port=3478 and conn_state=SF are consistent with DNS traffic, which is a benign service. KB5 confirms that DNS over UDP uses port 3478 and that conn_state=SF is standard for such connections, even though UDP lacks TCP state. This suggests the flow is part of normal DNS operations, not an attack.",
+   "evidence": [
+    "SHAP2",
+    "OBS7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

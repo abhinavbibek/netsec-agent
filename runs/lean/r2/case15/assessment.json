@@ -1,0 +1,85 @@
+{
+ "case_id": "case15",
+ "record_id": "r0705627",
+ "investigation_id": "case15-lean-20261219T020418",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and http_status_error=1 are consistent with a normal TCP connection (SF) and a DNS query (KB5), where HTTP status errors may arise due to DNS resolution or client-side misbehavior. This suggests a benign service interaction, such as a client retrieving a resource via HTTP over DNS, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 (median 0.0), indicating abnormal behavior in a web service interaction.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the class as 'web' with a score of 1.0, and the benign score is 2.757e-07, indicating strong confidence in a web attack classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that the HTTP status error (value 1) contributes +5.011 log-odds, which is the dominant feature driving the prediction of a web attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek conn_state=SF indicates a normal TCP connection establishment and termination, which is consistent with benign behavior, but combined with an HTTP status error, it may reflect a malformed or incomplete request, as seen in Slowloris attacks (KB6).",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a DNS connection (KB5) and an HTTP service (OBS1) suggests a legitimate client-server interaction, which could be benign, but the HTTP status error may indicate a failure in service handling, possibly due to an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The HTTP status error may arise from benign client behavior or DNS resolution, not necessarily an attack.",
+  "The model's prediction is based on a single flow and does not confirm the attack's intent or impact.",
+  "No packet-level analysis or payload inspection is available to confirm whether the request was malformed or part of a known attack pattern."
+ ],
+ "recommended_response": "Initiate a deeper inspection of the client-side behavior and the full HTTP request stream to confirm whether the status error is due to a legitimate client error or an attack. Monitor for repeated occurrences of similar flows to assess attack patterns.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 135.777,
+  "joules": 3367.091,
+  "net_joules": 3081.141,
+  "input_tokens": 9371,
+  "output_tokens": 954,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.059,
+  "llm_seconds": 135.359,
+  "peak_rss_mb": 7032.0
+ }
+}

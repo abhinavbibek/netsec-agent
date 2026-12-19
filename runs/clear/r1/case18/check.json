@@ -1,0 +1,71 @@
+{
+ "investigation_id": "case18-clear-20261219T215323",
+ "case_id": "case18",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour matches standard DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a class with a score of 0.2678 for benign, and includes benign in its conformal set.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for benign, with positive contributions from service=dns, dst_port=53, and http_status_error=0.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge confirms that DNS over UDP with conn_state SF is a standard, legitimate flow and that SF indicates normal establishment and termination.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow shows a DNS UDP query on port 53 with conn_state SF, which is standard for DNS traffic. The detector includes 'benign' in its conformal set and assigns it a score of 0.2678, with SHAP contributions indicating strong support from service=dns, dst_port=53, and http_status_error=0. KB4 and KB5 confirm that DNS over UDP with conn_state SF is a legitimate, common benign service, and that SF reflects normal establishment and termination. This supports the interpretation that the flow is benign and not an attack.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

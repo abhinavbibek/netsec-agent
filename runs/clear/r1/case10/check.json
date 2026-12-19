@@ -1,0 +1,72 @@
+{
+ "investigation_id": "case10-clear-20261219T212705",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed flow shows normal TCP connection behavior with conn_state SF and history ShADTadtfFrrr, which are standard for benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 0.8913, but this is contradicted by the SHAP explanation, which shows negative contributions from r_rst and duration, features inconsistent with brute-force attacks.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The benign class has a score of 0.0001379 and is not supported by SHAP contributions, which push toward benign via dst_port=443 and http_status_error=0, while pushing away via r_rst and duration.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a normal connection with no errors or RSTs, and a standard HTTPS destination port, suggests a legitimate service interaction rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state SF and history ShADTadtfFrrr are consistent with normal TCP connection establishment and termination, as documented in Zeek's conn_state and history definitions. This behavior is typical of benign services such as HTTPS (dst_port=443), including DNS over TCP or standard web traffic. The presence of a full handshake and termination without RST or error flags supports a legitimate, non-attack flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

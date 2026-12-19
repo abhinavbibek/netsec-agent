@@ -1,0 +1,104 @@
+{
+ "case_id": "case11",
+ "record_id": "r0442313",
+ "investigation_id": "case11-policy-20261219T161309",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS7",
+    "KB4"
+   ],
+   "explanation": "The connection uses FTP on port 21, which is a benign service. KB4 notes that UDP has no concept of state, and DNS over UDP is typically benign. However, FTP on port 21 is not benign in this context because it is used in a high-volume, repeated manner with high src_bpp and duration, which contradicts typical benign FTP usage. Thus, this is not a benign service instance in this flow."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow is classified as bruteforce by the detector.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed features support the bruteforce class, including service=ftp, dst_port=21, src_bpp=56.86, and duration=2.865.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The service=ftp and dst_port=21 are not present in benign traffic, as shown by their 0% benign share in OBS7.",
+   "evidence": [
+    "OBS7",
+    "KB3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The high src_bpp and src_bytes are consistent with repeated connection attempts, a hallmark of brute-force attacks.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration of 2.865 seconds is typical for a single connection attempt, not a long-lived session, which is consistent with a brute-force attack.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction remains stable even when key features are reset to benign median values, indicating robustness.",
+   "evidence": [
+    "CF6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack is consistent with known FTP brute-force patterns, as described in MITRE ATT&CK DET0376 (KB5), which detects network enumeration via sequential port probing.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The connection state is ESTABLISHED, which is typical for FTP, and not a state that would indicate a denial-of-service or probe.",
+   "evidence": [
+    "KB3"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow does not contain HTTP status errors (http_status_error=0), which could be expected in a web attack but is not relevant to FTP brute-force. This absence does not contradict the classification, as FTP brute-force does not rely on HTTP responses.",
+  "The attack is inferred from a single flow; without additional flows or temporal context, it is not possible to confirm whether this is part of a larger attack campaign."
+ ],
+ "recommended_response": "Block FTP connections from this source IP on port 21 to prevent further brute-force attempts.",
+ "severity": "medium",
+ "suspected_class": "bruteforce",
+ "usage": {
+  "seconds": 241.845,
+  "joules": 5988.295,
+  "net_joules": 5457.915,
+  "input_tokens": 18015,
+  "output_tokens": 1549,
+  "llm_calls": 9,
+  "tool_calls": 5,
+  "tool_seconds": 0.077,
+  "llm_seconds": 241.268,
+  "peak_rss_mb": 6434.1
+ }
+}

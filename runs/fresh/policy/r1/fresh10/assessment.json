@@ -1,0 +1,83 @@
+{
+ "case_id": "fresh10",
+ "record_id": "r0444056",
+ "investigation_id": "fresh10-policy-20261219T141002",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state SF is documented as normal for SSH sessions in Zeek, and UDP-based DNS connections also show SF. This suggests that the observed conn_state=SF is consistent with benign service behavior, such as DNS or SSH, and does not inherently indicate an attack. The absence of a payload or error in the flow may reflect a normal connection rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a bruteforce attack with high confidence, as evidenced by DET1: bruteforce 1.0, benign 1.421e-05, dos 1.281e-05; conformal set ['bruteforce'].",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution shows a strong positive impact from service=ssh (+5.985) and dst_port=22 (+0.6477), which are key indicators of SSH brute-force attempts. The feature src_bpp=169.9 (+1.913) and duration=7.83 (+0.5377) are consistent with repeated login attempts, while files_total_bytes=0.0 (+0.3781) indicates no file transfer, typical of credential guessing.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed values show service=ssh (benign share 2e-05), dst_port=22 (benign share 0.0), and conn_state=SF (benign share 0.844). The negligible benign share for dst_port=22 indicates it is atypical and consistent with an SSH attack, while the high benign share for conn_state=SF aligns with normal SSH session behavior.",
+   "evidence": [
+    "OBS9",
+    "KB3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The attack is interpreted as a brute-force attempt on SSH (port 22) based on MITRE ATT&CK T1110.001, which describes password guessing attacks using common credentials, and KB6 confirms that such attacks target SSH services.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a service=ssh and dst_port=22 with no HTTP status error (http_status_error=0) and no file transfer (files_total_bytes=0.0) is consistent with a login attempt rather than a data transfer or web service interaction.",
+   "evidence": [
+    "SHAP2",
+    "OBS9"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The connection state SF is common in benign traffic (benign share 0.844), and the absence of a payload or error may reflect a normal SSH session rather than an attack. This creates a potential ambiguity between a benign SSH connection and a brute-force attempt.",
+  "The detector's conformal set contains only one class (bruteforce), but the observed values for service and port are not uniquely tied to attacks\u2014other benign services may use SSH or port 22 in normal operations. Without additional traffic context (e.g., multiple flows or volume), the attack is inferred from a single flow."
+ ],
+ "recommended_response": "Block SSH access from the source IP (169.9) on port 22 to prevent further brute-force attempts. Monitor for repeated attempts and consider rate limiting or authentication hardening.",
+ "severity": "medium",
+ "suspected_class": "bruteforce",
+ "usage": {
+  "seconds": 241.876,
+  "joules": 5990.191,
+  "net_joules": 5385.02,
+  "input_tokens": 15976,
+  "output_tokens": 1334,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.063,
+  "llm_seconds": 241.325,
+  "peak_rss_mb": 5356.2
+ }
+}

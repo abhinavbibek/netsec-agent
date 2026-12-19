@@ -1,0 +1,72 @@
+{
+ "investigation_id": "case05-clear-20261219T210817",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection behavior shows a TCP flow to port 443 with no data transfer (src_bytes=0, dst_bytes=0), which is common in benign traffic and consistent with a service termination.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.991, but the benign class score is only 0.008324, and SHAP analysis shows features like dst_port=443 and conn_state=RSTO push toward benign, indicating a conflict between model prediction and actual observations.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state RSTO (originator aborted) is a normal termination event, as documented in Zeek's conn_state values (KB4), and is not inherently indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Port 443 is a standard HTTPS service, used for benign web traffic, as confirmed by KB4 and KB5, which show that such services are typically benign and operate normally with standard connection states.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection to port 443 with conn_state=RSTO and zero data bytes is consistent with a normal HTTPS service termination. SHAP analysis shows that dst_port=443 and conn_state=RSTO contribute positively to the benign class, indicating that the flow aligns with typical benign behavior. KB4 and KB6 confirm that RSTO can occur during normal connection termination, and port 443 is a standard service for HTTPS, which is benign. This suggests the flow is not an attack but a legitimate service interaction.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

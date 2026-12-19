@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case11-lean-20261218T233451",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 3,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows a service=ftp with a benign share of 0.0, indicating it is not typical in benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts bruteforce with a score of 1.0, and the conformal set includes only bruteforce, suggesting a high model confidence in an attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows a strong negative contribution from dst_port=21 and service=ftp, which supports the model's prediction of bruteforce.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state is SF (established), and the history includes stable patterns (ShAdtDTaFf), which are typical of legitimate, benign sessions.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of bruteforce is contradicted by the observed connection state and history, which align with benign service behavior.",
+   "evidence": [
+    "OBS1",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "FTP service with established connection state (SF) and a history indicating a stable session (ShAdtDTaFf) is consistent with a legitimate, benign file transfer. The low benign share for service=ftp may reflect rarity in training data, not actual malicious intent.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

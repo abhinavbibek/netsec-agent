@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case03-policy-20261219T154713",
+ "case_id": "case03",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts benign with high confidence (score 0.9934) and a single-class conformal set ['benign'], indicating no attack classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows a DNS query over UDP on port 53 with conn_state=SF, which is consistent with normal DNS operation as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model explanation (SHAP3) highlights service=dns (+1.892) and dst_port=53 (+0.7348) as key contributors to the benign prediction, indicating that these features are strongly aligned with benign DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is interpreted as normal establishment and termination, as defined in KB5, and is not inconsistent with benign DNS traffic, even though UDP lacks traditional connection states.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The traffic pattern (duration, byte counts, packet counts) is within normal ranges, with no signs of abnormal volume or duration that would suggest a DoS or probing attack.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of DNS over UDP on port 53 in a 5G O-RAN edge server environment is a plausible benign service, especially if the server supports local device discovery, as described in KB4 and KB6.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS over UDP on port 53 with conn_state=SF could be part of a multicast DNS (mDNS) query for a .local. domain, as specified in KB6. This is a benign service used in local network discovery, such as on IoT devices or macOS systems, and is not inherently malicious. The presence of such a flow in a 5G O-RAN testbed edge server may reflect normal operational traffic, especially if the server is involved in local device communication.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

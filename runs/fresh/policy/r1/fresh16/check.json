@@ -1,0 +1,85 @@
+{
+ "investigation_id": "fresh16-policy-20261219T144503",
+ "case_id": "fresh16",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes multiple classes (benign, bruteforce, dos), indicating uncertainty in classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong support for the 'dos' class via conn_state=SF and o_syn=0, but o_syn=0 is not a reliable indicator of attack as resetting it to benign median increases the dos score.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values in the flow are consistent with benign traffic: conn_state=SF (benign share 0.844), src_pkts=2, src_bpp=68.0, files_total_bytes=0.0, dst_bpp=60.0, byte_ratio=0.7901, and dst_port=3478 (a DNS port).",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of conn_state=SF and dst_port=3478 is consistent with normal DNS traffic, as documented in KB5 and KB6, which confirm that SF is normal for TCP and that DNS over UDP uses port 53 and SF.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector predicts a dos attack (score 0.4379) with a conformal set including benign, bruteforce, and dos. SHAP analysis shows strong support for dos via conn_state=SF (-0.4757), o_syn=0 (+0.4021), and src_bpp=68.0 (-0.3476). However, a what-if test shows that resetting o_syn to benign median increases the dos score to 0.7217, indicating that o_syn=0 is not a reliable indicator of attack. The observed values in OBS7 show that conn_state=SF is common in benign traffic (share 0.844), src_pkts=2, src_bpp=68.0, files_total_bytes=0.0, dst_bpp=60.0, and byte_ratio=0.7901 are all within normal ranges. This suggests the flow is consistent with benign service behavior.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "KB4 explains that conn_state history uses letters like 's', 'h', 'a', 'd', 'f', 'r', 'c', 'g' to represent packet types. KB5 clarifies that conn_state=SF means normal establishment and termination, same as S1, and that SF is used in legitimate TCP connections. KB6 notes that DNS over UDP uses port 53 and has conn_state=SF, confirming that SF is normal for UDP-based services like DNS. This indicates that the observed conn_state=SF and dst_port=3478 (a DNS port) are consistent with benign DNS traffic, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  }
+ ],
+ "valid": true
+}

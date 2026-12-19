@@ -1,0 +1,93 @@
+{
+ "case_id": "case18",
+ "record_id": "r1561140",
+ "investigation_id": "case18-policy-20261219T163614",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed service=dns and conn_state=SF are standard in benign DNS traffic. Zeek documentation confirms that DNS over UDP using port 53 with conn_state SF is a normal, expected flow in network operations. This indicates the flow is consistent with a legitimate DNS query, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong positive contributions from service=dns and src_bpp=68.0, which are features typical of benign DNS traffic.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting key features to benign medians results in a flipped prediction (bruteforce \u2192 dos), demonstrating instability and inconsistency in the model's confidence.",
+   "evidence": [
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed service=dns and conn_state=SF are common in benign network traffic, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The absence of http_status_error=0 and normal byte counts aligns with expected benign behavior, not an attack signature.",
+   "evidence": [
+    "OBS7"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is contradicted by the benign nature of the observed service and connection state, and the instability of the prediction under feature reset.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes (benign, bruteforce), which reduces confidence in any single classification.",
+  "The model prediction is unstable under feature reset, indicating a lack of robustness in its reasoning.",
+  "The observed values (service=dns, conn_state=SF) are standard in benign DNS traffic, and no attack-specific behavior is present.",
+  "No evidence of DoS, probing, or web attack indicators (e.g., high packet rates, port scans, or error responses) is present in the flow record."
+ ],
+ "recommended_response": "Do not classify this flow as an attack. The flow exhibits characteristics of a legitimate DNS query and is consistent with benign network activity. Further investigation of other flows or extended traffic patterns is recommended to rule out broader anomalies.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 175.421,
+  "joules": 4348.155,
+  "net_joules": 3974.207,
+  "input_tokens": 14735,
+  "output_tokens": 1165,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.088,
+  "llm_seconds": 174.869,
+  "peak_rss_mb": 6682.4
+ }
+}

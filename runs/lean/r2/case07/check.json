@@ -1,0 +1,82 @@
+{
+ "investigation_id": "case07-lean-20261219T010421",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is S1, which is a normal established connection as defined in Zeek documentation (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.9511, but SHAP3 shows strong positive contributions to the benign class from src_bpp=52.0 and conn_state=S1, indicating a misalignment between model prediction and actual traffic features.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack profile described in KB6 (Slowloris) requires incomplete HTTP requests and multiple connections, which are not reflected in the observed zero byte counts or connection state S1.",
+   "evidence": [
+    "DET2",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of byte counts and the presence of a normal connection state (S1) on port 443 are consistent with benign HTTPS traffic, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=S1 and dst_port=443 are consistent with a normal HTTPS connection. Zeek documentation (KB4) confirms that S1 indicates a connection established and not terminated, which is typical for legitimate traffic. KB5 describes DNS over UDP on port 53, but this does not apply here as the destination is 443. The absence of byte counts in the summary (as noted in KB4) is expected for S1 and does not indicate an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'dos' with a score of 0.9511, but SHAP3 shows strong positive contributions to the benign class from src_bpp=52.0 and conn_state=S1, indicating that the model's prediction is not well-supported by actual traffic features. KB6 describes Slowloris as an attack that establishes many connections with incomplete HTTP headers, which would show different patterns\u2014such as high packet counts, non-zero byte flows, and repeated connection attempts\u2014none of which are observed here.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

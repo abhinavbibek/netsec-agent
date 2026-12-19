@@ -1,0 +1,58 @@
+{
+ "investigation_id": "case24-lean-20261219T000920",
+ "case_id": "case24",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 5,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 5,
+ "claims": 4,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows normal DNS traffic behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.41, but includes 'benign' in its conformal set.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for benign features, such as service=dns and dst_port=53.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values match typical benign DNS traffic. A DNS query with established connection state (SF) and standard port 53 is common and expected in normal network operations. The SHAP contributions confirm that these features strongly support the benign classification.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

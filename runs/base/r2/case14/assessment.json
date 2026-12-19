@@ -1,0 +1,84 @@
+{
+ "case_id": "case14",
+ "record_id": "r0904749",
+ "investigation_id": "case14-base-20261219T015226",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB5"
+   ],
+   "explanation": "The observed http_status_error=1 is above the benign p95 (100.0%) and is strongly supported by SHAP (5.136), but KB5 describes mDNS DNS queries on port 5353, which is unrelated to HTTP status errors. This suggests that the error may be a benign service behavior, such as a local DNS query, rather than an attack. However, no such service is indicated in the flow record."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB6"
+   ],
+   "explanation": "The presence of an HTTP connection with http_status_error=1 could be interpreted as a cross-site scripting (XSS) attack, as described in KB6. However, XSS typically involves user input injection and is not associated with a single connection with a short duration and low packet counts. The observed values (duration=0.1074, src_pkts=14, dst_pkts=12) are inconsistent with the volume and duration of a typical XSS attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows an HTTP connection with http_status_error=1, which is above the benign p95 (100.0%) as observed in OBS1.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the class as 'web' with a raw score of 5.525 and a contribution of 5.136 from http_status_error, which is a strong indicator of a web-based attack as per SHAP3.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack is interpreted as a Slowloris DoS variant, as described in KB4, where incomplete HTTP requests are sent to keep connections open, matching the observed http_status_error=1.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The benign alternative is not supported, as KB5 and KB6 describe unrelated services (mDNS and XSS) that do not explain the observed values or the HTTP status error in this context.",
+   "evidence": [
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow record contains only one connection, and the duration (0.1074) and packet counts (14/12) are low, which may not reflect a sustained attack. This limits the ability to confirm a DoS attack over time.",
+  "The model's prediction of 'web' is not supported by any feature that is clearly malicious or out of bounds in other classes (e.g., dos, probe, bruteforce), and the conformal set only includes 'web'. However, the benign share for http_status_error is 100.0%, which contradicts the observed value.",
+  "The knowledge base passage KB4 describes Slowloris, but does not specify the exact conditions under which http_status_error=1 occurs in a connection record. This introduces uncertainty about whether the error is a direct indicator of the attack."
+ ],
+ "recommended_response": "Block the source IP and monitor for further connections with http_status_error=1 and high duration. Deploy rate-limiting on HTTP ports to mitigate potential Slowloris attacks.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 267.256,
+  "joules": 6615.557,
+  "net_joules": 6052.711,
+  "input_tokens": 14279,
+  "output_tokens": 1103,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.063,
+  "llm_seconds": 266.83,
+  "peak_rss_mb": 5752.6
+ }
+}

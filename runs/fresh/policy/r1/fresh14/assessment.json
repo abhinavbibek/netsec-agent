@@ -1,0 +1,91 @@
+{
+ "case_id": "fresh14",
+ "record_id": "r0904449",
+ "investigation_id": "fresh14-policy-20261219T143403",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "SHAP2",
+    "KB4"
+   ],
+   "explanation": "The high SHAP contribution from http_status_error=1 +4.65 and the presence of conn_state=SF suggest a DNS query, not a web attack. DNS over UDP using port 53 is a benign service, and Zeek documentation confirms that SF is the normal state for such connections, with no byte counts in the summary, which aligns with UDP behavior."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector's conformal set contains only 'web', indicating a single-class prediction.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed connection state is SF, which is consistent with normal establishment and termination of a benign service, as documented in KB3 and KB4.",
+   "evidence": [
+    "OBS6",
+    "KB3",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "All traffic metrics\u2014src_bpp=145.0, dst_bytes=43950.0, duration=3.555, byte_ratio=4.504\u2014are within normal ranges and do not deviate from benign traffic patterns.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP explanation shows strong contributions from http_status_error and files_total_bytes, which are more consistent with DNS query behavior than a web attack, as supported by KB4.",
+   "evidence": [
+    "SHAP2",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction of 'web' is not supported by the observed values or protocol context, as SF and UDP port 53 are typical of DNS, a benign service.",
+   "evidence": [
+    "SHAP2",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a connection state SF with byte counts indicates a TCP connection, which is not typical for UDP-based DNS, but KB4 clarifies that SF is used in both TCP and UDP contexts for normal connections.",
+   "evidence": [
+    "OBS6",
+    "KB4"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The model assigns a high score to 'web' (1.0) and a very low score to benign (1.063e-06), which may reflect a misclassification due to overlapping features between DNS and web traffic. This discrepancy is not resolved by the observed values or protocol context.",
+  "The SHAP contributions do not distinguish between HTTP and DNS, and the feature 'http_status_error' may be a red herring in this context, as DNS queries do not typically return HTTP status codes."
+ ],
+ "recommended_response": "No action required. This flow is consistent with benign DNS traffic and does not exhibit signs of a DoS, probing, brute-force, or web attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 149.33,
+  "joules": 3703.537,
+  "net_joules": 3375.782,
+  "input_tokens": 10101,
+  "output_tokens": 1041,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.069,
+  "llm_seconds": 148.888,
+  "peak_rss_mb": 5944.3
+ }
+}

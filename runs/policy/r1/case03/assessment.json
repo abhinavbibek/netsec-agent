@@ -1,0 +1,91 @@
+{
+ "case_id": "case03",
+ "record_id": "r1563486",
+ "investigation_id": "case03-policy-20261219T154713",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB6"
+   ],
+   "explanation": "The observed DNS over UDP on port 53 with conn_state=SF could be part of a multicast DNS (mDNS) query for a .local. domain, as specified in KB6. This is a benign service used in local network discovery, such as on IoT devices or macOS systems, and is not inherently malicious. The presence of such a flow in a 5G O-RAN testbed edge server may reflect normal operational traffic, especially if the server is involved in local device communication."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts benign with high confidence (score 0.9934) and a single-class conformal set ['benign'], indicating no attack classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed traffic shows a DNS query over UDP on port 53 with conn_state=SF, which is consistent with normal DNS operation as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model explanation (SHAP3) highlights service=dns (+1.892) and dst_port=53 (+0.7348) as key contributors to the benign prediction, indicating that these features are strongly aligned with benign DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state SF is interpreted as normal establishment and termination, as defined in KB5, and is not inconsistent with benign DNS traffic, even though UDP lacks traditional connection states.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The traffic pattern (duration, byte counts, packet counts) is within normal ranges, with no signs of abnormal volume or duration that would suggest a DoS or probing attack.",
+   "evidence": [
+    "OBS2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The presence of DNS over UDP on port 53 in a 5G O-RAN edge server environment is a plausible benign service, especially if the server supports local device discovery, as described in KB4 and KB6.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set is single-class, but the model's SHAP contributions do not rule out the possibility of a subtle probing or DNS-based attack if the flow were part of a larger attack sequence. However, this single flow does not exhibit any such signs.",
+  "The Zeek conn_state=SF for UDP is not a standard TCP state and may be misinterpreted if not grounded in the context of UDP's stateless nature, as clarified in KB5. This could introduce ambiguity if the flow were part of a larger attack pattern involving stateful behavior."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic in a 5G O-RAN edge server environment and is classified as benign.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 153.191,
+  "joules": 3798.841,
+  "net_joules": 3471.399,
+  "input_tokens": 11765,
+  "output_tokens": 1053,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.065,
+  "llm_seconds": 152.708,
+  "peak_rss_mb": 5402.1
+ }
+}

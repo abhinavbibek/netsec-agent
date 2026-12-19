@@ -1,0 +1,94 @@
+{
+ "case_id": "case16",
+ "record_id": "r1572342",
+ "investigation_id": "case16-base-20261219T020636",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP7",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed connection state RSTO (originator aborted) is a normal termination event, as defined in KB4 and KB5. SHAP contributions show that features like duration, dst_port, and src_bpp support the benign class, and the connection history 'ShR' in OBS1 indicates a half-open connection, consistent with normal service behavior. This supports a benign interpretation where the flow represents a legitimate, short-lived connection to port 443, such as a DNS or HTTPS request that was terminated early."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "explanation": "The detector assigns a high score to 'dos' (0.6814) and includes 'benign' in its conformal set, indicating uncertainty. SHAP3 shows that 'conn_state' RSTO supports the 'dos' class, but features like 'duration' and 'src_bpp' oppose it. KB4 defines RSTO as a normal termination, suggesting that the model may be misinterpreting a benign event as an attack. This highlights a limitation in the detector's ability to distinguish between normal termination and DoS behavior."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is RSTO, which is a normal termination event as defined in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction includes both benign and dos, with a score of 0.318 for benign and 0.6814 for dos (DET2), indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that duration, dst_port, and src_bpp support the benign class (SHAP7), while RSTO supports both classes (SHAP3), indicating conflicting feature contributions.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The benign explanation is better supported by observed values and knowledge, as RSTO is a common benign event in normal traffic (KB4, KB5).",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The detector's conformal set includes both benign and dos, which contradicts a confident attack verdict and suggests a model limitation.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', indicating it cannot rule out benign activity.",
+  "SHAP contributions show opposing features between the 'dos' and 'benign' classes, suggesting the model is uncertain.",
+  "The observed values (e.g., duration, src_bpp) are within benign percentiles (OBS1), and RSTO is a known benign termination event (KB4)."
+ ],
+ "recommended_response": "Human review is required to assess whether the flow represents a legitimate service interaction or a misclassified attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 362.08,
+  "joules": 8957.079,
+  "net_joules": 8194.529,
+  "input_tokens": 22802,
+  "output_tokens": 1231,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.128,
+  "llm_seconds": 361.485,
+  "peak_rss_mb": 7650.3
+ }
+}

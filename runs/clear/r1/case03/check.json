@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case03-clear-20261219T210304",
+ "case_id": "case03",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour matches known benign patterns.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts benign with a score of 0.9934 and no attack classes in its conformal set.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that features such as service=dns, dst_port=53, and byte_ratio contribute positively to the benign prediction, with no features pushing toward attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that DNS over UDP with conn_state=SF is a standard, legitimate flow and that SF state in UDP is consistent with normal establishment and termination.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS over UDP flow with conn_state=SF is a standard, legitimate service. DNS is a common background service used in normal network operations, and Zeek documentation confirms that SF state in UDP connections is consistent with normal establishment and termination, not an anomaly.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts benign with a score of 0.9934 and excludes all attack classes (dos=0.00429, bruteforce=0.001897), and SHAP analysis shows that features like service=dns, dst_port=53, and byte_ratio are positively contributing to the benign prediction. No features push toward attack, indicating no model-level suspicion.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

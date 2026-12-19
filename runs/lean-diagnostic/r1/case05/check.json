@@ -1,0 +1,69 @@
+{
+ "investigation_id": "case05-lean-20261218T231844",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 8,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows a normal HTTPS connection on port 443, which is a common benign service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The connection state RSTO occurs with low frequency in benign traffic and is not indicative of attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with high confidence (score 0.991), but this is contradicted by SHAP contributions that strongly support benign features.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test resetting src_bpp and dst_bpp to benign median reduces the dos score to 0.8637, indicating that low src_bpp is a key factor in the model's prediction.",
+   "evidence": [
+    "CF4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "A normal HTTPS connection on port 443 with a reset (RSTO) is common in benign traffic. The low src_bpp (46.0) is below the benign median (150.0), but this is within the benign distribution. SHAP shows strong positive contributions from dst_port=443 and src_bpp=46.0 to the benign class, indicating these features are consistent with normal service behavior.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

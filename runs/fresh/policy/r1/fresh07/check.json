@@ -1,0 +1,82 @@
+{
+ "investigation_id": "fresh07-policy-20261219T135010",
+ "case_id": "fresh07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a 'dos' attack with a score of 0.9975, but the conformal set contains only 'dos', which is a single-class set. According to the decision rule, a single-class set should be accepted unless an observed value contradicts it.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTR, which is a valid and common state in TCP connections. Zeek documentation confirms that RSTR is part of the connection state history and can occur in normal traffic, such as during SSL/TLS handshakes or DNS operations.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow involves a standard SSL service on port 443, which is a well-known benign service. The duration (22.75), src_bytes (287.0), and dst_bytes (1377.0) are within normal ranges, and no error status or abnormal packet ratios are present.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model explanation shows that RSTR contributes positively to the 'dos' prediction (+1.612), but this feature is not unique to attacks and is common in benign traffic. Other features like duration and packet ratio are normal, and src_bpp is within expected bounds.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a standard SSL connection on port 443, combined with normal traffic metrics, suggests that this flow is part of legitimate, benign activity. The connection state RSTR is not inherently indicative of an attack and is documented as a valid state in normal TCP operations.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [443.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTR (RST in history) is a valid TCP state that can occur during normal SSL/TLS handshakes or DNS communication. Zeek documentation shows that RSTR is part of the connection state history and is common in benign traffic, such as during SSL/TLS or DNS operations. The service is SSL on port 443, a standard benign service, and the flow duration and byte counts are within normal ranges. This suggests the flow is part of legitimate traffic, not a DoS attack.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

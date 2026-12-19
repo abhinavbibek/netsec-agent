@@ -1,0 +1,82 @@
+{
+ "case_id": "case10",
+ "record_id": "r0441690",
+ "investigation_id": "case10-policy-20261219T161029",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The service is SSL, which is a common benign service. The connection state is SF, which corresponds to normal establishment and termination as defined in KB6. The history field (hist_len=13) and protocol behavior (e.g., SYN/ACK handshake) are consistent with standard SSL/TLS handshakes. This indicates that the flow is a legitimate, benign SSL connection, possibly for a web service or internal application."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a bruteforce attack with high confidence (0.8913) and a conformal set containing only 'bruteforce'.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model attributes a strong positive contribution to bruteforce via SSL service (+1.962), duration (+1.604), and source byte rate (+0.8051), but these features are also common in normal SSL traffic.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Observed values for service (SSL), duration (16.33), src_bpp (75.27), hist_len (13), http_status_error (0), dst_ip_bytes (9326), byte_ratio (10.35), and src_bytes (375.0) are all within normal ranges and consistent with benign SSL traffic.",
+   "evidence": [
+    "OBS3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "Zeek documentation confirms that SSL connections with state SF represent normal establishment and termination, and that the history field records handshake states (e.g., SYN, ACK, data), which are standard in benign TLS sessions.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a DNS connection over UDP on port 53 (as noted in KB5) suggests that the edge server may be serving legitimate services, and such background traffic is common in benign environments.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of bruteforce is based on features such as SSL service and high byte rate, which are common in both benign and attack flows. Without additional evidence (e.g., repeated attempts, failed login patterns, or connection rate spikes), the prediction may be a false positive.",
+  "The connection state (SF) and history (hist_len=13) are consistent with normal SSL/TLS handshakes, but the model does not account for the absence of errors (http_status_error=0), which could be a sign of a successful or normal session rather than an attack.",
+  "No evidence of repeated connection attempts, rate spikes, or failed authentication responses is present in the flow record, which would support a brute-force attack."
+ ],
+ "recommended_response": "Monitor for repeated connection attempts to the same service or port. If similar flows show high frequency or error patterns, escalate to a full investigation. Otherwise, treat this flow as a low-severity anomaly in normal SSL traffic.",
+ "severity": "low",
+ "suspected_class": "bruteforce",
+ "usage": {
+  "seconds": 158.854,
+  "joules": 3938.32,
+  "net_joules": 3589.944,
+  "input_tokens": 10008,
+  "output_tokens": 1111,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.068,
+  "llm_seconds": 158.426,
+  "peak_rss_mb": 5978.8
+ }
+}

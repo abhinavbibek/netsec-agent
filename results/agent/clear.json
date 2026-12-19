@@ -1,0 +1,374 @@
+{
+ "clear": {
+  "quality": {
+   "n": 24,
+   "accuracy_all": 0.4583,
+   "accuracy_decided": 0.6471,
+   "coverage": 0.7083,
+   "macro_f1": 0.4549,
+   "binary_accuracy": 0.6471,
+   "fpr": 0.0,
+   "abstain_rate": 0.2917
+  },
+  "detector": {
+   "n": 24,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "counts": {
+   "abstain": 7,
+   "correct": 11,
+   "benign_called_attack": 0,
+   "benign_called_benign": 6,
+   "attack_called_benign": 6,
+   "n_benign": 7,
+   "n": 24
+  },
+  "plausible": {
+   "quality": {
+    "n": 16,
+    "accuracy_all": 0.625,
+    "accuracy_decided": 0.7692,
+    "coverage": 0.8125,
+    "macro_f1": 0.5433,
+    "binary_accuracy": 0.7692,
+    "fpr": 0.0,
+    "abstain_rate": 0.1875
+   },
+   "counts": {
+    "abstain": 3,
+    "correct": 10,
+    "benign_called_attack": 0,
+    "benign_called_benign": 6,
+    "attack_called_benign": 3,
+    "n_benign": 7,
+    "n": 16
+   }
+  },
+  "valid_rate": 1.0,
+  "complete_rate": 1.0,
+  "flagged": "5/147",
+  "human_review": 11,
+  "joules": 4463.2,
+  "seconds": 180.5,
+  "tool_calls": 4.25,
+  "tokens": 12313,
+  "resolve_rate": 1.0
+ },
+ "lean_r1": {
+  "quality": {
+   "n": 24,
+   "accuracy_all": 0.5,
+   "accuracy_decided": 0.6667,
+   "coverage": 0.75,
+   "macro_f1": 0.5149,
+   "binary_accuracy": 0.6667,
+   "fpr": 0.0,
+   "abstain_rate": 0.25
+  },
+  "detector": {
+   "n": 24,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "counts": {
+   "abstain": 6,
+   "correct": 12,
+   "benign_called_attack": 0,
+   "benign_called_benign": 6,
+   "attack_called_benign": 6,
+   "n_benign": 7,
+   "n": 24
+  },
+  "plausible": {
+   "quality": {
+    "n": 16,
+    "accuracy_all": 0.6875,
+    "accuracy_decided": 0.9167,
+    "coverage": 0.75,
+    "macro_f1": 0.6314,
+    "binary_accuracy": 0.9167,
+    "fpr": 0.0,
+    "abstain_rate": 0.25
+   },
+   "counts": {
+    "abstain": 4,
+    "correct": 11,
+    "benign_called_attack": 0,
+    "benign_called_benign": 6,
+    "attack_called_benign": 1,
+    "n_benign": 7,
+    "n": 16
+   }
+  },
+  "valid_rate": 1.0,
+  "complete_rate": 1.0,
+  "flagged": "6/158",
+  "human_review": 10,
+  "joules": 3756.5,
+  "seconds": 151.7,
+  "tool_calls": 4.25,
+  "tokens": 11330,
+  "resolve_rate": 1.0
+ },
+ "lean_r2": {
+  "quality": {
+   "n": 24,
+   "accuracy_all": 0.4583,
+   "accuracy_decided": 0.6471,
+   "coverage": 0.7083,
+   "macro_f1": 0.4768,
+   "binary_accuracy": 0.6471,
+   "fpr": 0.0,
+   "abstain_rate": 0.2917
+  },
+  "detector": {
+   "n": 24,
+   "accuracy_all": 0.75,
+   "accuracy_decided": 0.75,
+   "coverage": 1.0,
+   "macro_f1": 0.7759,
+   "binary_accuracy": 0.7917,
+   "fpr": 0.4286,
+   "abstain_rate": 0.0
+  },
+  "counts": {
+   "abstain": 7,
+   "correct": 11,
+   "benign_called_attack": 0,
+   "benign_called_benign": 6,
+   "attack_called_benign": 6,
+   "n_benign": 7,
+   "n": 24
+  },
+  "plausible": {
+   "quality": {
+    "n": 16,
+    "accuracy_all": 0.6875,
+    "accuracy_decided": 0.9167,
+    "coverage": 0.75,
+    "macro_f1": 0.6314,
+    "binary_accuracy": 0.9167,
+    "fpr": 0.0,
+    "abstain_rate": 0.25
+   },
+   "counts": {
+    "abstain": 4,
+    "correct": 11,
+    "benign_called_attack": 0,
+    "benign_called_benign": 6,
+    "attack_called_benign": 1,
+    "n_benign": 7,
+    "n": 16
+   }
+  },
+  "valid_rate": 1.0,
+  "complete_rate": 1.0,
+  "flagged": "4/159",
+  "human_review": 11,
+  "joules": 3708.4,
+  "seconds": 149.6,
+  "tool_calls": 4.25,
+  "tokens": 11464,
+  "resolve_rate": 1.0
+ },
+ "lean_r1_vs_clear": {
+  "a_only_right": 2,
+  "b_only_right": 1,
+  "sign_p": 1.0,
+  "changed": 7
+ },
+ "lean_r2_vs_clear": {
+  "a_only_right": 2,
+  "b_only_right": 2,
+  "sign_p": 1.0,
+  "changed": 8
+ },
+ "audit": null,
+ "criteria": {
+  "meaning_errors_down": false,
+  "accuracy_not_below_lean": true,
+  "benign_called_attack_not_up": true
+ },
+ "success": false,
+ "per_case": [
+  {
+   "case": "case01",
+   "label": "benign",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case02",
+   "label": "benign",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case03",
+   "label": "benign",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case04",
+   "label": "dos",
+   "detector": "dos",
+   "agent_lean": "dos",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case05",
+   "label": "dos",
+   "detector": "dos",
+   "agent_lean": "abstain",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case06",
+   "label": "dos",
+   "detector": "dos",
+   "agent_lean": "abstain",
+   "agent_clear": "dos"
+  },
+  {
+   "case": "case07",
+   "label": "dos",
+   "detector": "dos",
+   "agent_lean": "abstain",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case08",
+   "label": "probe",
+   "detector": "probe",
+   "agent_lean": "probe",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case09",
+   "label": "probe",
+   "detector": "probe",
+   "agent_lean": "probe",
+   "agent_clear": "probe"
+  },
+  {
+   "case": "case10",
+   "label": "bruteforce",
+   "detector": "bruteforce",
+   "agent_lean": "benign",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case11",
+   "label": "bruteforce",
+   "detector": "bruteforce",
+   "agent_lean": "abstain",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case12",
+   "label": "web",
+   "detector": "web",
+   "agent_lean": "abstain",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case13",
+   "label": "web",
+   "detector": "web",
+   "agent_lean": "web",
+   "agent_clear": "web"
+  },
+  {
+   "case": "case14",
+   "label": "web",
+   "detector": "web",
+   "agent_lean": "web",
+   "agent_clear": "web"
+  },
+  {
+   "case": "case15",
+   "label": "web",
+   "detector": "web",
+   "agent_lean": "web",
+   "agent_clear": "web"
+  },
+  {
+   "case": "case16",
+   "label": "benign",
+   "detector": "dos",
+   "agent_lean": "abstain",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case17",
+   "label": "benign",
+   "detector": "dos",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case18",
+   "label": "benign",
+   "detector": "bruteforce",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case19",
+   "label": "dos",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case20",
+   "label": "bruteforce",
+   "detector": "dos",
+   "agent_lean": "benign",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case21",
+   "label": "probe",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case22",
+   "label": "benign",
+   "detector": "benign",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  },
+  {
+   "case": "case23",
+   "label": "bruteforce",
+   "detector": "bruteforce",
+   "agent_lean": "benign",
+   "agent_clear": "abstain"
+  },
+  {
+   "case": "case24",
+   "label": "dos",
+   "detector": "dos",
+   "agent_lean": "benign",
+   "agent_clear": "benign"
+  }
+ ]
+}

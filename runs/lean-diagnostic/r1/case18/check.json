@@ -1,0 +1,83 @@
+{
+ "investigation_id": "case18-lean-20261218T235140",
+ "case_id": "case18",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 14,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed flow is a DNS query with established connection (conn_state=SF), which is a standard benign service behavior.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction includes both benign and bruteforce, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for benign shows strong support from DNS-specific features, such as service=dns, dst_port=53, and dst_bpp=268.0.",
+   "evidence": [
+    "SHAP4",
+    "SHAP4",
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for bruteforce includes service=dns and src_bpp=68.0, but these features are typical of normal DNS traffic and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP3",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "No evidence of anomalous behavior (e.g., high packet rate, repeated errors, or large data volume) supports an attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow is a standard DNS query with established connection (conn_state=SF), which is a common and benign service behavior. The SHAP contribution for benign is strong and centered on DNS-specific features, indicating that the flow fits expected normal patterns.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "SHAP4",
+    "SHAP4",
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

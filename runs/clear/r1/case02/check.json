@@ -1,0 +1,77 @@
+{
+ "investigation_id": "case02-clear-20261219T210052",
+ "case_id": "case02",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state SF and service dns are consistent with normal, benign DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts benign with a score of 1.0 and no attack scores, and the conformal set contains only benign.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that features such as service=dns, src_bpp, and dst_bpp contribute positively to the benign prediction, with no features pushing away from benign.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge confirms that conn_state=SF is standard for normal TCP connection establishment and termination, and that DNS over TCP is a legitimate background service.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed service=dns and conn_state=SF are typical of benign DNS queries. DNS is a common background service, and SF indicates normal TCP connection lifecycle. KB4 notes that DNS is often over UDP, but the flow is TCP, and SF is standard for TCP DNS connections, supporting a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector predicts benign with a score of 1.0 and no dos/probe signals. SHAP shows features like service=dns and src_bpp pushing toward benign, with no opposing features. This indicates strong model confidence in benign behavior, with no evidence of attack indicators.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

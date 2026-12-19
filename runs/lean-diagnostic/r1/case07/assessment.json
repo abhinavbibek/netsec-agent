@@ -1,0 +1,73 @@
+{
+ "case_id": "case07",
+ "record_id": "r1277734",
+ "investigation_id": "case07-lean-20261218T232412",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=- (benign share 0.171), conn_state=S1 (benign share 0.0519), dst_port=443 (benign share 0.186)"
+   ],
+   "explanation": "The observed values for service, conn_state, and dst_port are all within benign reference shares, suggesting this flow may represent normal HTTPS traffic from a benign service, such as a web server or edge service."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows a connection state of S1 and destination port 443, which are common in benign HTTPS traffic.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a 'dos' attack with a score of 0.9511, and the conformal set is ['dos'], indicating high confidence in the attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show strong support for the benign class from src_bpp=52.0 (+0.8416), conn_state=S1 (+0.6444), and dst_port=443 (+0.6118), indicating that the model attributes the benign explanation to these features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of knowledge about Zeek conn_state=S1 and dst_port=443 in benign contexts prevents confirmation of whether these features are indicative of benign or attack behavior.",
+   "evidence": [],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool failed to return any results for queries about Zeek conn_state=S1 and dst_port=443 in benign contexts, preventing validation of whether these features are typical of benign traffic.",
+  "The model's prediction of 'dos' is high-confidence, but SHAP contributions favor benign, creating a conflict between model behavior and real-world interpretation.",
+  "The flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which may be consistent with a DoS probe, but this is not confirmed by any evidence or knowledge.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to validate whether conn_state=S1 and dst_port=443 in this context are indicative of benign or attack behavior, especially given the absence of knowledge support and conflicting model explanations.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 141.776,
+  "joules": 3457.074,
+  "net_joules": 2776.621,
+  "input_tokens": 10416,
+  "output_tokens": 1015,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.105,
+  "llm_seconds": 141.21,
+  "peak_rss_mb": 3388.4
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "case_id": "case05",
+ "record_id": "r0055134",
+ "investigation_id": "case05-lean-20261218T231844",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: dst_port=443 (benign share 0.186)",
+    "OBS1: conn_state=RSTO (benign share 0.0239)",
+    "SHAP3: dst_port=443 +0.7335; src_bpp=46.0 +0.5527"
+   ],
+   "explanation": "A normal HTTPS connection on port 443 with a reset (RSTO) is common in benign traffic. The low src_bpp (46.0) is below the benign median (150.0), but this is within the benign distribution. SHAP shows strong positive contributions from dst_port=443 and src_bpp=46.0 to the benign class, indicating these features are consistent with normal service behavior."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows a normal HTTPS connection on port 443, which is a common benign service.",
+   "evidence": [
+    "OBS1: dst_port=443 (benign share 0.186)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state RSTO occurs with low frequency in benign traffic and is not indicative of attack.",
+   "evidence": [
+    "OBS1: conn_state=RSTO (benign share 0.0239)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with high confidence (score 0.991), but this is contradicted by SHAP contributions that strongly support benign features.",
+   "evidence": [
+    "DET2: dos 0.991, benign 0.008324",
+    "SHAP3: dst_port=443 +0.7335; src_bpp=46.0 +0.5527"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting src_bpp and dst_bpp to benign median reduces the dos score to 0.8637, indicating that low src_bpp is a key factor in the model's prediction.",
+   "evidence": [
+    "CF4: dos 0.991 -> dos 0.8637"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, so we cannot verify whether RSTO on port 443 is a known benign behavior in Zeek or O-RAN edge services.",
+  "The detector's high dos score (0.991) is not supported by the SHAP explanation, which shows strong benign contributions, suggesting model misalignment with real-world behavior.",
+  "The flow has only one record (r0055134), so we cannot validate whether this is an isolated case or part of a larger attack pattern.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal HTTPS traffic and is likely benign. The model's prediction is likely due to overfitting or misclassification of normal behavior.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 158.685,
+  "joules": 3879.102,
+  "net_joules": 3117.494,
+  "input_tokens": 10549,
+  "output_tokens": 1114,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.087,
+  "llm_seconds": 158.144,
+  "peak_rss_mb": 7097.9
+ }
+}

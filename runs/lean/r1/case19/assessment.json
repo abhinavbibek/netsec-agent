@@ -1,0 +1,94 @@
+{
+ "case_id": "case19",
+ "record_id": "r1419428",
+ "investigation_id": "case19-lean-20261218T222246",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS traffic over UDP with conn_state=SF is consistent with normal DNS operations. Zeek documentation confirms that SF is the standard state for a completed UDP connection, and DNS over UDP is a common benign service. This indicates the flow is part of normal network activity, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS, which is a standard benign service, as confirmed by KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is normal for UDP DNS traffic, as documented in KB5 and described in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.3404, and includes bruteforce in its conformal set (DET2), but SHAP analysis shows only minor contributions from features like src_bpp and service=dns, which are not indicative of brute-force behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contributions for bruteforce are low and do not align with typical attack features such as high packet counts or repeated failed attempts; instead, they are driven by normal DNS traffic metrics.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of http_status_error and other attack indicators (e.g., high src_bytes or dst_bytes) supports a benign interpretation, as seen in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The presence of a benign service (DNS) with normal traffic volume and duration (OBS1) and standard connection state (SF) is consistent with normal operation, as per KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty despite the lack of supporting features in SHAP3.",
+  "The flow is a single UDP DNS query with minimal traffic, which may not be sufficient to distinguish from a benign service or a small-scale probe.",
+  "No evidence of probing or web attack indicators (e.g., HTTP requests, port scans) is present in the record."
+ ],
+ "recommended_response": "No action required; this flow is consistent with normal DNS traffic and no attack is detected.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 151.985,
+  "joules": 3745.421,
+  "net_joules": 3273.851,
+  "input_tokens": 9276,
+  "output_tokens": 933,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.204,
+  "llm_seconds": 151.32,
+  "peak_rss_mb": 3751.2
+ }
+}

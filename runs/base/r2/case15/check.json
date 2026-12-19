@@ -1,0 +1,99 @@
+{
+ "investigation_id": "case15-base-20261219T015937",
+ "case_id": "case15",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits an http_status_error value of 1, which is above the benign p95 (100%) and is not observed in benign traffic.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts the class as 'web' with a raw score of 7.879 and a contribution of 5.011 from http_status_error, indicating strong support for the web attack class.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The conn_state value 'SF' is consistent with normal, benign HTTP connections as defined in Zeek documentation.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration (0.155 seconds) is within the benign percentile range (24.1%), indicating it is not unusually short for benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of http_status_error=1 in a TCP HTTP flow is a known indicator of web attacks such as Slowloris, as described in Imperva's documentation.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Background services like DNS (mDNS on port 5353) are common in benign traffic and may be present in this flow, suggesting a benign origin.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed http_status_error=1 and short duration (0.155 seconds) are consistent with a web attack like Slowloris, where incomplete HTTP requests are sent to exhaust server resources. However, Zeek's conn_state value 'SF' indicates normal establishment and termination, which is typical of benign HTTP traffic. The benign share for http_status_error is 100%, meaning such errors are rare in normal traffic, suggesting this is an outlier. This supports the possibility of a web attack but does not rule out benign service anomalies.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The conn_state 'SF' is explicitly defined in Zeek documentation as normal establishment and termination, which is expected in benign HTTP traffic. The presence of a DNS-like query (mDNS) on port 5353 is not directly linked to the observed flow, and no evidence connects this to the flow's service or port. This suggests that background services may be present, and the flow could represent a benign service interaction rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case18-policy-20261219T163614",
+ "case_id": "case18",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong positive contributions from service=dns and src_bpp=68.0, which are features typical of benign DNS traffic.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test resetting key features to benign medians results in a flipped prediction (bruteforce \u2192 dos), demonstrating instability and inconsistency in the model's confidence.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed service=dns and conn_state=SF are common in benign network traffic, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of http_status_error=0 and normal byte counts aligns with expected benign behavior, not an attack signature.",
+   "evidence": [
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of bruteforce is contradicted by the benign nature of the observed service and connection state, and the instability of the prediction under feature reset.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed service=dns and conn_state=SF are standard in benign DNS traffic. Zeek documentation confirms that DNS over UDP using port 53 with conn_state SF is a normal, expected flow in network operations. This indicates the flow is consistent with a legitimate DNS query, not an attack.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,64 @@
+{
+ "investigation_id": "case24-policy-20261219T165820",
+ "case_id": "case24",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 4,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state=SF and dst_port=53 are consistent with normal DNS traffic, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is contradicted by the feature values, as SHAP contributions show strong support for benign via conn_state=SF and dst_port=53, and CF3 confirms that resetting these features to benign medians flips the prediction to benign.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes multiple classes, but the observed values and knowledge confirm that this flow is a benign DNS query, not a DoS, brute-force, or web attack.",
+   "evidence": [
+    "DET1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes multiple classes, and SHAP analysis shows a strong contribution from conn_state=SF and dst_port=53, which are features associated with DNS traffic. However, KB4 and KB5 explicitly state that conn_state=SF and dst_port=53 are normal DNS operations, and KB6 confirms that SF is the standard state for established TCP connections in benign traffic. The what-if test (CF3) flips the prediction from dos to benign when these features are reset to benign medians, indicating that the model's 'dos' prediction is driven by feature values that are actually benign. This suggests the flow is not an attack but a legitimate DNS query.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

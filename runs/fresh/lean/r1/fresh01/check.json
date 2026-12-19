@@ -1,0 +1,67 @@
+{
+ "investigation_id": "fresh01-lean-20261219T131440",
+ "case_id": "fresh01",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTR, which in Zeek corresponds to a normal connection termination (SF), as documented in KB4. This is consistent with benign traffic and not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.9998 and excludes all other classes (dos, bruteforce, web) in its conformal set, indicating strong confidence in a benign classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that service=ssl, src_bpp=311.1, and dst_bpp=272.8 are strong contributors to the benign prediction, supporting the interpretation of normal SSL traffic with no signs of abnormal behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration of 0.08429 seconds is normal and short, which is consistent with a typical SSL handshake and termination, and does not match the prolonged duration seen in Slowloris attacks (KB5).",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTR and service SSL could indicate a Slowloris attack, where incomplete HTTP requests are sent to exhaust server resources. However, this would typically involve multiple connections and a prolonged duration, which is not observed here. The observed duration (0.08429) is very short and consistent with normal SSL handshake and termination.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

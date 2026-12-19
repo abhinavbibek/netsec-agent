@@ -1,0 +1,91 @@
+{
+ "case_id": "case12",
+ "record_id": "r1722260",
+ "investigation_id": "case12-clear-20261219T213214",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and history=ShADTadtfF are consistent with normal TCP connection establishment and termination, as documented in KB5. KB4 notes that while SF is used in DNS over UDP, it is a TCP state, and the flow's service=http and proto=tcp align with web traffic. This suggests a benign web service interaction, such as a standard HTTP GET request, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits normal TCP connection behavior with conn_state=SF and history=ShADTadtfF, which are common in benign traffic (84.4% of benign flows) and indicate a standard TCP handshake and termination.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts the flow as 'web' with a score of 0.9981, significantly ahead of benign (0.00171), and the conformal set contains only 'web', indicating high confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong positive contributions to the 'web' class from features such as src_bpp=255.4 (+2.964), is_GET_mthd=1 (+1.189), and dst_bytes=7520.0 (+0.6131), indicating typical web traffic patterns. The feature http_status_error=0 (-1.019) is negatively contributing, which is consistent with a successful request rather than an error-based attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of service=http and dst_port=80 is typical of web traffic and is consistent with a benign web service interaction, as noted in the background of OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'web' is supported by the observed features and SHAP contributions, and the absence of any attack-specific indicators (e.g., high retransmission, port scans, or error spikes) suggests this is not a DoS, probe, or brute-force attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "KB4 and KB5 clarify that conn_state SF is normal and used in legitimate TCP connections, and that the history string ShADTadtfF reflects a standard TCP flow with data transfer and proper termination, which is not indicative of malicious behavior.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is not inherently an attack; web traffic is benign and common. The SHAP contributions do not indicate malicious intent but rather typical web behavior.",
+  "The detector's conformal set contains only 'web', and no attack class (dos, probe, bruteforce) is present, which contradicts the decision of 'attack'. This discrepancy suggests a misalignment between model output and attack classification.",
+  "Background services like DNS or NTP may appear in attack captures, but this flow has no signs of such services or anomalies, and the service=http is consistent with a benign web interaction."
+ ],
+ "recommended_response": "The flow is a legitimate web service interaction, and the decision to classify it as an attack is not supported by the evidence. The model and observations point to benign web traffic.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 338.058,
+  "joules": 8359.692,
+  "net_joules": 6803.045,
+  "input_tokens": 13062,
+  "output_tokens": 2042,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.068,
+  "llm_seconds": 337.582,
+  "peak_rss_mb": 6157.5
+ }
+}

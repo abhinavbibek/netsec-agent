@@ -1,0 +1,85 @@
+{
+ "investigation_id": "case01-lean-20261218T200255",
+ "case_id": "case01",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 2,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which corresponds to a normal establishment and termination of a TCP connection, as defined in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 1.0 and a conformal set of ['benign'], indicating no evidence of attack, as shown in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows strong contributions from http_trans_depth and dst_bpp, which are consistent with normal web traffic behavior, as indicated by SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service is identified as HTTP and the destination port is 80, which are typical for benign web traffic, as shown in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any attack indicators such as error codes or high packet rates suggests no probing or brute-force attempts, as per OBS1 and KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow duration and byte counts are within normal ranges, indicating no anomalous traffic volume or duration, as per OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF is consistent with normal TCP connection establishment and termination, as documented in Zeek's conn.log. However, KB5 notes that UDP has no concept of state, which may imply that the connection could be part of a DNS query. This suggests that the observed HTTP traffic might be a benign service interaction, possibly with DNS support, rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

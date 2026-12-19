@@ -1,0 +1,87 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-lean-20261218T213251",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state OTH (Observed in OBS1) is defined in KB4 and KB5 as a half-open or abnormal TCP connection, such as when a SYN is sent but no SYN-ACK is received. This could indicate a benign service initialization or a failed handshake, especially if the flow is part of a normal service like DNS (KB6), which may use UDP but is not directly tied to TCP OTH. This suggests a benign alternative where the flow is a normal service probe or handshake failure."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a duration of 212.0 seconds, which is significantly above the benign median of 16.52 seconds (pct 95.7), indicating prolonged activity.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts the class 'web' with a score of 0.945, and the conformal set contains only 'web', indicating high confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that duration (+1.724), src_bpp (+1.683), and conn_state=OTH (+1.152) are the strongest contributors to the web prediction, suggesting these features are key to the model's reasoning.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek documentation (KB4) defines conn_state=OTH as a half-open connection, such as when a SYN is sent but no SYN-ACK is received, which may not be typical of a legitimate web session and could indicate an attack or anomalous behavior.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB5 clarifies that conn_state values like S1 and SF indicate established connections, while OTH is not part of the standard established states, suggesting the flow is not a normal, fully established session.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 notes that DNS over UDP uses port 53 and has no TCP state, implying that a TCP OTH state in a DNS flow would be anomalous and may not be consistent with a benign service.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is based on features such as long duration and OTH state, but these features are not exclusive to web attacks and may also appear in benign service initialization or failed handshakes.",
+  "The detector's conformal set contains only 'web', but no evidence is provided about whether other classes like 'dos' or 'probe' were considered or ruled out, which limits confidence in the model's exclusion of benign or other attack types.",
+  "The connection state OTH is not clearly tied to a web service in the documentation, and its presence may reflect a benign service probe or a misclassification rather than a web attack."
+ ],
+ "recommended_response": "The flow is classified as a web attack due to the detector's high confidence prediction and strong SHAP contributions from duration and OTH state. However, the evidence for a benign explanation exists, particularly in the context of half-open connections and service initialization. Given the medium confidence and conflicting interpretations, a human review is not required, but the decision is based on the model's evidence and supported by knowledge about connection states.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 162.591,
+  "joules": 4027.362,
+  "net_joules": 3522.885,
+  "input_tokens": 9423,
+  "output_tokens": 1145,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.083,
+  "llm_seconds": 162.159,
+  "peak_rss_mb": 8697.7
+ }
+}

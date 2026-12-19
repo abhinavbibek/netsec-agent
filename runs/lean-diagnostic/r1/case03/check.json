@@ -1,0 +1,75 @@
+{
+ "investigation_id": "case03-lean-20261218T231416",
+ "case_id": "case03",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 14,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows a DNS query with standard characteristics.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts benign with high score.",
+   "evidence": [
+    "DET2",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions support benign classification, with strong positive values for dns service and dst_port=53.",
+   "evidence": [
+    "SHAP3",
+    "SHAP3",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed behavior is consistent with normal DNS traffic, and no features indicate an attack.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "DNS queries with conn_state=SF are standard and benign. The observed values align with normal DNS traffic, which is expected in a networked environment. No anomalous behavior is present.",
+   "evidence": [
+    "OBS1",
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

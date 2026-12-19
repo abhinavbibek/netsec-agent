@@ -1,0 +1,84 @@
+{
+ "case_id": "case14",
+ "record_id": "r0904749",
+ "investigation_id": "case14-clear-20261219T214114",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and service=http are typical of benign web traffic, such as DNS or standard HTTP services. KB4 confirms that SF indicates normal establishment and termination, and KB5 notes that UDP connections with SF are common in DNS, suggesting this flow could be a benign service interaction. The presence of http_status_error=1 is anomalous, but may not be directly tied to an attack if it arises from normal server behavior or a misconfigured service."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits HTTP status error=1, which is above the benign 95th percentile (median 0.0, pct 100.0), indicating abnormal server response behavior.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with a score of 1.0, significantly ahead of benign (2.309e-05) and dos (3.378e-06), and the conformal set contains only 'web'.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that http_status_error=1 contributes +5.136 log-odds to the web prediction, indicating it is a key driver of the model's decision.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek's conn_state=SF indicates normal TCP connection establishment and termination, consistent with benign traffic, but does not rule out web attacks such as Slowloris, which may use incomplete HTTP requests to exhaust server resources.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 describes Slowloris as an attack that establishes multiple connections and sends incomplete HTTP headers, which could result in HTTP status errors and high file byte counts, aligning with the observed features.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow is a single record (one TCP connection), and web attacks are often distributed across multiple flows. A single flow with an HTTP error may not be sufficient to confirm an attack without additional context.",
+  "The model's prediction of 'web' is based on feature contributions, but SHAP values do not confirm real-world causality; the HTTP status error could be due to a benign service error or misconfiguration.",
+  "KB5 notes that UDP connections with SF are common in DNS, but this flow is TCP and uses port 80, which is not DNS, so the benign DNS interpretation does not apply here."
+ ],
+ "recommended_response": "Monitor for additional flows with similar HTTP status errors and high file byte counts. Investigate whether the server is under a Slowloris-style attack by checking for multiple connections and incomplete HTTP headers in other flows.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 155.886,
+  "joules": 3865.701,
+  "net_joules": 3530.238,
+  "input_tokens": 10218,
+  "output_tokens": 992,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.075,
+  "llm_seconds": 155.434,
+  "peak_rss_mb": 5011.9
+ }
+}

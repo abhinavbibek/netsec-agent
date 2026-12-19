@@ -1,0 +1,20 @@
+{
+ "none": {
+  "val_macro_f1": 0.9144,
+  "val_accuracy": 0.9625,
+  "val_fpr": 0.1403,
+  "trees": 489
+ },
+ "balanced": {
+  "val_macro_f1": 0.8846,
+  "val_accuracy": 0.9517,
+  "val_fpr": 0.1521,
+  "trees": 462
+ },
+ "sqrt": {
+  "val_macro_f1": 0.8935,
+  "val_accuracy": 0.957,
+  "val_fpr": 0.1261,
+  "trees": 445
+ }
+}

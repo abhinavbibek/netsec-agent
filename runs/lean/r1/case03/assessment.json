@@ -1,0 +1,81 @@
+{
+ "case_id": "case03",
+ "record_id": "r1563486",
+ "investigation_id": "case03-lean-20261218T201651",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS UDP connection with conn_state=SF and dst_port=53 is consistent with normal DNS traffic. Zeek's documentation confirms that SF is a normal establishment and termination state for UDP connections, and DNS over UDP is a standard, benign service. This indicates the flow is part of routine network operations, not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS over UDP, which is a standard, benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF indicates a normal establishment and termination, consistent with benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model confidently predicts benign with a score of 0.9934, and the conformal set contains only benign, indicating no attack is likely.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that service=dns and dst_port=53 are strong contributors to the benign prediction, supporting the benign interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Background services like DNS are common and expected in network traffic, and their presence does not imply an attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only benign, which supports the decision, but no attack-specific features were observed. If the flow had shown unusual patterns (e.g., high packet rate, repeated queries), further analysis would be needed.",
+  "The SHAP contributions do not indicate any deviation from normal behavior; all features are within expected ranges for DNS traffic."
+ ],
+ "recommended_response": "No action required. This flow is part of normal network operations and is consistent with benign background traffic.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 108.805,
+  "joules": 2701.653,
+  "net_joules": 2364.061,
+  "input_tokens": 8897,
+  "output_tokens": 765,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.06,
+  "llm_seconds": 108.397,
+  "peak_rss_mb": 8094.2
+ }
+}

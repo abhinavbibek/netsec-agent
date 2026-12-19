@@ -1,0 +1,107 @@
+{
+ "investigation_id": "case09-base-20261219T011408",
+ "case_id": "case09",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The connection state is REJ, which is rare in benign traffic (OBS1, KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The destination port 8042 is rare in benign traffic (OBS1), and the model assigns a high score to the probe class (DET2, SHAP3).",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction is supported by SHAP contributions from duration, conn_state, and dst_port (SHAP3), all of which are in the direction of a probe.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration is below the benign p05 (OBS1), and src_bytes and dst_bytes are zero, which may indicate a minimal or non-interactive flow (OBS1).",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state REJ is defined in KB4 as a rejected connection attempt, consistent with probing behavior.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The observation of a connection on port 8042 is inconsistent with common benign services, and such ports are not typically used for standard services (OBS1, KB5).",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution from src_bpp (44.0) is below the benign p05 (SHAP3), indicating a low bandwidth flow, which is typical of probing (SHAP3).",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ and destination port 8042 are rare in benign traffic, but DNS over UDP on port 53 is a common benign service. The observation of a connection with REJ state and port 8042 may reflect a legitimate DNS probe or a misconfigured service, especially if the flow is part of normal DNS discovery or a background service. Zeek's documentation notes that UDP has no concept of state, and SF indicates normal establishment and termination, suggesting that a REJ state on a non-standard port may not be inherently malicious.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model assigns a high score to the probe class, with SHAP contributions from duration, conn_state, and dst_port all supporting this. However, the duration is below the benign p05, and src_bytes and dst_bytes are zero, which may indicate a minimal or non-interactive flow. The conn_state REJ is explicitly defined in KB4 as a rejected connection attempt, which is consistent with probing behavior but not necessarily malicious.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

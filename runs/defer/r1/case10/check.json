@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case10-defer-20261219T115304",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state=SF is a benign TCP connection state, as defined in Zeek documentation (KB4), and is typical of normal SSL/TLS connections.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'bruteforce' is contradicted by SHAP3, which shows negative contributions from duration and r_rst, and a positive contribution from dst_port=443, features inconsistent with known bruteforce attack patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service=ssl and dst_port=443 are common in benign web traffic, and the flow duration and byte counts are within normal ranges, indicating no anomalous behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set is ['bruteforce'], but no observed value (e.g., packet rate, error count, port scan) contradicts this class; thus, the decision must be in line with the detector only if a specific observed value contradicts it. Since no such value exists, and the model's prediction is not supported by SHAP, the decision is not justified by the detector's output.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF is a standard TCP connection state for normal establishment and termination, as documented in KB4. This is a well-known benign state in Zeek, and occurs in legitimate SSL/TLS connections. The service=ssl on port 443 is also a common benign service, consistent with normal web traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector predicts 'bruteforce' with a score of 0.8913, but SHAP3 shows only weak support for this class. The raw log-odds for benign are -7.774, with contributions from r_rst=-1.748 and duration=-0.7183, both of which are negative and not indicative of attack behavior. The feature dst_port=443 contributes positively (+0.5066), which is consistent with benign traffic, not attack patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

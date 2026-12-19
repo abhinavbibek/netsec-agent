@@ -1,0 +1,85 @@
+{
+ "investigation_id": "fresh11-policy-20261219T141630",
+ "case_id": "fresh11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a brute-force attack with high confidence, as indicated by DET1: bruteforce score 1.0, benign score 3.015e-05, probe score 1.532e-05.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model attributes strong support to the bruteforce class via SHAP2, with contributions of +5.984 for service=ftp, +1.846 for src_bpp=56.86, +1.147 for dst_port=21, and +0.7643 for duration=2.865, indicating that these features are key to the prediction.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed service=ftp and dst_port=21 are atypical in benign traffic, as shown in OBS6 with benign shares of 0.0, suggesting this flow is not representative of normal benign activity.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The conn_state=SF is consistent with normal FTP traffic, as documented in KB3 and KB4, where SF denotes a normal establishment and termination of a TCP connection, which is standard for FTP.",
+   "evidence": [
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow's duration, bytes, and packet counts are within normal ranges (OBS6), indicating no anomalous traffic volume or duration that would suggest a DoS or probe.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The history=ShAdDaFf in OBS6 shows a typical FTP handshake sequence (SYN, SYN+ACK, ACK, data), which is consistent with normal FTP operation and not indicative of an attack.",
+   "evidence": [
+    "OBS6",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection uses FTP over port 21 with conn_state=SF, which is normal for FTP. KB4 notes that UDP has no state, but TCP SF is standard for FTP. This suggests the flow is benign FTP traffic, not an attack.",
+   "evidence": [
+    "OBS6",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

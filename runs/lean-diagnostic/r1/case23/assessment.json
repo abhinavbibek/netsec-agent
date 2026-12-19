@@ -1,0 +1,83 @@
+{
+ "case_id": "case23",
+ "record_id": "r0431317",
+ "investigation_id": "case23-lean-20261219T000620",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP4"
+   ],
+   "explanation": "The flow shows conn_state=SF, dst_port=3478, and duration=0.1374, which are consistent with normal UDP traffic. SHAP4 indicates strong support for the benign class, with contributions from conn_state=SF, dst_port=3478, and duration=0.1374\u2014features typical of legitimate STUN service usage in VoIP or peer-to-peer applications. This suggests the flow is benign, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behavior matches a benign service flow.",
+   "evidence": [
+    "OBS1",
+    "SHAP4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model assigns significant support to the benign class, with SHAP4 showing strong contributions from conn_state=SF, dst_port=3478, and duration=0.1374.",
+   "evidence": [
+    "SHAP4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty and inability to rule out benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP3 explanation for bruteforce is less compelling, as features like src_bpp=68.0 and dst_port=3478 are within normal ranges and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "No evidence of malicious behavior (e.g., repeated failed attempts, high packet rate, or abnormal payloads) is present.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, preventing verification of the benign service associated with dst_port=3478.",
+  "The detector's conformal set includes benign, so the model cannot confirm an attack.",
+  "SHAP contributions do not establish real-world causality; they reflect model behavior, not actual attack mechanisms.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to confirm whether the flow corresponds to a legitimate STUN service or an anomalous behavior. Without knowledge of the service at dst_port=3478, the benign interpretation remains speculative.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 177.647,
+  "joules": 4401.216,
+  "net_joules": 3548.601,
+  "input_tokens": 13493,
+  "output_tokens": 1224,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.113,
+  "llm_seconds": 177.049,
+  "peak_rss_mb": 8287.5
+ }
+}

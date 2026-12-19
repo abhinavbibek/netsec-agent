@@ -1,0 +1,90 @@
+{
+ "investigation_id": "case19-clear-20261219T215608",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed traffic behavior matches known benign DNS operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign as the top class, but includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows no features support the bruteforce class; instead, features like src_bpp, service, and conn_state are consistent with benign DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The absence of any feature pushing toward bruteforce, combined with standard DNS and UDP behavior, supports a benign interpretation.",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of bruteforce is not supported by the data, as all contributing features in SHAP are aligned with benign DNS traffic patterns.",
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of UDP port 53 for DNS is standard and benign, as confirmed by Zeek documentation and RFC 6762.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS service over UDP with conn_state SF is consistent with normal benign traffic. Zeek documentation confirms that SF denotes normal establishment and termination, and DNS over UDP on port 53 is a standard benign service. This behavior is not anomalous and is typical of legitimate network operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

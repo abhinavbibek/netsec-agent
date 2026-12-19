@@ -1,0 +1,89 @@
+{
+ "case_id": "fresh23",
+ "record_id": "r0432324",
+ "investigation_id": "fresh23-policy-20261219T153207",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed service=dns and dst_port=5353 are consistent with Multicast DNS (mDNS), a benign service used for local network discovery. According to KB4, DNS over UDP on port 53 is standard, and KB5 specifies that port 5353 is used for mDNS queries for names ending in '.local.'; KB6 confirms that conn_state SF is normal for UDP DNS connections. These features are not indicative of an attack but of a legitimate service."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from service=dns and dst_port=5353, which are features of a benign service, not an attack.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed duration=0.000401 is below the benign p05 (2.8%) and median (16.52), but this is consistent with brief UDP DNS queries, not an attack.",
+   "evidence": [
+    "OBS7"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The what-if test flips the prediction from bruteforce to benign when features are reset to benign median, indicating the observed values are not sufficient to confirm an attack.",
+   "evidence": [
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Service=dns and dst_port=5353 are standard for mDNS, a benign local network service, as defined in KB4 and KB5.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "conn_state SF is normal for UDP DNS connections, as documented in KB6, and does not indicate an attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The observed duration is short, but this is consistent with benign UDP DNS queries and not a sign of an attack.",
+  "The detector's conformal set includes both benign and bruteforce, and the model prediction is not confident, so the evidence does not clearly support a class.",
+  "No evidence of a malicious pattern such as repeated failed login attempts or high-volume probing is present in the flow record."
+ ],
+ "recommended_response": "No action required. The flow is consistent with a benign mDNS query on a local network service. The short duration and low packet count are typical for UDP DNS queries and do not indicate an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 189.291,
+  "joules": 4689.831,
+  "net_joules": 4277.642,
+  "input_tokens": 14949,
+  "output_tokens": 1240,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.092,
+  "llm_seconds": 188.746,
+  "peak_rss_mb": 6321.6
+ }
+}

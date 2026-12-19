@@ -1,0 +1,78 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-clear-20261219T213829",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "conn_state=OTH with no SYN seen is atypical for benign traffic (1.5% of benign flows), and KB4 and KB5 define OTH as midstream traffic without handshake, which is inconsistent with normal service establishment. This suggests a non-standard connection, possibly due to a misbehaving client or benign service with abnormal behavior (e.g., a stale connection or misconfigured web server)."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state OTH (no SYN seen) is atypical for benign traffic, which occurs in only 1.5% of benign flows (OBS1).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with a score of 0.945 (DET2), and SHAP3 shows strong positive contributions from duration (212.0), src_bpp (60.22), dst_pkts (46), and conn_state=OTH, all of which support the web class.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The high duration (212.0) and sustained data flow (46 packets each way) are consistent with web attack patterns such as slowloris or HTTP flood, as defined in KB5 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The absence of any RST or FIN in the history (r_rst=0, r_data=1) suggests a connection that remains open and active, which is typical of sustained web attacks rather than benign service interactions.",
+   "evidence": [
+    "SHAP3",
+    "KB5"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only 'web', and no other class is considered, so the model does not rule out benign service behavior with abnormal traffic patterns.",
+  "The attack is inferred from web-specific features, but without a full HTTP request/response payload or headers, we cannot confirm the actual web service being exploited."
+ ],
+ "recommended_response": "Block the source IP and monitor for further web-based traffic patterns. Conduct a deeper inspection of the HTTP payload if available.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 162.24,
+  "joules": 4042.971,
+  "net_joules": 3693.833,
+  "input_tokens": 10260,
+  "output_tokens": 872,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.095,
+  "llm_seconds": 161.752,
+  "peak_rss_mb": 4656.4
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "investigation_id": "fresh16-lean-20261219T144233",
+ "case_id": "fresh16",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection uses UDP port 3478 with conn_state=SF, which is a known benign pattern for DNS or STUN/TURN services.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.4379, but includes 'benign' in its conformal set, indicating uncertainty and that benign is a plausible class.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong positive contributions to the benign class from dst_port=3478 (+0.8656) and conn_state=SF (+0.731), indicating the model attributes this flow to benign based on these features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state=SF is a normal state for UDP connections and that DNS over UDP uses port 53, though port 3478 may be used in STUN/TURN protocols, which are legitimate services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow uses UDP port 3478 with conn_state=SF, which is consistent with DNS over UDP. Zeek documentation confirms that SF is a normal connection state for UDP-based services like DNS, and port 3478 is not a standard DNS port (standard is 53), but may be used for STUN/TURN in VoIP or IoT, which are legitimate services. SHAP contributions show strong support for benign via dst_port=3478 (+0.8656) and conn_state=SF (+0.731), indicating the model sees this as a typical benign flow. The detector's conformal set includes 'benign', and the benign score (0.2462) is lower than dos (0.4379), but not dominant, suggesting uncertainty.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.2462]"
+   ]
+  }
+ ],
+ "valid": true
+}

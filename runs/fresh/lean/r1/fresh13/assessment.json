@@ -1,0 +1,93 @@
+{
+ "case_id": "fresh13",
+ "record_id": "r1719226",
+ "investigation_id": "fresh13-lean-20261219T142630",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed service=dns and conn_state=SF are consistent with a benign DNS query. Zeek documentation confirms that SF is a normal state for UDP DNS connections, and DNS over UDP on port 53 is a standard, legitimate service. The absence of any malicious behavior (e.g., high packet rates, repeated failed attempts) supports this interpretation."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "explanation": "The model predicts 'web' with a score of 0.936, but SHAP analysis shows that only src_bpp and duration contribute positively to this prediction, while http_status_error is negative. This suggests the model may be misaligned with the actual traffic, as no HTTP errors or web-related features are present. The model's prediction is not supported by real-world indicators."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS over UDP on port 53, which is a standard, legitimate service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is normal for UDP DNS, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The model predicts 'web' with high confidence (score 0.936), but SHAP contributions show no support from web-specific features (e.g., HTTP status errors), and instead show positive contributions from src_bpp and duration, which are normal for DNS traffic.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of any malicious indicators (e.g., high packet rates, repeated attempts, or abnormal byte counts) and the presence of standard DNS traffic patterns support a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'web' is inconsistent with the actual traffic, as no HTTP or web-related features are present, and the SHAP values do not align with web attack patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector predicts 'web' with high confidence, but no HTTP or web-specific features are present in the traffic (e.g., http_status_error=0), which contradicts the expected behavior of a web attack.",
+  "The SHAP analysis shows that the model's prediction is driven by features (e.g., src_bpp) that are normal for DNS traffic, not by features associated with web attacks.",
+  "The detector's conformal set contains only 'web', but the observed traffic is consistent with a benign DNS query, and no attack indicators are present."
+ ],
+ "recommended_response": "The flow is benign DNS traffic. The model's prediction of 'web' is likely a false positive due to misalignment between the model's feature space and actual DNS traffic. No malicious behavior is observed, and the connection state and service are standard for DNS.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 166.899,
+  "joules": 4158.982,
+  "net_joules": 3792.667,
+  "input_tokens": 9280,
+  "output_tokens": 1053,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.082,
+  "llm_seconds": 166.42,
+  "peak_rss_mb": 4597.1
+ }
+}

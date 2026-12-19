@@ -1,0 +1,105 @@
+{
+ "case_id": "case09",
+ "record_id": "r0499172",
+ "investigation_id": "case09-base-20261219T011408",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and destination port 8042 are rare in benign traffic, but DNS over UDP on port 53 is a common benign service. The observation of a connection with REJ state and port 8042 may reflect a legitimate DNS probe or a misconfigured service, especially if the flow is part of normal DNS discovery or a background service. Zeek's documentation notes that UDP has no concept of state, and SF indicates normal establishment and termination, suggesting that a REJ state on a non-standard port may not be inherently malicious."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "explanation": "The model assigns a high score to the probe class, with SHAP contributions from duration, conn_state, and dst_port all supporting this. However, the duration is below the benign p05, and src_bytes and dst_bytes are zero, which may indicate a minimal or non-interactive flow. The conn_state REJ is explicitly defined in KB4 as a rejected connection attempt, which is consistent with probing behavior but not necessarily malicious."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The connection state is REJ, which is rare in benign traffic (OBS1, KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 8042 is rare in benign traffic (OBS1), and the model assigns a high score to the probe class (DET2, SHAP3).",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction is supported by SHAP contributions from duration, conn_state, and dst_port (SHAP3), all of which are in the direction of a probe.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration is below the benign p05 (OBS1), and src_bytes and dst_bytes are zero, which may indicate a minimal or non-interactive flow (OBS1).",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state REJ is defined in KB4 as a rejected connection attempt, consistent with probing behavior.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The observation of a connection on port 8042 is inconsistent with common benign services, and such ports are not typically used for standard services (OBS1, KB5).",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The SHAP contribution from src_bpp (44.0) is below the benign p05 (SHAP3), indicating a low bandwidth flow, which is typical of probing (SHAP3).",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The benign share for service is only 0.171, indicating that the service field is not informative, and the flow may represent a background service or misconfiguration.",
+  "The model's prediction is based on a single flow and does not account for context such as the source IP or the full session history.",
+  "The connection state REJ may be due to firewall rules or misconfiguration, not necessarily an attack (KB4)."
+ ],
+ "recommended_response": "The flow is classified as a probe due to the REJ connection state, destination port 8042, and low bandwidth characteristics. However, the possibility of a benign service or misconfiguration on a non-standard port cannot be ruled out. Further analysis of the source IP and full session context is recommended before concluding an attack.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 297.737,
+  "joules": 7368.063,
+  "net_joules": 6753.927,
+  "input_tokens": 14486,
+  "output_tokens": 1191,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.064,
+  "llm_seconds": 297.317,
+  "peak_rss_mb": 6661.1
+ }
+}

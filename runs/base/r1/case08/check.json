@@ -1,0 +1,94 @@
+{
+ "investigation_id": "case08-base-20261218T205035",
+ "case_id": "case08",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The connection state is REJ, which is extremely rare in benign traffic (OBS1: benign_share=0.00022), and is a strong indicator of a rejected connection attempt.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 43446 is rare in benign traffic (OBS1: benign_share=0.0), suggesting it is not a common service port, which is inconsistent with typical benign behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector confidently predicts the flow as a 'probe' (DET2: predicted_class='probe') with a score of 1.0, and no other class is in the conformal set (DET2: conformal_set=['probe']), indicating a high model confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show that duration (7.4e-05), conn_state (REJ), and dst_port (43446) strongly support the probe classification (SHAP3), with SHAP values of 3.834, 3.288, and 3.048 respectively, indicating these features significantly influence the model's decision.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB4) defines REJ as a connection attempt rejected, which is a typical behavior in probing attacks, where an attacker scans for open ports or services.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB5) notes that UDP connections, such as DNS, may show SF (normal establishment and termination) rather than REJ, suggesting that a REJ in a UDP context might be an anomaly, but this does not negate the possibility of a probe in a TCP context.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB6) describes RST and REJ states in detail, indicating that REJ is a distinct and intentional rejection, which is consistent with probing behavior rather than a benign connection attempt.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ and destination port 43446 are rare in benign traffic, but Zeek documentation indicates that UDP connections (like DNS) may show SF (normal establishment and termination) rather than REJ. The observed behavior could reflect a legitimate DNS query or other background service, especially if the port is used for internal service discovery or configuration, which is common in benign operations.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

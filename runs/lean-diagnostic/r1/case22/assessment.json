@@ -1,0 +1,79 @@
+{
+ "case_id": "case22",
+ "record_id": "r1587983",
+ "investigation_id": "case22-lean-20261219T000222",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=- (benign share 0.171), dst_port=80 (benign share 0.477), conn_state=SF (benign share 0.844), src_bpp=40.0 (below benign p05, median 150.0, pct 1.0)"
+   ],
+   "explanation": "The flow shows typical benign HTTP behavior with a short duration, low packet size, and a known service (HTTP) at port 80. The src_bpp is below the benign p05, but this is within the benign distribution and not indicative of an attack. Service being unobserved (service=-) is common in benign flows."
+  },
+  {
+   "evidence": [
+    "DET2: predicted benign; scores benign 0.5684, dos 0.4298, web 0.0008658; conformal set ['benign', 'dos']"
+   ],
+   "explanation": "The detector's conformal set includes both benign and dos, indicating uncertainty. However, the dos score is low (0.4298), and the web score is negligible (0.0008658), suggesting no strong indication of web or probing attacks. The prediction is not confident, but the benign class is still the better-supported outcome."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed values are consistent with benign HTTP traffic.",
+   "evidence": [
+    "OBS1: proto=tcp (benign share 0.76), service=- (benign share 0.171), conn_state=SF (benign share 0.844), dst_port=80 (benign share 0.477), duration=0.002871 (normal), src_bytes=0.0 (normal), dst_bytes=0.0 (normal), src_pkts=4 (normal), dst_pkts=2 (normal), src_bpp=40.0 (below benign p05, median 150.0, pct 1.0), pkt_ratio=0.5 (normal), http_status_error=0 (normal)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.5684, and the dos class has a score of 0.4298, indicating uncertainty but no strong attack signal.",
+   "evidence": [
+    "DET2: predicted benign; scores benign 0.5684, dos 0.4298, web 0.0008658; conformal set ['benign', 'dos']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for benign shows strong support from conn_state=SF (+1.621), duration=0.002871 (+0.8074), and dst_port=80 (+0.4772), which are typical of benign flows.",
+   "evidence": [
+    "SHAP3: shap for benign (raw log-odds, base -5.987, total -0.4751): conn_state=SF +1.621; o_fin=1 +0.9128; duration=0.002871 +0.8074; dst_port=80 +0.4772; src_pkts=4 +0.3719"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for dos shows a weak positive contribution from src_bpp=40.0 (+1.297), but negative contributions from conn_state=SF (-1.198) and o_fin=1 (-0.4613), which contradicts typical dos behavior and suggests no actual attack.",
+   "evidence": [
+    "SHAP4: shap for dos (raw log-odds, base -1.106, total -0.7545): src_bpp=40.0 +1.297; conn_state=SF -1.198; dst_port=80 +0.665; o_fin=1 -0.4613; src_ip_bytes=160 -0.4279"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, so no knowledge passage supports or contradicts the interpretation of conn_state=SF or dst_port=80 in this context.",
+  "The detector's conformal set includes dos, but the SHAP values for dos are weak and inconsistent with typical dos attack patterns, especially the negative contribution from conn_state=SF.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. The flow is consistent with benign HTTP traffic and shows no signs of attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 236.71,
+  "joules": 5860.211,
+  "net_joules": 4724.121,
+  "input_tokens": 14913,
+  "output_tokens": 1718,
+  "llm_calls": 9,
+  "tool_calls": 6,
+  "tool_seconds": 0.14,
+  "llm_seconds": 236.024,
+  "peak_rss_mb": 7846.9
+ }
+}

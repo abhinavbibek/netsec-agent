@@ -1,0 +1,86 @@
+{
+ "case_id": "fresh07",
+ "record_id": "r0053649",
+ "investigation_id": "fresh07-policy-20261219T135010",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The connection state RSTR (RST in history) is a valid TCP state that can occur during normal SSL/TLS handshakes or DNS communication. Zeek documentation shows that RSTR is part of the connection state history and is common in benign traffic, such as during SSL/TLS or DNS operations. The service is SSL on port 443, a standard benign service, and the flow duration and byte counts are within normal ranges. This suggests the flow is part of legitimate traffic, not a DoS attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a 'dos' attack with a score of 0.9975, but the conformal set contains only 'dos', which is a single-class set. According to the decision rule, a single-class set should be accepted unless an observed value contradicts it.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed connection state is RSTR, which is a valid and common state in TCP connections. Zeek documentation confirms that RSTR is part of the connection state history and can occur in normal traffic, such as during SSL/TLS handshakes or DNS operations.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The flow involves a standard SSL service on port 443, which is a well-known benign service. The duration (22.75), src_bytes (287.0), and dst_bytes (1377.0) are within normal ranges, and no error status or abnormal packet ratios are present.",
+   "evidence": [
+    "OBS2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model explanation shows that RSTR contributes positively to the 'dos' prediction (+1.612), but this feature is not unique to attacks and is common in benign traffic. Other features like duration and packet ratio are normal, and src_bpp is within expected bounds.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a standard SSL connection on port 443, combined with normal traffic metrics, suggests that this flow is part of legitimate, benign activity. The connection state RSTR is not inherently indicative of an attack and is documented as a valid state in normal TCP operations.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model prediction of 'dos' is highly confident (score 0.9975), but the observed connection state (RSTR) and service (SSL on port 443) are common in benign traffic, and no actual attack indicators (e.g., high packet rate, port scanning, or error codes) are present.",
+  "The SHAP contribution for RSTR is large (+1.612), but this feature is not exclusive to attacks and is part of normal TCP connection behavior as documented in Zeek's connection state history.",
+  "The detector's prediction is based on a single flow, and a single flow cannot confirm or rule out an attack without additional context or multiple flows showing similar behavior."
+ ],
+ "recommended_response": "The flow appears to be part of normal SSL/TLS traffic and is not indicative of a DoS or other attack. However, due to the high model confidence and the presence of a RSTR state in a benign service, human review is recommended to validate whether the connection state was part of a legitimate handshake or an anomaly.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 209.706,
+  "joules": 5191.87,
+  "net_joules": 4696.624,
+  "input_tokens": 12160,
+  "output_tokens": 1272,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.066,
+  "llm_seconds": 209.175,
+  "peak_rss_mb": 5366.3
+ }
+}

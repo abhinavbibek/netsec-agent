@@ -1,0 +1,88 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-base-20261219T014417",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "explanation": "The observed conn_state value 'OTH' in OBS1 corresponds to 'No SYN seen, just midstream traffic' as defined in KB4, which may indicate a partial or non-standard connection. This could represent a benign service (e.g., a background process or misconfigured application) rather than an attack, especially since such connections are common in normal network operations."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows a TCP connection with a duration of 212.0 seconds, which exceeds the 95.7th percentile of benign flows (OBS1). This is a significant deviation from typical benign behavior, where the median duration is 16.52 seconds.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts the class as 'web' with a score of 0.945, and the conformal set contains only 'web' (DET2). This indicates a high model confidence in a web-based attack, with negligible scores for benign (0.0001311) and other attack types.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show that features such as duration (SHAP: 1.724), src_bpp (SHAP: 1.683), and conn_state (SHAP: 1.152) strongly support the 'web' class. These features are consistent with web attack patterns, though the presence of 'OTH' conn_state (KB4) introduces ambiguity about whether this is a legitimate or anomalous connection.",
+   "evidence": [
+    "SHAP3",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek documentation (KB4) defines 'OTH' as 'No SYN seen, just midstream traffic', which may reflect a partial or non-standard connection. This could be a benign service or a misconfigured application, rather than a direct attack.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a connection to port 443 (OBS1) suggests a web service interaction, which is common in both benign and malicious traffic. However, the absence of HTTP error codes (http_status_error = 0) in OBS1 and the lack of any RST or error flags in SHAP3 suggest a stable, non-error-prone session, which is more typical of benign activity.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction is not contradicted by any other class in the conformal set (DET2), and the high score for 'web' is consistent with the observed features. However, the 'OTH' conn_state (KB4) and the absence of SYN in the connection history (KB4) suggest a connection that may not be fully established or standard, which could be a limitation in interpreting the attack intent.",
+   "evidence": [
+    "DET2",
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The 'OTH' conn_state (KB4) is not a standard connection state and may represent a benign partial connection or a misconfigured service, which could lead to false positives in web attack detection.",
+  "The model does not include any features related to HTTP request/response content or payload, which would provide stronger evidence of a web attack (e.g., brute-force or script injection)."
+ ],
+ "recommended_response": "The flow record is classified as a web attack based on the detector's high confidence score and supporting SHAP contributions. However, the presence of non-standard connection state and absence of error indicators suggest a need for further context. The decision is supported by model and observed values but is limited by the lack of payload-level analysis and the ambiguity of the conn_state value.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 323.648,
+  "joules": 8029.387,
+  "net_joules": 7347.777,
+  "input_tokens": 14548,
+  "output_tokens": 1217,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.086,
+  "llm_seconds": 323.203,
+  "peak_rss_mb": 4780.7
+ }
+}

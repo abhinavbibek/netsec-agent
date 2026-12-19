@@ -1,0 +1,85 @@
+{
+ "case_id": "fresh15",
+ "record_id": "r0666771",
+ "investigation_id": "fresh15-policy-20261219T143917",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "OBS6"
+   ],
+   "explanation": "The model predicts 'web' with a score of 1.0, and SHAP contributions show elevated values for http_status_error=1 and files_total_bytes=459.0, which are consistent with DNS query responses. The observed values for src_bytes=138.0, dst_bytes=686.0, and duration=0.2145 are within normal ranges. These features align with benign DNS traffic, as documented in KB4 and KB5, which describe SF as a normal connection state for DNS over UDP."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The connection state is SF, which is a normal establishment and termination as defined in KB3 and KB4, and is common in benign DNS traffic.",
+   "evidence": [
+    "DET1",
+    "KB3",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The observed http_status_error=1 is above the benign median (0.0) and at the 100th percentile, but is consistent with DNS query responses as described in KB4 and KB5.",
+   "evidence": [
+    "SHAP2",
+    "OBS6",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "All byte and duration values are within normal ranges (src_bytes=138.0, dst_bytes=686.0, duration=0.2145), indicating no anomalous traffic volume or duration.",
+   "evidence": [
+    "OBS6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP contribution for files_total_bytes=459.0 is +2.073, which is consistent with DNS query responses, not malicious file transfers.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's conformal set is single-class ['web'], and no observed value contradicts the benign interpretation of SF or DNS traffic.",
+   "evidence": [
+    "DET1",
+    "KB3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The model prediction of 'web' may be influenced by the presence of a DNS query, which is a benign service, and the SHAP values do not rule out a small-scale probing activity. However, no protocol or port indicates a DoS, probe, or brute-force attack.",
+  "The connection state SF is shared between benign DNS and potential normal web traffic, and without additional features (e.g., source port, destination port, or protocol), it is not possible to definitively rule out a web attack in a single flow."
+ ],
+ "recommended_response": "No action required; this flow is consistent with benign DNS traffic.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 159.401,
+  "joules": 3952.711,
+  "net_joules": 3602.853,
+  "input_tokens": 12508,
+  "output_tokens": 1053,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.058,
+  "llm_seconds": 158.929,
+  "peak_rss_mb": 6695.1
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "case_id": "case16",
+ "record_id": "r1572342",
+ "investigation_id": "case16-base-20261218T215043",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state RSTO (originator aborted connection) is a normal termination event, as defined in KB4 and KB5. SHAP contributions show that RSTO supports both 'dos' and 'benign' classes, and features like duration and src_bpp are within benign percentiles (OBS1). This indicates a benign connection termination, consistent with normal service behavior."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP7"
+   ],
+   "explanation": "The model assigns a high score to 'benign' (raw_score: -1.102) and supports it with features such as duration, dst_port, and src_bpp. The opposing contribution from 'o_rst' (shap: -0.1999) weakens the 'benign' claim, but the overall pattern still aligns with benign traffic. This suggests the model is uncertain, and the benign interpretation is better supported by observed values than the 'dos' class."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state RSTO is a common benign event, as defined in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction includes both 'benign' and 'dos' in its conformal set (DET2), indicating ambiguity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that 'duration', 'dst_port', and 'src_bpp' support the 'benign' class (SHAP7), while 'conn_state' RSTO supports both classes (SHAP3).",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed values for duration (0.1874), src_bytes (0.0), and dst_bytes (0.0) are within benign percentiles (OBS1), indicating normal traffic behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The benign explanation is better supported by the model and observed values than the 'dos' class, which is only marginally predicted (score: 0.6814).",
+   "evidence": [
+    "DET2",
+    "SHAP7"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both 'benign' and 'dos', indicating uncertainty.",
+  "The model's prediction is not definitive, and SHAP contributions show conflicting support between classes.",
+  "Background services such as HTTPS (dst_port 443) are common in benign traffic and may not indicate an attack.",
+  "The absence of any error status (http_status_error = 0) and minimal data transfer (src_bytes, dst_bytes = 0) aligns with benign behavior, but does not rule out a DoS attempt."
+ ],
+ "recommended_response": "Further investigation is required to confirm whether the connection termination is part of normal service behavior or an attack. The current evidence does not allow a confident conclusion.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 363.068,
+  "joules": 8980.952,
+  "net_joules": 7854.449,
+  "input_tokens": 22795,
+  "output_tokens": 1239,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.117,
+  "llm_seconds": 362.502,
+  "peak_rss_mb": 11233.8
+ }
+}

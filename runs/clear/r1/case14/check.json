@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case14-clear-20261219T214114",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits HTTP status error=1, which is above the benign 95th percentile (median 0.0, pct 100.0), indicating abnormal server response behavior.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with a score of 1.0, significantly ahead of benign (2.309e-05) and dos (3.378e-06), and the conformal set contains only 'web'.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that http_status_error=1 contributes +5.136 log-odds to the web prediction, indicating it is a key driver of the model's decision.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek's conn_state=SF indicates normal TCP connection establishment and termination, consistent with benign traffic, but does not rule out web attacks such as Slowloris, which may use incomplete HTTP requests to exhaust server resources.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 describes Slowloris as an attack that establishes multiple connections and sends incomplete HTTP headers, which could result in HTTP status errors and high file byte counts, aligning with the observed features.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and service=http are typical of benign web traffic, such as DNS or standard HTTP services. KB4 confirms that SF indicates normal establishment and termination, and KB5 notes that UDP connections with SF are common in DNS, suggesting this flow could be a benign service interaction. The presence of http_status_error=1 is anomalous, but may not be directly tied to an attack if it arises from normal server behavior or a misconfigured service.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,98 @@
+{
+ "case_id": "fresh18",
+ "record_id": "r1703292",
+ "investigation_id": "fresh18-lean-20261219T145612",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and http_status_error=0, combined with the model's prediction of bruteforce (score 0.4732), could suggest a slowloris-like attack. KB5 describes Slowloris as establishing multiple connections with incomplete HTTP requests, which may appear as normal SF connections with no errors. However, no features in SHAP3 or OBS1 indicate such behavior\u2014such as high packet rate, incomplete headers, or repeated connection attempts\u2014making this a weak and unsupported interpretation."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed traffic shows normal HTTP service behavior with no signs of probing, DoS, or file transfer.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts bruteforce with a score of 0.4732 and includes benign in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for the benign class shows strong support from normal traffic metrics, including conn_state=SF, http_status_error=0, and duration=0.6651.",
+   "evidence": [
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution for bruteforce is dominated by src_bpp=84.67 (+1.582), which is not indicative of brute-force activity and is consistent with normal HTTP traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation confirms that conn_state=SF is typical for normal TCP connections and that no byte counts in summary imply S1, which is not present here.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 clarifies that UDP connections do not have state, and SF is used for TCP, which is consistent with this flow being a standard HTTP session.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The absence of any feature indicating probing, DoS, or file transfer (e.g., high packet ratio, error codes, or file bytes) contradicts the presence of an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both benign and bruteforce, indicating the model cannot rule out an attack with confidence.",
+  "The SHAP contribution for bruteforce is driven by src_bpp=84.67, which is not a known indicator of brute-force attacks and may be a misalignment in feature modeling.",
+  "No evidence of repeated connection attempts, slow connection pacing, or HTTP header manipulation is present, which are hallmarks of Slowloris or brute-force attacks as described in KB5."
+ ],
+ "recommended_response": "The flow is benign. The observed values and model explanation support standard HTTP service behavior. No attack indicators are present. The detector's uncertainty is due to model limitations in feature interpretation, not actual malicious activity.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 189.829,
+  "joules": 4702.885,
+  "net_joules": 4284.233,
+  "input_tokens": 14236,
+  "output_tokens": 1226,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.125,
+  "llm_seconds": 189.23,
+  "peak_rss_mb": 6636.4
+ }
+}

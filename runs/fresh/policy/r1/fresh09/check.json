@@ -1,0 +1,112 @@
+{
+ "investigation_id": "fresh09-policy-20261219T140135",
+ "case_id": "fresh09",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 17,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a probe attack with high confidence.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is REJ, which is consistent with a probe attempting to establish a connection that is rejected by the target.",
+   "evidence": [
+    "OBS9",
+    "KB3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 1131 is not associated with any known benign service, and has zero benign share in the dataset.",
+   "evidence": [
+    "OBS9",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The source bandwidth per packet (src_bpp=44.0) is below the 95th percentile of benign traffic (median 150.0), indicating low data volume, typical of a probe.",
+   "evidence": [
+    "OBS9",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration (0.000148 seconds) is below the 95th percentile of benign flows (median 16.52 seconds), consistent with a brief, one-off probe.",
+   "evidence": [
+    "OBS9",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong positive contributions to the probe class from conn_state=REJ and dst_port=1131, indicating these features are key drivers of the model's prediction.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Port 1131 is associated with active reconnaissance scanning in network attacks (MITRE T1595), and SYN flooding attacks (RFC 4987) often use spoofed IPs and short-lived connections.",
+   "evidence": [
+    "KB6",
+    "KB8"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [1131.0]"
+   ]
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state REJ is not typical of a benign service, as benign connections usually show SF (established and terminated) or S1 (established), and REJ indicates a rejected attempt.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "Port 1131 is not a standard service port, and DNS (port 53) is the only known benign service using UDP port 53. The absence of a benign service at port 1131, combined with conn_state=REJ, suggests no legitimate service is involved. This supports the probe interpretation, as port 1131 is not commonly used by benign services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [1131.0]"
+   ]
+  }
+ ],
+ "valid": true
+}

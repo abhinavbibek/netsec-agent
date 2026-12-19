@@ -1,0 +1,98 @@
+{
+ "case_id": "case09",
+ "record_id": "r0499172",
+ "investigation_id": "case09-lean-20261218T210308",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and dst_port=8042 may reflect a legitimate service on a non-standard port, such as a local internal service or a misconfigured service. Zeek's documentation indicates that conn_state=REJ is a rejected connection, which can occur in normal operations, especially if a service is not expected to accept connections on that port. DNS over UDP on port 53 (KB5) is a known benign service, but port 8042 is not standard, suggesting it may not be a known service, yet could still be legitimate."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record exhibits probe behavior as predicted by the detector.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration (9.2e-05) is significantly below the benign median (16.52) and percentile (p05), indicating a short-lived connection, consistent with probing.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state is REJ, which in Zeek indicates a rejected connection, a common behavior in probing attempts.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 8042 is non-standard and not associated with known benign services, increasing the likelihood of probing.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP values show that duration, conn_state=REJ, and src_bpp=44.0 are strong contributors to the probe prediction, with contributions of +3.868, +3.373, and +1.664 respectively, indicating these features are central to the model's reasoning.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model assigns a probe score of 1.0, with benign and DOS scores at 1.377e-07 and 2.287e-06, respectively, indicating a clear preference for probe over benign or DOS.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack behavior is consistent with a probe, as described in the Imperva Slowloris example, where incomplete HTTP requests are sent to exhaust server resources, though this case does not show HTTP headers or full request patterns.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow record has zero bytes sent (src_bytes=0.0, dst_bytes=0.0), which may indicate a minimal or incomplete connection, but this could also be a benign service with no data transfer.",
+  "No HTTP headers or request patterns are present in the traffic, which would strengthen a web attack claim. The absence of such data limits the ability to confirm a web-specific attack.",
+  "The destination port 8042 is not a known service, and without service identification or context, it is unclear whether this is a legitimate internal service or a probe target."
+ ],
+ "recommended_response": "Block traffic to port 8042 on the edge server to prevent further probing attempts. Monitor for additional connections to this port or similar non-standard ports.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 154.851,
+  "joules": 3836.226,
+  "net_joules": 3355.764,
+  "input_tokens": 9384,
+  "output_tokens": 1101,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.071,
+  "llm_seconds": 154.424,
+  "peak_rss_mb": 5068.4
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "investigation_id": "case06-defer-20261219T114418",
+ "case_id": "case06",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTR, which has a benign share of only 0.013 in OBS1, indicating it is rare in benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 1.0, but the benign score is 2.404e-06, indicating a very low probability of benign classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that dst_port=8080 and conn_state=RSTR contribute negatively to the benign class, suggesting these features reduce the likelihood of benign classification.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB4) indicates that RSTR is typically associated with normal connection termination, not denial-of-service, and KB5 explains that UDP connections do not have state, implying that TCP RSTR may be a normal event.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTR and destination port 8080 are observed in a flow that may represent a benign service, such as a local web server or internal application. Zeek documentation (KB4) states that conn_state RSTR is typically part of normal connection termination, and KB5 clarifies that UDP connections do not have state, implying that TCP RSTR may be a normal event. Port 8080 is commonly used for local or internal services, not standard public-facing ones, supporting a benign origin.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

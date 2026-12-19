@@ -1,0 +1,81 @@
+{
+ "investigation_id": "case07-lean-20261218T204751",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state S1 and destination port 443 are consistent with normal HTTPS traffic, as documented in Zeek (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.9511, but SHAP3 shows positive contributions from src_bpp=52.0 and conn_state=S1, which are features typical of benign flows.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of data transfer (src_bytes=0, dst_bytes=0) and short duration (16.27s) supports a benign service such as HTTPS, not a DoS attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The model's prediction of 'dos' is inconsistent with the actual flow behavior, as described in KB6, which details that Slowloris attacks use incomplete HTTP requests and sustained connections, not short, zero-data flows.",
+   "evidence": [
+    "DET2",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state S1 (established, not terminated) and destination port 443 are consistent with normal HTTPS traffic. Zeek documentation (KB4) confirms that S1 indicates a valid established connection with no byte counts, which is typical in benign flows. KB5 notes that DNS over UDP uses port 53 and has no state concept, but this does not apply here as port 443 is used. The absence of data transfer (src_bytes=0, dst_bytes=0) and short duration (16.27s) further supports a benign service such as HTTPS, not a DoS attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'dos' with a score of 0.9511, but SHAP3 shows positive contributions from src_bpp=52.0 and conn_state=S1, which are features typical of benign flows. KB6 describes Slowloris as an attack that establishes multiple connections with incomplete HTTP headers, which would show different patterns\u2014such as high packet ratio, non-zero data transfer, and sustained connection state. This case lacks such indicators, and the model's prediction may be a false positive due to misalignment with actual benign behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

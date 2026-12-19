@@ -1,0 +1,75 @@
+{
+ "investigation_id": "case22-lean-20261219T000222",
+ "case_id": "case22",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 6,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 6,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed values are consistent with benign HTTP traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.5684, and the dos class has a score of 0.4298, indicating uncertainty but no strong attack signal.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for benign shows strong support from conn_state=SF (+1.621), duration=0.002871 (+0.8074), and dst_port=80 (+0.4772), which are typical of benign flows.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for dos shows a weak positive contribution from src_bpp=40.0 (+1.297), but negative contributions from conn_state=SF (-1.198) and o_fin=1 (-0.4613), which contradicts typical dos behavior and suggests no actual attack.",
+   "evidence": [
+    "SHAP4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows typical benign HTTP behavior with a short duration, low packet size, and a known service (HTTP) at port 80. The src_bpp is below the benign p05, but this is within the benign distribution and not indicative of an attack. Service being unobserved (service=-) is common in benign flows.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes both benign and dos, indicating uncertainty. However, the dos score is low (0.4298), and the web score is negligible (0.0008658), suggesting no strong indication of web or probing attacks. The prediction is not confident, but the benign class is still the better-supported outcome.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,86 @@
+{
+ "investigation_id": "case14-lean-20261219T015655",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 (median 0.0, pct 100.0), as observed in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a 'web' attack with a score of 1.0, and the conformal set is ['web'], as reported in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP analysis shows that http_status_error=1 contributes +5.136 to the web class, and files_total_bytes=274.0 contributes +2.265, both of which are strong positive features for the web class, as in SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek's conn_state=SF indicates a normal TCP connection, as defined in KB4, which aligns with benign behavior, but the presence of an HTTP error in such a connection may suggest a malformed request or an attack like Slowloris, as described in KB6.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 explains that UDP connections (e.g., DNS) use SF as a state, but UDP lacks state, so the presence of SF in a TCP connection does not imply an attack, and may reflect benign background traffic.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and http_status_error=1 are consistent with a normal TCP connection (SF) as documented in Zeek, where SF implies normal establishment and termination. The HTTP status error may arise from legitimate client-server interactions, such as a browser error or a misrouted request, especially if DNS or HTTP services are involved. KB5 notes that UDP connections (like DNS) use SF as a state, but without a clear service context, this could reflect benign background traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model assigns a high score to the 'web' class (score 1.0) and attributes the prediction primarily to http_status_error=1 (+5.136) and files_total_bytes=274.0 (+2.265), both of which are above benign thresholds. However, the model's prediction is not supported by a significant contribution from duration or src_bytes, which are within normal ranges. This suggests the model may be overfitting to error indicators rather than real-world attack patterns.",
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

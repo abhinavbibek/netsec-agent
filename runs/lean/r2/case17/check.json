@@ -1,0 +1,68 @@
+{
+ "investigation_id": "case17-lean-20261219T022111",
+ "case_id": "case17",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior matches a benign service: DNS-like queries on port 5353 with no data transfer and a single packet.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a conformal set including 'benign', indicating uncertainty and a potential for benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions from service=dns and dst_port=5353, which are features associated with benign mDNS activity, not attack patterns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any data transfer, error responses, or sustained activity (duration=0.0) contradicts typical DoS or probing behavior, which usually involve multiple packets or sustained connections.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state S0 and destination port 5353 align with multicast DNS (mDNS) as defined in RFC 6762. mDNS is a benign service used for local network discovery, such as on devices with .local domains. The flow shows no data transfer (src_bytes=0.0, dst_bytes=0.0), a single packet (src_pkts=1), and no error responses, which is typical for a one-way mDNS query. This behavior is consistent with normal operation of a local service, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

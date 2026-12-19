@@ -1,0 +1,89 @@
+{
+ "case_id": "case14",
+ "record_id": "r0904749",
+ "investigation_id": "case14-lean-20261219T015655",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and http_status_error=1 are consistent with a normal TCP connection (SF) as documented in Zeek, where SF implies normal establishment and termination. The HTTP status error may arise from legitimate client-server interactions, such as a browser error or a misrouted request, especially if DNS or HTTP services are involved. KB5 notes that UDP connections (like DNS) use SF as a state, but without a clear service context, this could reflect benign background traffic."
+  },
+  {
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "explanation": "The model assigns a high score to the 'web' class (score 1.0) and attributes the prediction primarily to http_status_error=1 (+5.136) and files_total_bytes=274.0 (+2.265), both of which are above benign thresholds. However, the model's prediction is not supported by a significant contribution from duration or src_bytes, which are within normal ranges. This suggests the model may be overfitting to error indicators rather than real-world attack patterns."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits an HTTP status error of 1, which is above the benign p95 (median 0.0, pct 100.0), as observed in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a 'web' attack with a score of 1.0, and the conformal set is ['web'], as reported in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis shows that http_status_error=1 contributes +5.136 to the web class, and files_total_bytes=274.0 contributes +2.265, both of which are strong positive features for the web class, as in SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek's conn_state=SF indicates a normal TCP connection, as defined in KB4, which aligns with benign behavior, but the presence of an HTTP error in such a connection may suggest a malformed request or an attack like Slowloris, as described in KB6.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB5 explains that UDP connections (e.g., DNS) use SF as a state, but UDP lacks state, so the presence of SF in a TCP connection does not imply an attack, and may reflect benign background traffic.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The HTTP status error=1 is not inherently malicious and may result from legitimate client errors or misrouted requests, as supported by KB4 and KB5.",
+  "The model's prediction relies heavily on http_status_error and file size, which are not unique to attacks and may be artifacts of normal service behavior.",
+  "The flow record is a single connection, and no other flow-level or temporal patterns (e.g., rate of connections, repeated errors) are available to confirm an attack.",
+  "The model's conformal set contains only 'web', but no evidence is provided to rule out benign or other attack types (e.g., probe) in the context of this flow."
+ ],
+ "recommended_response": "The flow shows signs of a web attack, likely due to an HTTP error and high file transfer, but the evidence is not sufficient to confirm an active attack. Given the lack of additional context (e.g., repeated errors, high volume of connections), and the possibility of benign service errors, human review is required to validate whether this is a real attack or a service-level anomaly.",
+ "severity": "low",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 159.938,
+  "joules": 3964.107,
+  "net_joules": 3627.273,
+  "input_tokens": 9368,
+  "output_tokens": 1178,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.058,
+  "llm_seconds": 159.515,
+  "peak_rss_mb": 6110.3
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case15-policy-20261219T162535",
+ "case_id": "case15",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a web attack with high confidence, as indicated by the model score of 1.0 for class 'web' and a negligible score of 2.757e-07 for benign in DET1.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for http_status_error=1 is strongly positive (+5.011), which is above the benign p95 (median 0.0), indicating a deviation from normal benign behavior.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.0]"
+   ]
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed values for src_bpp=77.0, dst_bpp=190.8, byte_ratio=4.797, duration=0.155, src_bytes=142.0, and conn_state=SF are all within normal ranges, with conn_state=SF being typical for benign services like DNS.",
+   "evidence": [
+    "OBS6",
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The presence of a non-zero http_status_error in a web-related flow, combined with a normal connection state and traffic volume, is consistent with a web attack, such as a failed request or error-based probing.",
+   "evidence": [
+    "SHAP2",
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek documentation confirms that conn_state=SF indicates normal establishment and termination, which is common in benign services like DNS, and that such state is not indicative of attack.",
+   "evidence": [
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF is normal for benign services such as DNS, which uses UDP and has no TCP state. The observed values for src_bpp, dst_bpp, byte_ratio, duration, and src_bytes are all within normal ranges, and conn_state=SF is common in benign traffic. This suggests the flow could be a legitimate DNS query, especially given the absence of any RST or FIN packets or abnormal payload behavior.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

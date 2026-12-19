@@ -1,0 +1,84 @@
+{
+ "investigation_id": "case13-base-20261218T212802",
+ "case_id": "case13",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows an observed duration of 212.0 seconds, which exceeds the 95th percentile of benign flows (160.0 seconds) as reported in OBS1. This long duration is a significant deviation from typical benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts the class as 'web' with a score of 94.5%, and the conformal set is ['web'], indicating high confidence in a web-based attack as per DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show that features such as duration (SHAP: 1.724), src_bpp (SHAP: 1.683), and conn_state (SHAP: 1.152) strongly support the 'web' class in SHAP3, indicating that these features are key drivers of the model's prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek conn_state 'OTH' is defined in KB4 as 'No SYN seen, just midstream traffic', which may reflect a partial connection and is not inherently malicious, suggesting a possible benign origin for the flow.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a connection to port 443 (OBS1) and the absence of HTTP status errors (OBS1) aligns with web traffic, but the lack of SYN in KB4 implies that such flows may not be fully established, which could be a benign service behavior (e.g., DNS or MDNS) as noted in KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction is not contradicted by any other class, and the benign class score is negligible (0.0001311), indicating no competing benign signal in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state value 'OTH' in OBS1 corresponds to 'No SYN seen, just midstream traffic' as defined in KB4, which may indicate a partial or non-standard connection. This could represent a benign service (e.g., a background process) that does not follow standard TCP handshake patterns, such as DNS or MDNS, which are known to exhibit such behavior in Zeek logs (KB6).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

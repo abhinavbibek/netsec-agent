@@ -1,0 +1,76 @@
+{
+ "case_id": "case05",
+ "record_id": "r0055134",
+ "investigation_id": "case05-policy-20261219T155241",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state RSTO is a normal termination state in Zeek, documented in KB4 and KB5 as part of standard connection behavior. In benign traffic, RSTO occurs during normal connection termination and is not indicative of an attack. The observed flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which is consistent with a short-lived connection, and the service is unknown (service=-), which is common in benign or background traffic. This suggests the flow may represent a normal connection attempt that was terminated early, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a dos attack with high confidence (score 0.991) and a single-class conformal set ['dos'], indicating a strong model signal for a DoS attack.",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed connection state is RSTO, which is a normal termination state in Zeek and is common in benign traffic, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP explanation shows a strong positive contribution from RSTO (+1.728), which is consistent with a benign connection termination, and a small negative contribution from src_pkts=4 (-0.1966), which is not indicative of an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack mechanism described in KB6 (Slowloris) involves establishing multiple connections with incomplete HTTP requests, which would typically show a higher number of packets or sustained connection attempts. This flow has only 4 source packets and terminates early, which does not match the expected behavior of a Slowloris attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which is atypical for a full DoS attack and suggests a short-lived connection. This may indicate a benign connection attempt rather than a sustained attack.",
+  "The model's prediction of 'dos' is based on a single flow with limited features, and the SHAP contributions show no strong signal from features typically associated with DoS (e.g., high packet rate, sustained duration). The observed duration (0.5481) is normal, and the flow is not sustained.",
+  "The service field is unknown (service=-), which limits the ability to determine if this is a legitimate service request or a probe."
+ ],
+ "recommended_response": "Monitor for additional flows with similar characteristics. If multiple flows with RSTO and no data transfer are observed, consider a benign explanation. If sustained high packet rates or data transfer are observed, re-evaluate with a broader context.",
+ "severity": "low",
+ "suspected_class": "dos",
+ "usage": {
+  "seconds": 163.696,
+  "joules": 4058.263,
+  "net_joules": 3708.368,
+  "input_tokens": 12025,
+  "output_tokens": 1112,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.072,
+  "llm_seconds": 163.202,
+  "peak_rss_mb": 6190.8
+ }
+}

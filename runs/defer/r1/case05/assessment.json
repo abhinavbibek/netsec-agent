@@ -1,0 +1,93 @@
+{
+ "case_id": "case05",
+ "record_id": "r0055134",
+ "investigation_id": "case05-defer-20261219T113948",
+ "config": "defer",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "deference": {
+  "detector": "dos",
+  "before": [
+   "benign",
+   "none"
+  ],
+  "after": [
+   "benign",
+   "none"
+  ]
+ },
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed connection state RSTO and destination port 443 are consistent with a standard TLS handshake termination. SHAP3 shows strong positive contributions from dst_port=443 and src_bpp=46.0, both of which are within benign ranges. KB4 and KB5 explain that RSTO in a TLS context typically occurs during normal service termination, and KB6 clarifies that RSTO is not a sign of attack but a result of half-closed or terminated connections in standard service flows. This supports a benign interpretation."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=RSTO and dst_port=443 are typical of benign service termination in HTTPS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with high confidence (score 0.991), but the SHAP explanation shows strong support for benign features such as dst_port=443 and src_bpp=46.0, which are below benign median and not indicative of attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution for conn_state=RSTO is +0.3141, indicating the model sees this as a benign feature, not an attack indicator.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a connection to port 443 with RSTO is not unusual in benign traffic, as documented in Zeek's conn_state definitions and DNS/TLS service behavior.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'dos' is not supported by the observed values or SHAP contributions, which show strong benign signals.",
+  "The model's conformal set contains only 'dos', but this does not imply the flow is an attack, especially when key features align with known benign service behavior.",
+  "Background services such as HTTPS (port 443) are common and may appear in attack captures, but the specific combination of RSTO and low src_bpp is not indicative of attack per Zeek documentation."
+ ],
+ "recommended_response": "The flow is likely benign, as evidenced by standard HTTPS termination behavior and SHAP contributions supporting benign features. The model's prediction is inconsistent with the observed values and knowledge. A human review is recommended to validate the context of the connection and the full flow history.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 268.233,
+  "joules": 6654.198,
+  "net_joules": 5589.361,
+  "input_tokens": 12007,
+  "output_tokens": 1671,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.096,
+  "llm_seconds": 267.712,
+  "peak_rss_mb": 5167.7
+ }
+}

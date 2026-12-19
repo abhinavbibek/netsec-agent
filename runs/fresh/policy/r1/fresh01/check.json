@@ -1,0 +1,84 @@
+{
+ "investigation_id": "fresh01-policy-20261219T131708",
+ "case_id": "fresh01",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts benign with high confidence (score 0.9998) and a single-class conformal set ['benign'], indicating no attack is detected.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows a typical SSL/TLS connection with service=ssl, dst_port=443, and duration=0.08429, which are common in benign web traffic.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model explains that service=ssl, src_bpp=311.1, dst_bpp=272.8, duration=0.08429, and dst_port=443 are strong positive features for the benign class, supporting the prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state=RSTR (SF) in SSL connections is a normal termination state, consistent with benign traffic, and that such states are expected in standard TCP connections.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The observed values (short duration, low packet counts) contradict the behavior of a Slowloris attack, which requires sustained, incomplete HTTP requests over time, as described in KB5.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a DNS connection (UDP port 53) is not observed here, and the absence of such a flow rules out a DNS-based attack or probing, as noted in KB6.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTR and service SSL could indicate a Slowloris attack, which establishes multiple incomplete HTTP connections and sends headers slowly. However, this attack typically involves many connections and prolonged duration, not a single flow with short duration and normal byte counts. The observed duration (0.08429) and low packet counts (src_pkts=9, dst_pkts=10) are inconsistent with Slowloris behavior, which relies on sustained, incomplete requests over time.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

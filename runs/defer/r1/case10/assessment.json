@@ -1,0 +1,94 @@
+{
+ "case_id": "case10",
+ "record_id": "r0441690",
+ "investigation_id": "case10-defer-20261219T115304",
+ "config": "defer",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "deference": {
+  "detector": "bruteforce",
+  "before": [
+   "insufficient_evidence",
+   "none"
+  ],
+  "after": [
+   "insufficient_evidence",
+   "none"
+  ]
+ },
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "explanation": "The observed conn_state=SF is a standard TCP connection state for normal establishment and termination, as documented in KB4. This is a well-known benign state in Zeek, and occurs in legitimate SSL/TLS connections. The service=ssl on port 443 is also a common benign service, consistent with normal web traffic."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "explanation": "The detector predicts 'bruteforce' with a score of 0.8913, but SHAP3 shows only weak support for this class. The raw log-odds for benign are -7.774, with contributions from r_rst=-1.748 and duration=-0.7183, both of which are negative and not indicative of attack behavior. The feature dst_port=443 contributes positively (+0.5066), which is consistent with benign traffic, not attack patterns."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=SF is a benign TCP connection state, as defined in Zeek documentation (KB4), and is typical of normal SSL/TLS connections.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'bruteforce' is contradicted by SHAP3, which shows negative contributions from duration and r_rst, and a positive contribution from dst_port=443, features inconsistent with known bruteforce attack patterns.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The service=ssl and dst_port=443 are common in benign web traffic, and the flow duration and byte counts are within normal ranges, indicating no anomalous behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector's conformal set is ['bruteforce'], but no observed value (e.g., packet rate, error count, port scan) contradicts this class; thus, the decision must be in line with the detector only if a specific observed value contradicts it. Since no such value exists, and the model's prediction is not supported by SHAP, the decision is not justified by the detector's output.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'bruteforce' is not supported by the observed features or SHAP contributions, which show no signs of attack-like behavior.",
+  "No specific observed value (e.g., repeated errors, high packet rates, port scans) contradicts the 'bruteforce' class, so the decision cannot be made in line with the detector without violating the rule that a specific observed value must contradict the class.",
+  "The model's prediction is based on a single-class conformal set, but the SHAP analysis shows that the benign class is better supported by the actual traffic pattern than the bruteforce class."
+ ],
+ "recommended_response": "The flow record shows a normal SSL connection with conn_state=SF, which is a known benign state. The model's prediction of 'bruteforce' is not supported by the observed features or SHAP contributions. Since no specific observed value contradicts the 'bruteforce' class, and the benign interpretation is better supported by the data, the decision must be 'insufficient_evidence'. A human review is required to validate whether the detector is misclassifying legitimate traffic.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 296.9,
+  "joules": 7419.941,
+  "net_joules": 6241.3,
+  "input_tokens": 11511,
+  "output_tokens": 1924,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.058,
+  "llm_seconds": 296.45,
+  "peak_rss_mb": 6538.0
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "investigation_id": "case21-policy-20261219T164637",
+ "case_id": "case21",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "inspect_traffic"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, and conn_state is SF, which is consistent with normal DNS traffic as documented in KB4 and KB5.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "observed claim without OBS/CF evidence"
+   ]
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a conformal set of ['benign', 'bruteforce'], with SHAP contributions strongly supporting bruteforce via service=dns and src_bpp=80.0.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what-if test resetting src_bpp, src_bytes, and src_pkts to benign median values flips the prediction to dos (score 0.5428), indicating model instability and conflicting feature sensitivity.",
+   "evidence": [
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of DNS traffic with conn_state=SF is not indicative of an attack, as per KB4 and KB5, which describe this as normal DNS operation.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model initially predicts a conformal set ['benign', 'bruteforce'] with a score of 0.3188 for benign and 0.3054 for dos, 0.2112 for bruteforce. SHAP2 shows strong positive contributions to bruteforce from service=dns (+1.478), src_bpp=80.0 (+1.815), and src_bytes=52.0 (+0.7424), suggesting the model interprets this as a brute-force attack. However, a what-if test resetting src_bpp, src_bytes, and src_pkts to benign median values flips the prediction to dos with a score of 0.5428, indicating model instability and conflicting signals. This suggests the flow may be misclassified due to feature sensitivity.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "KB4 and KB5 confirm that service=dns with conn_state=SF is normal DNS traffic. In KB4, it is explicitly stated that DNS over UDP using port 53 with conn_state=SF is standard behavior. KB5 clarifies that SF means 'normal establishment and termination' and that this state is typical for TCP connections, though UDP has no state\u2014yet the Zeek log still records SF for DNS. This indicates the observed flow is benign DNS traffic, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

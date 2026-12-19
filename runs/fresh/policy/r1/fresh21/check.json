@@ -1,0 +1,78 @@
+{
+ "investigation_id": "fresh21-policy-20261219T151829",
+ "case_id": "fresh21",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows DNS traffic over UDP on port 53, which is a common benign service.",
+   "evidence": [
+    "OBS2",
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns a high probability to benign (0.8219) and a single-class conformal set, indicating strong confidence in benign classification.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that service=dns, dst_port=53, and conn_state=SF are strong positive contributors to the benign prediction, consistent with expected DNS behavior.",
+   "evidence": [
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is consistent with normal DNS traffic, as documented in Zeek and RFC standards, where SF indicates a full connection lifecycle with byte counts, unlike S1 which lacks byte counts.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of UDP port 53 for DNS queries is standard and benign, as defined in RFC 6762 for DNS-over-UDP and mDNS.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed UDP DNS traffic on port 53 with conn_state=SF could be a multicast DNS (mDNS) query for a .local. domain, as defined in RFC 6762. This is a benign service used in local network discovery and does not constitute an attack.",
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

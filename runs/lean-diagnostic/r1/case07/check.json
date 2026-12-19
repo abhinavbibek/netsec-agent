@@ -1,0 +1,69 @@
+{
+ "investigation_id": "case07-lean-20261218T232412",
+ "case_id": "case07",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 5,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 1,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows a connection state of S1 and destination port 443, which are common in benign HTTPS traffic.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a 'dos' attack with a score of 0.9511, and the conformal set is ['dos'], indicating high confidence in the attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for the benign class from src_bpp=52.0 (+0.8416), conn_state=S1 (+0.6444), and dst_port=443 (+0.6118), indicating that the model attributes the benign explanation to these features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The absence of knowledge about Zeek conn_state=S1 and dst_port=443 in benign contexts prevents confirmation of whether these features are indicative of benign or attack behavior.",
+   "evidence": [],
+   "supported": false,
+   "issues": [
+    "no evidence cited",
+    "numbers not in cited evidence [443.0]",
+    "knowledge claim without KB evidence"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values for service, conn_state, and dst_port are all within benign reference shares, suggesting this flow may represent normal HTTPS traffic from a benign service, such as a web server or edge service.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

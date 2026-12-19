@@ -1,0 +1,95 @@
+{
+ "investigation_id": "case12-lean-20261218T212513",
+ "case_id": "case12",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is http, with a benign share of 0.476 in OBS1, and conn_state=SF, which has a benign share of 0.844 in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with a score of 0.9981, and the conformal set is ['web'], with a benign score of 0.00171 and a DOS score of 7.264e-05.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that src_bpp=255.4 contributes +2.964 to the web prediction, and is_GET_mthd=1 contributes +1.189, both of which are consistent with normal HTTP traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB4) confirms that conn_state=SF indicates normal establishment and termination, which is typical of benign HTTP connections.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 describes Slowloris as an attack using incomplete HTTP requests, which would not exhibit a GET method or normal byte counts, contradicting the observed features.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 notes that UDP connections show SF but lack state, and that DNS over UDP is a benign service, suggesting that SF in HTTP is not inherently malicious.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The conn_state=SF and service=http combination is consistent with normal HTTP traffic. Zeek documentation confirms that SF indicates normal establishment and termination of a TCP connection, and that such state is observed in benign HTTP flows. UDP connections, while stateless, also show SF in the context of DNS, suggesting that HTTP connections with SF are not inherently anomalous.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'web' with a score of 0.9981, driven by features such as src_bpp=255.4 (+2.964), is_GET_mthd=1 (+1.189), and http_trans_depth=2 (+0.7209). However, KB5 describes Slowloris as an attack that uses incomplete HTTP requests to exhaust server resources. The presence of a GET method and normal byte counts contradicts this, as Slowloris typically sends incomplete requests. Thus, the model's prediction may be misaligned with actual behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

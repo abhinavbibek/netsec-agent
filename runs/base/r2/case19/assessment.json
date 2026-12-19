@@ -1,0 +1,89 @@
+{
+ "case_id": "case19",
+ "record_id": "r1419428",
+ "investigation_id": "case19-base-20261219T023257",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "explanation": "The observed traffic is a DNS query over UDP on port 53 with conn_state SF, which is a standard, benign pattern. Zeek documentation (KB4) confirms that SF indicates normal establishment and termination of a UDP connection, and DNS over UDP is a common benign service. The model's prediction of benign is supported by positive SHAP contributions from service dns, dst_port 53, and conn_state SF, all of which are consistent with standard behavior. The presence of a benign reference in all features (e.g., duration percentile 5.8, src_bytes percentile 19.0) further supports this interpretation."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "CF7"
+   ],
+   "explanation": "The detector's conformal set includes 'bruteforce', indicating uncertainty. However, a what_if analysis on dst_port (a key feature in the conformal set) shows no change in prediction when reset to the benign median. This suggests that even under perturbation, the model retains its benign classification, implying that the feature values are not indicative of a brute-force attack. This lack of sensitivity to perturbation reduces the likelihood of a true attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed traffic is a DNS query over UDP on port 53 with normal establishment and termination (conn_state SF), which is a standard, benign pattern.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model assigns a score of 0.3404 to benign and 0.1752 to bruteforce, with a conformal set of ['benign', 'bruteforce'], indicating uncertainty but not a clear attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show strong support for benign from service dns (1.472), dst_port 53 (0.5503), and conn_state SF (0.329), with no opposing features that would suggest an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation (KB4 and KB5) confirms that conn_state SF in UDP contexts means normal establishment and termination, and that DNS over UDP is a standard, benign service.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "A what_if analysis on dst_port shows no change in prediction when reset to benign median, indicating that the feature is not a strong indicator of a brute-force attack.",
+   "evidence": [
+    "CF7"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'bruteforce', which introduces uncertainty. However, this uncertainty is resolved by the model's stability under perturbation (CF7), and the SHAP contributions do not support any attack-related features.",
+  "Background services like DNS are common in benign traffic and may be misclassified as attacks if not properly contextualized. This case is not an exception because the Zeek documentation (KB4) explicitly defines SF for UDP as normal behavior."
+ ],
+ "recommended_response": "No action required. This flow is a standard DNS query and is classified as benign based on observed behavior, model prediction, and domain knowledge.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 340.648,
+  "joules": 8449.431,
+  "net_joules": 7743.8,
+  "input_tokens": 21734,
+  "output_tokens": 1209,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.098,
+  "llm_seconds": 340.076,
+  "peak_rss_mb": 4842.9
+ }
+}

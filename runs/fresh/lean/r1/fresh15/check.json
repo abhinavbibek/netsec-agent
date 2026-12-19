@@ -1,0 +1,89 @@
+{
+ "investigation_id": "fresh15-lean-20261219T143635",
+ "case_id": "fresh15",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior shows an HTTP status error of 1, which is above the benign p95 (median 0.0), and is a key indicator of web attack activity.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts the class 'web' with a score of 1.0, and the conformal set contains only 'web', indicating a strong prediction of a web attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP values show that http_status_error=1 contributes +5.04 to the web class, which is the largest contribution, indicating it is a primary driver of the prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is consistent with normal TCP connection behavior and is not indicative of an attack, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of an HTTP status error in a TCP flow with service=http may suggest a web attack, such as Slowloris, as described in KB6, but only if incomplete requests are sent\u2014this flow does not show such behavior.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF and HTTP status error=1 may reflect a benign DNS query, as DNS over UDP uses SF state and does not involve HTTP. KB5 notes that UDP has no concept of state, and SF is used in TCP contexts only, suggesting this flow might be a DNS lookup rather than a web attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The SHAP contribution of +5.04 for http_status_error=1 is strong, and KB6 describes Slowloris as using incomplete HTTP requests to exhaust server resources. This suggests a web attack, but only if the requests are incomplete and persistent\u2014this flow does not show such behavior, and the observed values are not sufficient to confirm the attack technique.",
+   "evidence": [
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

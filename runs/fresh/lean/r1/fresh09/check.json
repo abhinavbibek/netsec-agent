@@ -1,0 +1,89 @@
+{
+ "investigation_id": "fresh09-lean-20261219T135846",
+ "case_id": "fresh09",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows a connection with conn_state=REJ and history=Sr, which is observed in the traffic and matches the definition of a reset packet in Zeek documentation (KB4, KB5).",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts 'probe' with a score of 1.0, and the conformal set contains only 'probe', indicating a high confidence in this classification (DET2).",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that duration=0.000148, conn_state=REJ, and src_bpp=44.0 contribute positively to the probe prediction, with raw log-odds of +3.84, +3.533, and +1.678 respectively, indicating these features are strong indicators of probing behavior (SHAP3).",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration (0.000148) is below the benign p05 (median 16.52), and src_bpp=44.0 is below the benign p05 (median 150.0), suggesting anomalous behavior that deviates from typical benign traffic (OBS1).",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state REJ (RST) and history Sr are consistent with a probing attempt, as defined in Zeek documentation (KB4, KB5), where a reset packet after a SYN indicates a failed handshake, which is a common pattern in probe attacks (KB5).",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The use of port 1131 is not a known benign service, and no knowledge exists about such a port being used in a legitimate context (KB6), which increases suspicion of malicious intent.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [1131.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state REJ (RST) and history Sr indicate a TCP reset packet, which may result from a legitimate service reset or a failed handshake. KB4 and KB5 explain that conn_state=REJ corresponds to a RST packet, and history=Sr (SYN, then RST) is consistent with a failed connection attempt. This could represent a benign service reset, such as a web server rejecting a malformed request, rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,76 @@
+{
+ "investigation_id": "case13-lean-20261218T233931",
+ "case_id": "case13",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 7,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 7,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits a long duration of 212.0 seconds, which exceeds the benign p95 (16.52) and is above the median, suggesting an ordinary, sustained connection.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts 'web' with high confidence (score 0.945) and excludes other classes (dos: 0.05465, probe: 0.0001365), indicating a classification of web traffic as the most likely class.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions from duration (+1.724), src_bpp (+1.683), and conn_state=OTH (+1.152), all of which support the 'web' prediction and are consistent with legitimate web traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The presence of dst_port=443 and normal packet counts (src_pkts=46, dst_pkts=46) aligns with standard HTTPS web traffic, which is benign.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any signs of probing, brute-force, or DoS (e.g., high packet rate, port scans, error codes) supports a benign interpretation.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The value conn_state=OTH is rare in benign traffic (only 0.0149 share), and its presence is strongly supported by SHAP contributions. This may indicate a legitimate but unusual connection state, such as a long-lived HTTPS session, rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

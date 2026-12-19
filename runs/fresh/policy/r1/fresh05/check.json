@@ -1,0 +1,85 @@
+{
+ "investigation_id": "fresh05-policy-20261219T133852",
+ "case_id": "fresh05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a 'dos' attack with high confidence, as indicated by DET1: dos score 1.0, probe score 1.004e-06, benign score 8.664e-07, and a conformal set containing only 'dos'.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows a duration of 53.37 seconds, src_bytes=0.0, dst_bytes=0.0, src_pkts=40, dst_pkts=0, and conn_state=S0. This is consistent with a connection attempt that did not result in data exchange, which is a hallmark of a DoS attack.",
+   "evidence": [
+    "OBS2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows strong positive contributions to the 'dos' prediction from conn_state=S0 (+1.32), dst_port=80 (+0.7471), and duration=53.37 (+0.7295), indicating that these features are key drivers of the model's decision. The contribution from src_pkts=40 (+0.693) and src_ip_bytes=1120 (+0.487) further supports the presence of a sustained connection attempt.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB4 defines conn_state=S0 as a connection attempt with no reply, which is a known pattern in both benign and malicious traffic. However, in the context of a DoS attack, such a state is often used to exhaust server resources without establishing a valid session.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 provides the full state history notation, where 's' indicates a SYN without ACK, 'h' a SYN-ACK, and 'a' a pure ACK. The absence of data (dst_pkts=0) and the presence of S0 suggest no handshake occurred, which is consistent with a failed connection attempt.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.0]"
+   ]
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 clarifies that S0 is distinct from S1 and SF, and that S0 implies no reply was received, which is a common behavior in DoS attacks where the attacker sends SYN packets without expecting a response.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "conn_state=S0 is defined as a connection attempt with no reply, which is common in benign traffic such as DNS or MDNS queries. The observed value of S0 in this flow, combined with zero byte and packet counts, may reflect a benign service initialization rather than an attack.",
+   "evidence": [
+    "OBS2",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

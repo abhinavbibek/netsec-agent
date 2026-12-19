@@ -1,0 +1,247 @@
+{
+ "runs/base": {
+  "strict_accuracy_case_boot": [
+   0.479,
+   0.292,
+   0.667
+  ],
+  "benign_called_attack": "0/14",
+  "benign_cases_fpr_upper95": 0.41,
+  "benign_called_benign": "8/14",
+  "attack_called_benign": "6/34",
+  "attack_called_benign_no_review": "6/34",
+  "needs_analyst": "34/48",
+  "without_case01_case16": 0.477
+ },
+ "runs/lean": {
+  "strict_accuracy_case_boot": [
+   0.479,
+   0.292,
+   0.667
+  ],
+  "benign_called_attack": "0/14",
+  "benign_cases_fpr_upper95": 0.41,
+  "benign_called_benign": "12/14",
+  "attack_called_benign": "12/34",
+  "attack_called_benign_no_review": "8/34",
+  "needs_analyst": "28/48",
+  "without_case01_case16": 0.477
+ },
+ "detector": {
+  "strict_accuracy": 0.75,
+  "alerts": "36/48",
+  "benign_called_attack": "6/14"
+ },
+ "rule_on_cases": {
+  "strict_accuracy": 0.625,
+  "coverage": 0.625,
+  "accuracy_decided": 1.0,
+  "benign_called_attack": "0/14",
+  "plausible_accuracy_decided": 1.0
+ },
+ "rule_on_test": {
+  "coverage": 0.9266,
+  "accuracy_decided": 0.993,
+  "benign_fpr": 0.0198,
+  "detector_benign_fpr": 0.1419
+ },
+ "base_vs_lean_sign": {
+  "first_better": 3,
+  "second_better": 2,
+  "p": 1.0
+ },
+ "h2": {
+  "lean_r1_vs_r2_changed": 1,
+  "lean_r1_vs_no_kb_changed": 14,
+  "sign_r1_vs_no_kb": {
+   "first_better": 5,
+   "second_better": 0,
+   "p": 0.062
+  },
+  "sign_r2_vs_no_kb": {
+   "first_better": 4,
+   "second_better": 0,
+   "p": 0.125
+  }
+ },
+ "audit_meaning_errors": null,
+ "claims_without_numbers": "296/662",
+ "package_watts": {
+  "runs/base": {
+   "mean": 24.73,
+   "std": 0.07
+  },
+  "runs/lean": {
+   "mean": 24.78,
+   "std": 0.04
+  }
+ },
+ "detector_test": {
+  "coverage_per_class": {
+   "benign": 0.9811,
+   "bruteforce": 0.9817,
+   "dos": 0.9798,
+   "probe": 0.9789,
+   "web": 0.9822
+  },
+  "coverage_flow_weighted": 0.986,
+  "accuracy_flow_weighted": 0.9714,
+  "subtype": {
+   "dir_bruteforce": {
+    "rows": 4315,
+    "family": "web",
+    "recall": 1.0,
+    "pred": {
+     "web": 1.0
+    }
+   },
+   "ftp": {
+    "rows": 1680,
+    "family": "bruteforce",
+    "recall": 0.743,
+    "pred": {
+     "bruteforce": 0.743,
+     "dos": 0.18,
+     "benign": 0.073,
+     "web": 0.003,
+     "probe": 0.001
+    }
+   },
+   "http_flood": {
+    "rows": 18897,
+    "family": "web",
+    "recall": 1.0,
+    "pred": {
+     "web": 1.0
+    }
+   },
+   "icmp": {
+    "rows": 3017,
+    "family": "dos",
+    "recall": 0.947,
+    "pred": {
+     "dos": 0.947,
+     "benign": 0.039,
+     "bruteforce": 0.013,
+     "web": 0.001,
+     "probe": 0.0
+    }
+   },
+   "os_fingerprinting": {
+    "rows": 8886,
+    "family": "probe",
+    "recall": 0.947,
+    "pred": {
+     "probe": 0.947,
+     "dos": 0.036,
+     "benign": 0.013,
+     "bruteforce": 0.004,
+     "web": 0.0
+    }
+   },
+   "portscan_tcp": {
+    "rows": 12078,
+    "family": "probe",
+    "recall": 0.997,
+    "pred": {
+     "probe": 0.997,
+     "dos": 0.001,
+     "benign": 0.001,
+     "bruteforce": 0.001
+    }
+   },
+   "portscan_udp": {
+    "rows": 2539,
+    "family": "probe",
+    "recall": 0.999,
+    "pred": {
+     "probe": 0.999,
+     "benign": 0.001
+    }
+   },
+   "slowloris": {
+    "rows": 8942,
+    "family": "dos",
+    "recall": 0.962,
+    "pred": {
+     "dos": 0.962,
+     "benign": 0.03,
+     "bruteforce": 0.007,
+     "probe": 0.0,
+     "web": 0.0
+    }
+   },
+   "sql_injection": {
+    "rows": 123,
+    "family": "web",
+    "recall": 0.236,
+    "pred": {
+     "dos": 0.439,
+     "benign": 0.244,
+     "web": 0.236,
+     "bruteforce": 0.065,
+     "probe": 0.016
+    }
+   },
+   "ssh": {
+    "rows": 1771,
+    "family": "bruteforce",
+    "recall": 0.582,
+    "pred": {
+     "bruteforce": 0.582,
+     "dos": 0.298,
+     "benign": 0.117,
+     "probe": 0.002,
+     "web": 0.001
+    }
+   },
+   "syn": {
+    "rows": 11387,
+    "family": "dos",
+    "recall": 0.994,
+    "pred": {
+     "dos": 0.994,
+     "benign": 0.004,
+     "bruteforce": 0.002,
+     "probe": 0.0,
+     "web": 0.0
+    }
+   },
+   "tcp_ack": {
+    "rows": 7837,
+    "family": "dos",
+    "recall": 0.992,
+    "pred": {
+     "dos": 0.992,
+     "benign": 0.007,
+     "bruteforce": 0.001,
+     "web": 0.0
+    }
+   },
+   "udp": {
+    "rows": 30939,
+    "family": "dos",
+    "recall": 0.988,
+    "pred": {
+     "dos": 0.988,
+     "benign": 0.008,
+     "bruteforce": 0.003,
+     "probe": 0.0,
+     "web": 0.0
+    }
+   },
+   "xss": {
+    "rows": 402,
+    "family": "web",
+    "recall": 0.306,
+    "pred": {
+     "dos": 0.42,
+     "web": 0.306,
+     "benign": 0.231,
+     "bruteforce": 0.037,
+     "probe": 0.005
+    }
+   }
+  }
+ }
+}

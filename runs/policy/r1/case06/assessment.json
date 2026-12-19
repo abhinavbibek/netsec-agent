@@ -1,0 +1,86 @@
+{
+ "case_id": "case06",
+ "record_id": "r1008087",
+ "investigation_id": "case06-policy-20261219T155527",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state RSTR (reset) is a common occurrence in benign traffic, such as during DNS or HTTP interactions. Zeek documentation shows that RSTR is part of the connection state history and is used in normal protocol handshakes, especially when a connection is terminated cleanly. In the case of HTTP on port 8080, RSTR may result from a normal client-server interaction, such as a request that is completed or closed, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a dos attack with high confidence (score 1.0 vs. benign 2.404e-06), and the only significant feature supporting this is conn_state=RSTR (+2.313 SHAP contribution).",
+   "evidence": [
+    "DET1",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed connection state RSTR is common in benign traffic, such as during DNS or HTTP interactions, and is not unique to DoS attacks.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The service is HTTP on port 8080, which is a benign service, and the flow has normal duration, packet counts, and byte counts, indicating no anomalous behavior.",
+   "evidence": [
+    "OBS2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP contribution for RSTR is the largest, but features like src_bytes=188.0 and files_total_bytes=0.0 are not indicative of a DoS attack and may reflect a normal request-response cycle.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of RSTR in a TCP connection with HTTP service on port 8080 is consistent with normal behavior, as documented in Zeek's connection state and history specifications.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only one class ('dos'), but the observed value of conn_state=RSTR is common in benign traffic and not a reliable indicator of DoS.",
+  "The model explanation attributes the prediction primarily to RSTR, which is not a unique or damaging signal in this context.",
+  "No evidence of high packet rates, port scanning, or repeated failed login attempts (as in brute-force or probing) is present in the flow record.",
+  "The service (HTTP on port 8080) is benign, and the flow duration and byte counts are within normal ranges, suggesting no attack activity."
+ ],
+ "recommended_response": "Human review is required to determine whether the RSTR event is part of a normal interaction or a sign of an attack. Without additional flow context (e.g., multiple flows, repeated patterns, or external logs), the current evidence does not support a classification of attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 171.824,
+  "joules": 4258.813,
+  "net_joules": 3891.544,
+  "input_tokens": 12095,
+  "output_tokens": 1143,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.059,
+  "llm_seconds": 171.345,
+  "peak_rss_mb": 6586.0
+ }
+}

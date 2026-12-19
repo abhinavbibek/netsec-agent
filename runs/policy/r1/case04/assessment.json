@@ -1,0 +1,75 @@
+{
+ "case_id": "case04",
+ "record_id": "r0963527",
+ "investigation_id": "case04-policy-20261219T154948",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS2",
+    "KB5"
+   ],
+   "explanation": "The connection uses dst_port=123, which is typically used by NTP (Network Time Protocol), a common benign service. The connection state REJ is observed in DNS traffic, as documented in KB5, and is not inherently indicative of an attack. This suggests the flow may represent a legitimate NTP connection that was terminated early due to protocol behavior or configuration."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a DoS attack with high confidence (dos score 1.0 vs benign 1.766e-06), and the conformal set is single-class ['dos'].",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed duration (4.4e-05 seconds) is below the benign p05 (median 16.52), and src_bytes and dst_bytes are zero, which is normal for short-lived connections.",
+   "evidence": [
+    "OBS2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The SHAP explanation shows strong positive contributions from src_bpp=40.0 (+2.608) and dst_port=123 (+1.74), which may support the attack classification, but includes a negative contribution from conn_state=REJ (-0.8274), which contradicts the attack interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "conn_state=REJ is a benign state, as documented in KB4 and KB6, and is commonly observed in DNS traffic, which uses port 123.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'dos' is contradicted by the connection state REJ, which is a known benign state in DNS traffic (KB5).",
+  "The duration is extremely short (4.4e-05), below the benign p05, but such short flows are common in benign services like NTP (KB5).",
+  "The model's SHAP contributions show conflicting signals: strong support from dst_port=123 and src_bpp, but a negative contribution from conn_state=REJ, which is not typical of DoS attacks."
+ ],
+ "recommended_response": "The flow appears to be a benign NTP connection with a short-lived connection state (REJ), consistent with DNS protocol behavior. The detector's prediction of a DoS attack is likely incorrect due to the presence of a benign service and connection state. No action is required.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 171.071,
+  "joules": 4241.123,
+  "net_joules": 3875.464,
+  "input_tokens": 12225,
+  "output_tokens": 1133,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.068,
+  "llm_seconds": 170.585,
+  "peak_rss_mb": 5812.3
+ }
+}

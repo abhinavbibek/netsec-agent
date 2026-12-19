@@ -1,0 +1,68 @@
+{
+ "case_id": "case24",
+ "record_id": "r1408596",
+ "investigation_id": "case24-lean-20261219T000920",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=dns, conn_state=SF, dst_port=53",
+    "SHAP3: service=dns +1.139, dst_port=53 +0.5354, http_status_error=0 +0.5491"
+   ],
+   "explanation": "The observed values match typical benign DNS traffic. A DNS query with established connection state (SF) and standard port 53 is common and expected in normal network operations. The SHAP contributions confirm that these features strongly support the benign classification."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow record shows normal DNS traffic behavior.",
+   "evidence": [
+    "OBS1: service=dns (benign share 0.216), conn_state=SF (benign share 0.844), dst_port=53 (benign share 0.207)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.41, but includes 'benign' in its conformal set.",
+   "evidence": [
+    "DET2: predicted dos; scores dos 0.41, benign 0.3758, web 0.1125; conformal set ['benign', 'bruteforce', 'dos']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show strong support for benign features, such as service=dns and dst_port=53.",
+   "evidence": [
+    "SHAP3: service=dns +1.139; dst_port=53 +0.5354; http_status_error=0 +0.5491"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', meaning it cannot rule out benign activity.",
+  "The search_knowledge tool is unavailable, so no knowledge passage confirms or contradicts the benign interpretation of conn_state=SF and service=dns.",
+  "No evidence supports a probe, brute-force, or web attack; all attack-related features are absent or normal.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic and does not exhibit signs of an attack. The model's prediction of 'dos' is not supported by the observed features or the SHAP explanation.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 117.009,
+  "joules": 2903.088,
+  "net_joules": 2341.502,
+  "input_tokens": 10401,
+  "output_tokens": 960,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.068,
+  "llm_seconds": 116.508,
+  "peak_rss_mb": 8583.2
+ }
+}

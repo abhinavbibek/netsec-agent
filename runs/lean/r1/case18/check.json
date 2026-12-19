@@ -1,0 +1,95 @@
+{
+ "investigation_id": "case18-lean-20261218T221243",
+ "case_id": "case18",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 20,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour matches known benign DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of bruteforce is not supported by the feature contributions.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for benign includes strong contributions from service=dns, dst_port=53, and byte_ratio, consistent with normal DNS operations.",
+   "evidence": [
+    "SHAP7",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state=SF for DNS over UDP is normal and indicates a standard connection lifecycle.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow has no signs of attack patterns such as high packet rates, repeated failed attempts, or error responses.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows service=dns, conn_state=SF, and dst_port=53, which are standard for DNS over UDP. Zeek documentation confirms that conn_state=SF indicates normal establishment and termination, and that DNS over UDP uses port 53. The SHAP contributions for benign are strong on service=dns, dst_port=53, and byte_ratio, indicating a consistent benign pattern. This suggests the flow is a legitimate DNS query, not an attack.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts bruteforce with a score of 0.3543, but SHAP3 shows only modest contributions from service=dns and src_bpp, which are not typical of brute-force attacks. In contrast, SHAP7 for benign includes strong positive contributions from service=dns, dst_port=53, and byte_ratio, indicating that the benign class is better supported by the data. The model's prediction of bruteforce is not well-justified by the observed features.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

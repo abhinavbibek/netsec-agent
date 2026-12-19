@@ -1,0 +1,237 @@
+{
+ "DET1": {
+  "tool": "run_detector",
+  "call_id": "C3",
+  "data": {
+   "record_id": "r0053649",
+   "model_id": "lgbm-5c-c170d7ef",
+   "predicted_class": "dos",
+   "class_scores": {
+    "benign": 0.002225,
+    "bruteforce": 0.0002855,
+    "dos": 0.9975,
+    "probe": 3.29e-05,
+    "web": 4.446e-06
+   },
+   "conformal_set": [
+    "dos"
+   ],
+   "conformal_alpha": 0.02,
+   "ambiguous": false,
+   "evidence_id": "DET1"
+  }
+ },
+ "OBS2": {
+  "tool": "inspect_traffic",
+  "call_id": "C7",
+  "data": {
+   "record_id": "r0053649",
+   "observations": [
+    {
+     "feature": "proto",
+     "value": "tcp",
+     "benign_share": 0.76,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "service",
+     "value": "ssl",
+     "benign_share": 0.119,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "conn_state",
+     "value": "RSTR",
+     "benign_share": 0.013,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "history",
+     "value": "ShADTadtFrR"
+    },
+    {
+     "feature": "dst_port",
+     "value": "443",
+     "benign_share": 0.186,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "duration",
+     "value": 22.75,
+     "benign_median": 16.52,
+     "benign_p05": 0.002365,
+     "benign_p95": 160.0,
+     "benign_percentile": 81.5,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 287.0,
+     "benign_median": 3957.0,
+     "benign_p05": 0.0,
+     "benign_p95": 45000.0,
+     "benign_percentile": 34.9,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 1377.0,
+     "benign_median": 8356.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7642000.0,
+     "benign_percentile": 40.1,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 26,
+     "benign_median": 42.0,
+     "benign_p05": 1.0,
+     "benign_p95": 2956.0,
+     "benign_percentile": 45.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 18,
+     "benign_median": 46.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7254.0,
+     "benign_percentile": 41.3,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 91.54,
+     "benign_median": 150.0,
+     "benign_p05": 48.17,
+     "benign_p95": 368.8,
+     "benign_percentile": 45.4,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 0.6923,
+     "benign_median": 1.455,
+     "benign_p05": 0.0,
+     "benign_p95": 3.149,
+     "benign_percentile": 8.4,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 99.0,
+     "flag": "within benign p05-p95"
+    }
+   ],
+   "evidence_id": "OBS2"
+  }
+ },
+ "SHAP3": {
+  "tool": "explain_prediction",
+  "call_id": "C9",
+  "data": {
+   "record_id": "r0053649",
+   "target_class": "dos",
+   "method": "TreeSHAP (lightgbm pred_contrib)",
+   "output_scale": "raw multiclass log-odds (softmax margin) for target_class",
+   "base_value": -1.106,
+   "raw_score": 2.732,
+   "predicted_class": "dos",
+   "contributions": [
+    {
+     "feature": "conn_state",
+     "value": "RSTR",
+     "shap": 1.612,
+     "effect": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 22.75,
+     "shap": 0.7276,
+     "effect": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 287.0,
+     "shap": 0.6008,
+     "effect": "supports"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 91.54,
+     "shap": -0.4852,
+     "effect": "opposes"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "shap": 0.4617,
+     "effect": "supports"
+    },
+    {
+     "feature": "byte_ratio",
+     "value": 4.781,
+     "shap": -0.2434,
+     "effect": "opposes"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 0.6923,
+     "shap": 0.2283,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 443,
+     "shap": 0.1891,
+     "effect": "supports"
+    }
+   ],
+   "evidence_id": "SHAP3"
+  }
+ },
+ "KB4": {
+  "tool": "search_knowledge",
+  "call_id": "C11",
+  "data": {
+   "passage_id": "zeek-conn-1",
+   "title": "Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) \u2013 conn_state values (part 1)",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25": 14.7,
+   "text": "Possible conn_state values: S0: Connection attempt seen, no reply. S1: Connection established, not terminated. SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. REJ: Connection attempt rejected. S2: Connection established and close attempt by originator seen (but no reply from responder). S3: Connection established and close attempt by responder seen (but no reply from originator). RSTO: Connection established, originator aborted (sent a RST). RSTR: Responder sent a RST.",
+   "evidence_id": "KB4"
+  }
+ },
+ "KB5": {
+  "tool": "search_knowledge",
+  "call_id": "C11",
+  "data": {
+   "passage_id": "zeek-conn-6",
+   "title": "Zeek documentation: conn.log",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25": 11.8,
+   "text": "They spoke the Domain Name System (DNS) protocol, identified by Zeek as DNS over UDP using UDP port 53 listening on 192.168.4.1. The connection state for this conversation is listed as SF, the same as the TCP version. However, UDP has no concept of state, leaving that duty to a higher level protocol. In the context of UDP, SF means that Zeek assesses the conversations as \u201cnormal establishment and termination\u201d of the \u201cconnection.\u201d Similarly, the history field is simply Dd, indicating that each party to the conversation sent data to the other.",
+   "evidence_id": "KB5"
+  }
+ },
+ "KB6": {
+  "tool": "search_knowledge",
+  "call_id": "C11",
+  "data": {
+   "passage_id": "zeek-conn-3",
+   "title": "Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) \u2013 history field letters",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25": 10.6,
+   "text": "Records the state history of connections as a string of letters. The meaning of those letters is: s: a SYN w/o the ACK bit set; h: a SYN+ACK (\u201chandshake\u201d); a: a pure ACK; d: packet with payload (\u201cdata\u201d); f: packet with FIN bit set; r: packet with RST bit set; c: packet with a bad checksum (applies to UDP too); g: a content gap; t: packet with retransmitted payload; w: packet with a zero window advertisement; i: inconsistent packet (e.g. FIN+RST bits set); q: multi-flag packet (SYN+FIN or SYN+RST bits set); ^: connection direction was flipped by Zeek\u2019s heuristic; x: connection analysis partial (e.g. limits exceeded)",
+   "evidence_id": "KB6"
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "case_id": "case19",
+ "record_id": "r1419428",
+ "investigation_id": "case19-lean-20261219T023840",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS service over UDP with conn_state=SF is consistent with normal DNS operations. KB4 confirms DNS over UDP on port 53, and KB5 explains that SF is a normal state for UDP connections, indicating a legitimate, non-attack flow."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "explanation": "The model predicts benign with a score of 0.3404, and bruteforce with 0.1752, but SHAP contributions show no significant support for bruteforce features. The highest SHAP values (src_bpp=81.0, service=dns) are consistent with normal DNS traffic, not brute-force attempts."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS over UDP, which is a standard benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is normal for UDP DNS traffic and indicates a legitimate, established connection.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction includes benign and bruteforce, but the SHAP analysis shows no significant contribution from features associated with bruteforce attacks.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of a benign reference in the model's conformal set and the absence of attack-related features in SHAP support the benign interpretation.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The lack of any attack-related features in the SHAP contributions, combined with standard DNS behavior, supports that this flow is not an attack.",
+   "evidence": [
+    "SHAP3",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's low score for bruteforce (0.1752) and the absence of any features like high packet counts or repeated queries indicate no brute-force attempt.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty, though SHAP and observations do not support it.",
+  "The flow is a single record; a broader analysis of multiple flows or longer duration would be needed to confirm benign behavior."
+ ],
+ "recommended_response": "No action required. This flow is a standard DNS query and is consistent with normal network behavior.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 130.846,
+  "joules": 3245.363,
+  "net_joules": 2974.325,
+  "input_tokens": 9266,
+  "output_tokens": 925,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.059,
+  "llm_seconds": 130.429,
+  "peak_rss_mb": 5198.2
+ }
+}

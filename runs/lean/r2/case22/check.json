@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case22-lean-20261219T030353",
+ "case_id": "case22",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow record shows normal HTTP connection behavior with conn_state=SF and service=HTTP on port 80, which is consistent with benign web traffic as documented in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts benign with a score of 0.5684 and includes 'dos' in its conformal set, indicating uncertainty. The SHAP explanation for the 'dos' class shows only weak support from src_bpp=40.0 (+1.297), which is below the benign p05 and not indicative of an attack.",
+   "evidence": [
+    "DET2",
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for conn_state=SF is negative (-1.198) in the 'dos' class, contradicting the expected behavior of a DoS attack, which would typically involve abnormal connection states or prolonged sessions.",
+   "evidence": [
+    "SHAP6",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any anomalous byte counts, packet counts, or duration, combined with the presence of a normal connection state, supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and service=HTTP on port 80 are consistent with legitimate HTTP traffic. Zeek documentation (KB4) confirms that conn_state=SF indicates normal establishment and termination of a connection, and such flows are typical for benign web services. The low src_bpp (40.0) is below the benign p05, but this is within normal variability for short, lightweight connections.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector assigns a score of 0.4298 to the 'dos' class, with SHAP contributions showing src_bpp=40.0 as a positive factor (+1.297), but this value is below the benign p05 and does not indicate abnormal behavior. The negative contribution of conn_state=SF (-1.198) contradicts the dos class, as SF is a benign connection state. The model's support for 'dos' is weak and inconsistent with observed behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "fresh18-lean-20261219T145612",
+ "case_id": "fresh18",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows normal HTTP service behavior with no signs of probing, DoS, or file transfer.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with a score of 0.4732 and includes benign in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation for the benign class shows strong support from normal traffic metrics, including conn_state=SF, http_status_error=0, and duration=0.6651.",
+   "evidence": [
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for bruteforce is dominated by src_bpp=84.67 (+1.582), which is not indicative of brute-force activity and is consistent with normal HTTP traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that conn_state=SF is typical for normal TCP connections and that no byte counts in summary imply S1, which is not present here.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 clarifies that UDP connections do not have state, and SF is used for TCP, which is consistent with this flow being a standard HTTP session.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of any feature indicating probing, DoS, or file transfer (e.g., high packet ratio, error codes, or file bytes) contradicts the presence of an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and http_status_error=0, combined with the model's prediction of bruteforce (score 0.4732), could suggest a slowloris-like attack. KB5 describes Slowloris as establishing multiple connections with incomplete HTTP requests, which may appear as normal SF connections with no errors. However, no features in SHAP3 or OBS1 indicate such behavior\u2014such as high packet rate, incomplete headers, or repeated connection attempts\u2014making this a weak and unsupported interpretation.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

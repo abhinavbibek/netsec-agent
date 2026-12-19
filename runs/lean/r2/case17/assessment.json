@@ -1,0 +1,74 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-lean-20261219T022111",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed connection state S0 and destination port 5353 align with multicast DNS (mDNS) as defined in RFC 6762. mDNS is a benign service used for local network discovery, such as on devices with .local domains. The flow shows no data transfer (src_bytes=0.0, dst_bytes=0.0), a single packet (src_pkts=1), and no error responses, which is typical for a one-way mDNS query. This behavior is consistent with normal operation of a local service, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behavior matches a benign service: DNS-like queries on port 5353 with no data transfer and a single packet.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a conformal set including 'benign', indicating uncertainty and a potential for benign activity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from service=dns and dst_port=5353, which are features associated with benign mDNS activity, not attack patterns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of any data transfer, error responses, or sustained activity (duration=0.0) contradicts typical DoS or probing behavior, which usually involve multiple packets or sustained connections.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign' and 'bruteforce', which introduces uncertainty. Without further context (e.g., source IP, frequency, or multiple flows), it is not possible to rule out a rare or misclassified attack.",
+  "The model does not distinguish between mDNS and other DNS-like queries, and the benign interpretation relies on external knowledge (KB4, KB5) rather than direct flow features."
+ ],
+ "recommended_response": "No action required. This flow is consistent with benign mDNS activity on a local network. Monitor for repeated or volumetric flows from the same source to detect potential anomalies.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 118.408,
+  "joules": 2937.05,
+  "net_joules": 2687.681,
+  "input_tokens": 9010,
+  "output_tokens": 860,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.064,
+  "llm_seconds": 117.976,
+  "peak_rss_mb": 8949.2
+ }
+}

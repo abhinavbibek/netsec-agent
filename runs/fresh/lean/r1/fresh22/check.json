@@ -1,0 +1,82 @@
+{
+ "investigation_id": "fresh22-lean-20261219T152147",
+ "case_id": "fresh22",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior matches a benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign, with a score of 0.3803, and includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows that features such as dst_port=3478 and src_bpp=68.0 contribute positively to the bruteforce class, but these values are typical of normal UDP traffic and not indicative of an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is consistent with normal establishment and termination, as defined in KB5 and KB6, and is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Port 3478 is used for STUN in 5G O-RAN edge servers, which is a benign service, as supported by KB4.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow shows UDP on port 3478 with conn_state=SF, which is consistent with DNS over UDP. KB4 confirms that DNS uses UDP port 53, but port 3478 is not standard for DNS. However, port 3478 is commonly used for STUN (Session Traversal Utilities for NAT), which is a benign service in 5G O-RAN edge server setups. SHAP3 shows positive contributions from dst_port=3478 and src_bpp=68.0 to the bruteforce class, but these values are typical of normal traffic. KB5 clarifies that conn_state=SF indicates a normal establishment and termination, which is benign. KB6 notes that SF is not a state for UDP but a label used in connection tracking, consistent with normal behavior. Thus, the flow is likely a benign service interaction.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

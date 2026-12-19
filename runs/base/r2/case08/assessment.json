@@ -1,0 +1,95 @@
+{
+ "case_id": "case08",
+ "record_id": "r0500917",
+ "investigation_id": "case08-base-20261219T010648",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and destination port 43446 are rare in benign traffic, but Zeek documentation indicates that UDP connections (like DNS) may show SF (normal establishment and termination) rather than REJ. The observed behavior could reflect a legitimate DNS query or other background service, especially if the port is used for internal service discovery or configuration, which is common in benign operations."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The connection state is REJ, which is extremely rare in benign traffic (OBS1: benign_share=0.00022), and is a strong indicator of a rejected connection attempt.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 43446 is rare in benign traffic (OBS1: benign_share=0.0), suggesting it is not a common service port, which is inconsistent with typical benign behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector confidently predicts the flow as a 'probe' (DET2: predicted_class='probe') with a score of 1.0, and no other class is in the conformal set (DET2: conformal_set=['probe']), indicating a high model confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show that duration (7.4e-05), conn_state (REJ), and dst_port (43446) strongly support the probe classification (SHAP3), with SHAP values of 3.834, 3.288, and 3.048 respectively, indicating these features significantly influence the model's decision.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation (KB4) defines REJ as a connection attempt rejected, which is a typical behavior in probing attacks, where an attacker scans for open ports or services.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "Zeek documentation (KB5) notes that UDP connections, such as DNS, may show SF (normal establishment and termination) rather than REJ, suggesting that a REJ in a UDP context might be an anomaly, but this does not negate the possibility of a probe in a TCP context.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "Zeek documentation (KB6) describes RST and REJ states in detail, indicating that REJ is a distinct and intentional rejection, which is consistent with probing behavior rather than a benign connection attempt.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The destination port 43446 is not a well-known service port, and its use in a TCP connection is unusual. Without additional context (e.g., service name or application), it is difficult to confirm whether this port is used for a legitimate internal service or an attack.",
+  "The model's prediction is based on statistical patterns and may not distinguish between a legitimate scan and a malicious probe, especially if the port is used by a benign service in a non-standard configuration.",
+  "The benign reference data (OBS1) shows that duration is below the p05 percentile (0.002365), which is a weak signal, but the combination of REJ and rare port is more significant than any single feature."
+ ],
+ "recommended_response": "Block the source IP and port 43446 for probing activity, and monitor for further connection attempts on this port. Investigate whether this port is used by a legitimate internal service to avoid false positives.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 306.299,
+  "joules": 7579.55,
+  "net_joules": 6947.754,
+  "input_tokens": 14538,
+  "output_tokens": 1224,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.07,
+  "llm_seconds": 305.874,
+  "peak_rss_mb": 5757.8
+ }
+}

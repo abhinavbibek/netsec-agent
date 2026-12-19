@@ -1,0 +1,82 @@
+{
+ "case_id": "case14",
+ "record_id": "r0904749",
+ "investigation_id": "case14-lean-20261218T234215",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: http_status_error=1 (above benign p95, median 0.0, pct 100.0)"
+   ],
+   "explanation": "An HTTP status error (e.g., 404 or 500) is common in normal web traffic and may result from legitimate client-server interactions, such as a missing resource or server error, not necessarily indicating an attack."
+  },
+  {
+   "evidence": [
+    "OBS1: conn_state=SF (benign share 0.844)",
+    "SHAP3: conn_state=SF +0.4737"
+   ],
+   "explanation": "conn_state=SF (Syn-Fin) indicates a completed TCP connection, which is typical for benign web traffic and not indicative of an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows an HTTP status error, which is above the benign p95 (median 0.0, pct 100.0).",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'web' with high confidence (score 1.0) and a conformal set of ['web'], with no benign or DOS class in the set.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions from http_status_error=1 (+5.136), files_total_bytes=274.0 (+2.265), and conn_state=SF (+0.4737), indicating these features are key to the model's prediction of 'web'.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of conn_state=SF and http_status_error=1 in a benign context is not confirmed by available knowledge, as search_knowledge is unavailable.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is not validated by knowledge of what benign web traffic looks like under these conditions.",
+  "search_knowledge is unavailable, preventing verification of whether http_status_error=1 or conn_state=SF are typical in benign services.",
+  "The flow has no other indicators (e.g., high packet rate, repeated connections, port scanning) that would support an attack beyond the HTTP error.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to determine whether the HTTP status error and connection state are part of normal service behavior or indicate an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 152.278,
+  "joules": 3774.685,
+  "net_joules": 3043.826,
+  "input_tokens": 12700,
+  "output_tokens": 1107,
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "tool_seconds": 0.079,
+  "llm_seconds": 151.694,
+  "peak_rss_mb": 5328.1
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "investigation_id": "fresh02-lean-20261219T131953",
+ "case_id": "fresh02",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The connection state is S1, which indicates a normal established connection, not terminated, as defined in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.9772, and the conformal set contains only benign, indicating high confidence in the benign classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows that dst_bpp=1209.0 and byte_ratio=101.0 contribute positively to the benign prediction, with values above benign thresholds, but these are consistent with normal SSL traffic rather than an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 describes Slowloris as an attack that establishes connections with incomplete HTTP requests, which would not manifest as S1 or high byte ratios in SSL traffic, thus ruling out a DoS or probing attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of http_status_error=0 and no signs of probing or brute-force attempts aligns with benign service behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state S1 and service=ssl are consistent with normal SSL/TLS handshakes. SHAP3 shows a strong contribution from dst_bpp and byte_ratio, which are elevated above benign thresholds, but KB5 explains that Slowloris attacks use incomplete HTTP requests and establish multiple connections, which would not show in SSL service or conn_state=S1. Thus, elevated byte ratios may reflect normal traffic, not an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

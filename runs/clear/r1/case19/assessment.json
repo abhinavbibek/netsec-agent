@@ -1,0 +1,93 @@
+{
+ "case_id": "case19",
+ "record_id": "r1419428",
+ "investigation_id": "case19-clear-20261219T215608",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS service over UDP with conn_state SF is consistent with normal benign traffic. Zeek documentation confirms that SF denotes normal establishment and termination, and DNS over UDP on port 53 is a standard benign service. This behavior is not anomalous and is typical of legitimate network operations."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed traffic behavior matches known benign DNS operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign as the top class, but includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows no features support the bruteforce class; instead, features like src_bpp, service, and conn_state are consistent with benign DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of any feature pushing toward bruteforce, combined with standard DNS and UDP behavior, supports a benign interpretation.",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is not supported by the data, as all contributing features in SHAP are aligned with benign DNS traffic patterns.",
+   "evidence": [
+    "SHAP3",
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The use of UDP port 53 for DNS is standard and benign, as confirmed by Zeek documentation and RFC 6762.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty despite the absence of supporting features in SHAP.",
+  "The flow record is a single connection and may not represent a broader attack pattern; a single flow cannot confirm an attack or rule out benign behavior without additional context."
+ ],
+ "recommended_response": "No action required; this flow is consistent with normal DNS traffic and no attack is indicated.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 151.635,
+  "joules": 3781.374,
+  "net_joules": 3422.407,
+  "input_tokens": 9940,
+  "output_tokens": 836,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.089,
+  "llm_seconds": 151.173,
+  "peak_rss_mb": 4639.2
+ }
+}

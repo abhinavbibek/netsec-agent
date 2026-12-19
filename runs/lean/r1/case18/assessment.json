@@ -1,0 +1,96 @@
+{
+ "case_id": "case18",
+ "record_id": "r1561140",
+ "investigation_id": "case18-lean-20261218T221243",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The flow shows service=dns, conn_state=SF, and dst_port=53, which are standard for DNS over UDP. Zeek documentation confirms that conn_state=SF indicates normal establishment and termination, and that DNS over UDP uses port 53. The SHAP contributions for benign are strong on service=dns, dst_port=53, and byte_ratio, indicating a consistent benign pattern. This suggests the flow is a legitimate DNS query, not an attack."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "explanation": "The model predicts bruteforce with a score of 0.3543, but SHAP3 shows only modest contributions from service=dns and src_bpp, which are not typical of brute-force attacks. In contrast, SHAP7 for benign includes strong positive contributions from service=dns, dst_port=53, and byte_ratio, indicating that the benign class is better supported by the data. The model's prediction of bruteforce is not well-justified by the observed features."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour matches known benign DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is not supported by the feature contributions.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for benign includes strong contributions from service=dns, dst_port=53, and byte_ratio, consistent with normal DNS operations.",
+   "evidence": [
+    "SHAP7",
+    "OBS1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation confirms that conn_state=SF for DNS over UDP is normal and indicates a standard connection lifecycle.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The flow has no signs of attack patterns such as high packet rates, repeated failed attempts, or error responses.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both benign and bruteforce, indicating uncertainty in classification. This requires further validation of the model's sensitivity to DNS traffic patterns.",
+  "The SHAP contributions for bruteforce are weak and do not include features typically associated with brute-force attacks (e.g., repeated queries, high packet rates)."
+ ],
+ "recommended_response": "No action required. This is a legitimate DNS query flow with no signs of malicious activity.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 180.016,
+  "joules": 4448.457,
+  "net_joules": 3889.915,
+  "input_tokens": 14211,
+  "output_tokens": 1117,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.112,
+  "llm_seconds": 179.441,
+  "peak_rss_mb": 11010.4
+ }
+}

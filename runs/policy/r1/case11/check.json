@@ -1,0 +1,105 @@
+{
+ "investigation_id": "case11-policy-20261219T161309",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 14,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 9,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The flow is classified as bruteforce by the detector.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The observed features support the bruteforce class, including service=ftp, dst_port=21, src_bpp=56.86, and duration=2.865.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service=ftp and dst_port=21 are not present in benign traffic, as shown by their 0% benign share in OBS7.",
+   "evidence": [
+    "OBS7",
+    "KB3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The high src_bpp and src_bytes are consistent with repeated connection attempts, a hallmark of brute-force attacks.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The duration of 2.865 seconds is typical for a single connection attempt, not a long-lived session, which is consistent with a brute-force attack.",
+   "evidence": [
+    "SHAP2",
+    "OBS7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction remains stable even when key features are reset to benign median values, indicating robustness.",
+   "evidence": [
+    "CF6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack is consistent with known FTP brute-force patterns, as described in MITRE ATT&CK DET0376 (KB5), which detects network enumeration via sequential port probing.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state is ESTABLISHED, which is typical for FTP, and not a state that would indicate a denial-of-service or probe.",
+   "evidence": [
+    "KB3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection uses FTP on port 21, which is a benign service. KB4 notes that UDP has no concept of state, and DNS over UDP is typically benign. However, FTP on port 21 is not benign in this context because it is used in a high-volume, repeated manner with high src_bpp and duration, which contradicts typical benign FTP usage. Thus, this is not a benign service instance in this flow.",
+   "evidence": [
+    "OBS7",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

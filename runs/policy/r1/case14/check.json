@@ -1,0 +1,68 @@
+{
+ "investigation_id": "case14-policy-20261219T162327",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a web attack with high confidence.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed http_status_error=1 is above the benign p95 (median 0.0), indicating an error response, which is a common signal in web attacks.",
+   "evidence": [
+    "SHAP2",
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state SF is common in benign DNS traffic, as documented in Zeek's conn_state definitions (KB3) and DNS protocol behavior (KB4).",
+   "evidence": [
+    "KB3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The src_bpp, dst_bpp, duration, and files_total_bytes are within normal ranges, consistent with benign traffic patterns.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and http_status_error=1 are consistent with a benign DNS query. Zeek documentation (KB4) notes that DNS over UDP uses port 53 and has SF state, which is typical for benign traffic. The high http_status_error value may be a misclassification or an anomaly in a DNS response, but DNS does not typically involve HTTP status errors.",
+   "evidence": [
+    "OBS6",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

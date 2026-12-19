@@ -1,0 +1,85 @@
+{
+ "case_id": "case20",
+ "record_id": "r0439613",
+ "investigation_id": "case20-base-20261219T024053",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP7",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow has UDP on port 3478 with conn_state SF and history Dd, which Zeek documents as normal establishment and termination of a UDP connection. The SHAP contributions for benign (e.g., dst_port=3478, conn_state=SF) are strong and positive, indicating that the model sees this as a benign flow. This aligns with DNS traffic over UDP, a common background service, and is consistent with the Zeek documentation that SF denotes normal connection behavior."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed flow shows UDP on port 3478 with conn_state SF and history Dd, which is consistent with normal UDP connection behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model assigns a raw score of -1.34 to the benign class, with strong SHAP contributions (e.g., 0.8315 for conn_state SF, 0.6017 for dst_port 3478), indicating that the benign class is well-supported by the features.",
+   "evidence": [
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.3912, but the conformal set includes 'benign', 'bruteforce', and 'dos', indicating that the attack class is not uniquely supported.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP analysis for the 'dos' class shows opposing contributions (e.g., -0.5837 for conn_state SF, -0.2047 for duration), which contradict the expected behavior of a DoS attack, which typically involves prolonged or high-volume connections.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Background services such as DNS over UDP are common and appear in benign traffic, and the observed values match known benign patterns.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes ('benign', 'bruteforce', 'dos'), indicating uncertainty in classification.",
+  "The SHAP contributions for the 'dos' class are negative or weak, contradicting typical attack signatures.",
+  "The flow duration (0.285 seconds) is extremely short and within benign percentiles, inconsistent with sustained DoS attacks.",
+  "No evidence of malicious payloads, error codes, or high-volume traffic supports an attack."
+ ],
+ "recommended_response": "No action required; this flow is consistent with benign background service traffic (e.g., DNS over UDP).",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 361.795,
+  "joules": 8949.506,
+  "net_joules": 8200.072,
+  "input_tokens": 23070,
+  "output_tokens": 1195,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.135,
+  "llm_seconds": 361.206,
+  "peak_rss_mb": 5830.5
+ }
+}

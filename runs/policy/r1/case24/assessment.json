@@ -1,0 +1,73 @@
+{
+ "case_id": "case24",
+ "record_id": "r1408596",
+ "investigation_id": "case24-policy-20261219T165820",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The detector's conformal set includes multiple classes, and SHAP analysis shows a strong contribution from conn_state=SF and dst_port=53, which are features associated with DNS traffic. However, KB4 and KB5 explicitly state that conn_state=SF and dst_port=53 are normal DNS operations, and KB6 confirms that SF is the standard state for established TCP connections in benign traffic. The what-if test (CF3) flips the prediction from dos to benign when these features are reset to benign medians, indicating that the model's 'dos' prediction is driven by feature values that are actually benign. This suggests the flow is not an attack but a legitimate DNS query."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=SF and dst_port=53 are consistent with normal DNS traffic, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS7",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'dos' is contradicted by the feature values, as SHAP contributions show strong support for benign via conn_state=SF and dst_port=53, and CF3 confirms that resetting these features to benign medians flips the prediction to benign.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's conformal set includes multiple classes, but the observed values and knowledge confirm that this flow is a benign DNS query, not a DoS, brute-force, or web attack.",
+   "evidence": [
+    "DET1",
+    "KB6"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes, which introduces uncertainty in the initial prediction. However, this uncertainty is resolved by the observed values and knowledge. The presence of a single flow with benign characteristics does not rule out broader attack patterns in other flows, but this case is not representative of a larger attack.",
+  "The analysis relies on the interpretation of conn_state=SF and dst_port=53 as DNS traffic, which is correct per KB4 and KB5. However, without additional context (e.g., full packet content or DNS query), a full behavioral analysis of the query is not possible."
+ ],
+ "recommended_response": "No action required. This flow is a legitimate DNS query and is benign.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 185.492,
+  "joules": 4597.01,
+  "net_joules": 4200.067,
+  "input_tokens": 14846,
+  "output_tokens": 1200,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.083,
+  "llm_seconds": 184.956,
+  "peak_rss_mb": 6813.8
+ }
+}

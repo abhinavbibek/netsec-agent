@@ -1,0 +1,78 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-clear-20261219T215104",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow shows UDP DNS traffic on port 5353 with conn_state S0, which is a normal connection attempt with no reply. This behavior is consistent with benign DNS queries, as documented in KB4 and KB5. The detector assigns a score of 0.3412 to 'dos' and 0.3051 to 'bruteforce', with a conformal set including 'benign' and 'bruteforce', indicating uncertainty. SHAP analysis supports the benign class with positive contributions from service=dns, src_bpp=166.0, dst_port=5353, and src_pkts=1, aligning with expected benign patterns. KB4 and KB5 confirm that UDP DNS traffic with S0 is a legitimate, non-attack behavior in normal network operations."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behavior of UDP DNS traffic on port 5353 with conn_state S0 is consistent with normal benign operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.3412 and 'bruteforce' with 0.3051, but includes 'benign' in its conformal set, indicating uncertainty between benign and bruteforce.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis supports the benign class with positive contributions from service=dns, src_bpp=166.0, dst_port=5353, and src_pkts=1, indicating alignment with expected benign traffic patterns.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Zeek documentation confirms that conn_state S0 in UDP DNS traffic is a normal connection attempt with no reply, and that UDP has no state concept, making S0 a legitimate benign state.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'bruteforce', which introduces uncertainty. However, SHAP and knowledge confirm that the observed values are typical of benign DNS traffic.",
+  "The duration is 0.0, below the benign 5th percentile, which may suggest a brief connection attempt, but KB5 notes that S0 is a normal state in UDP, and such brief attempts are common in DNS queries."
+ ],
+ "recommended_response": "No action required; this flow is consistent with benign DNS traffic on a local network.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 136.775,
+  "joules": 3389.605,
+  "net_joules": 3095.267,
+  "input_tokens": 9653,
+  "output_tokens": 940,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.072,
+  "llm_seconds": 136.341,
+  "peak_rss_mb": 6243.3
+ }
+}

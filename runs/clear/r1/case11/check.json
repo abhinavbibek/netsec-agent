@@ -1,0 +1,79 @@
+{
+ "investigation_id": "case11-clear-20261219T212927",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state and history are normal and consistent with benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with high confidence, but the supporting features (service=ftp, dst_port=21) are common in legitimate services and not indicative of attack behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek documentation confirms that conn_state=SF and history=ShAdtDTaFf represent normal TCP connection establishment and termination, which is typical in benign flows.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The service=ftp and port=21 are legitimate and commonly used in benign FTP traffic, not indicative of brute-force attacks.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and history=ShAdtDTaFf are consistent with normal TCP connection establishment and termination, as documented in KB5. KB4 notes that SF is typical in benign TCP flows, even if the service is FTP. This indicates that the flow is a legitimate, standard connection, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'bruteforce' with a score of 1.0, driven by features such as service=ftp (+6.083), dst_port=21 (+1.177), and src_bpp=56.86 (+1.779). However, SHAP contributions show no feature pushing away from bruteforce, and the model's features are not aligned with actual attack behavior such as repeated failed login attempts or error responses. This suggests the model may be misclassifying benign FTP traffic as bruteforce.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

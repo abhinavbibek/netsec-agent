@@ -1,0 +1,78 @@
+{
+ "case_id": "fresh17",
+ "record_id": "r1567211",
+ "investigation_id": "fresh17-lean-20261219T144924",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The flow shows UDP on port 3478 with conn_state=SF, which is consistent with DNS over UDP. Zeek documentation confirms that conn_state=SF is normal for both TCP and UDP connections, and port 3478 is not a standard DNS port (standard is 53), but may be used for STUN/TURN in 5G networks. KB4 and KB5 support that SF and UDP port usage are benign, especially in edge server contexts where STUN/TURN is used for peer-to-peer connectivity. SHAP3 shows strong positive contributions from conn_state=SF and dst_port=3478, aligning with DNS or STUN traffic, which is legitimate."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour shows UDP on port 3478 with conn_state=SF, which is typical for DNS or STUN/TURN services in 5G edge environments.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.4382 and 'benign' with 0.3085, and the conformal set includes 'benign', indicating uncertainty and that benign is not ruled out.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation supports the benign class with strong contributions from conn_state=SF (+0.8585) and dst_port=3478 (+0.7301), indicating that these features are key to the model's benign prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge confirms that conn_state=SF is a normal state for established UDP connections and that port 3478 is used in 5G edge networks for STUN/TURN, which are legitimate services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "Port 3478 is not a standard DNS port (standard is 53), and its use in UDP may be ambiguous. While KB4 suggests DNS over UDP, STUN/TURN is more likely in 5G O-RAN edge servers. This ambiguity means the benign interpretation is not certain.",
+  "The detector's conformal set includes 'bruteforce' and 'dos', and the model score for 'dos' is only 0.4382, which is not high. Without further evidence (e.g., repeated flows, high packet rate, or port scanning), the attack classification is weak.",
+  "No evidence of probing, brute-force attempts, or HTTP errors is present (OBS1 shows http_status_error=0), which would support an attack but is not sufficient to rule out benign."
+ ],
+ "recommended_response": "No action required. The flow is consistent with benign service usage in a 5G edge environment. However, monitoring for repeated flows on port 3478 or other non-standard ports is recommended to detect potential misuse.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 141.18,
+  "joules": 3502.152,
+  "net_joules": 3190.79,
+  "input_tokens": 8972,
+  "output_tokens": 1061,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.055,
+  "llm_seconds": 140.755,
+  "peak_rss_mb": 5733.6
+ }
+}

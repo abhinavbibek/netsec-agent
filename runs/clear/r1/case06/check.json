@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case06-clear-20261219T211113",
+ "case_id": "case06",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits an uncommon connection state (conn_state=RSTR) in benign traffic, as observed in OBS1 and supported by KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector confidently predicts a dos attack (predicted class 'dos') with a score of 1.0, and the conformal set is ['dos'], as per DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows that conn_state=RSTR contributes +2.313 log-odds to the dos prediction, which is a strong positive signal, while src_bpp=101.0 contributes -0.3382, pushing away from dos, as per SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed service is http (OBS1), and the flow has a dst_port=8080, which is uncommon in benign traffic (OBS1), suggesting a potential attack on a service port not typically used in standard web traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The security interpretation is that a responder-initiated RST on a TCP connection with a non-standard port (8080) and a full handshake is consistent with a DoS attack, as per KB4 and KB5, which describe such behavior as abnormal in typical traffic.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [8080.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=RSTR and history=ShADTar indicate a responder sent a RST after a handshake. According to KB4 and KB5, this is a known connection state in Zeek, where RSTRH (responder sent SYN-ACK followed by RST) or RSTOS0 (originator sent SYN then RST) are typically not seen in normal traffic. However, KB5 notes that such RSTs may occur in benign half-closed connections, especially if the responder terminates a connection early. This suggests a possible benign service termination rather than an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

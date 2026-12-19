@@ -1,0 +1,72 @@
+{
+ "investigation_id": "fresh17-lean-20261219T144924",
+ "case_id": "fresh17",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behaviour shows UDP on port 3478 with conn_state=SF, which is typical for DNS or STUN/TURN services in 5G edge environments.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.4382 and 'benign' with 0.3085, and the conformal set includes 'benign', indicating uncertainty and that benign is not ruled out.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation supports the benign class with strong contributions from conn_state=SF (+0.8585) and dst_port=3478 (+0.7301), indicating that these features are key to the model's benign prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge confirms that conn_state=SF is a normal state for established UDP connections and that port 3478 is used in 5G edge networks for STUN/TURN, which are legitimate services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [3478.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows UDP on port 3478 with conn_state=SF, which is consistent with DNS over UDP. Zeek documentation confirms that conn_state=SF is normal for both TCP and UDP connections, and port 3478 is not a standard DNS port (standard is 53), but may be used for STUN/TURN in 5G networks. KB4 and KB5 support that SF and UDP port usage are benign, especially in edge server contexts where STUN/TURN is used for peer-to-peer connectivity. SHAP3 shows strong positive contributions from conn_state=SF and dst_port=3478, aligning with DNS or STUN traffic, which is legitimate.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

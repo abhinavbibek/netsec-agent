@@ -1,0 +1,84 @@
+{
+ "case_id": "case11",
+ "record_id": "r0442313",
+ "investigation_id": "case11-clear-20261219T212927",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and history=ShAdtDTaFf are consistent with normal TCP connection establishment and termination, as documented in KB5. KB4 notes that SF is typical in benign TCP flows, even if the service is FTP. This indicates that the flow is a legitimate, standard connection, not an attack."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "explanation": "The model predicts 'bruteforce' with a score of 1.0, driven by features such as service=ftp (+6.083), dst_port=21 (+1.177), and src_bpp=56.86 (+1.779). However, SHAP contributions show no feature pushing away from bruteforce, and the model's features are not aligned with actual attack behavior such as repeated failed login attempts or error responses. This suggests the model may be misclassifying benign FTP traffic as bruteforce."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state and history are normal and consistent with benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts bruteforce with high confidence, but the supporting features (service=ftp, dst_port=21) are common in legitimate services and not indicative of attack behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek documentation confirms that conn_state=SF and history=ShAdtDTaFf represent normal TCP connection establishment and termination, which is typical in benign flows.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The service=ftp and port=21 are legitimate and commonly used in benign FTP traffic, not indicative of brute-force attacks.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'bruteforce' is based on features that are common in benign FTP traffic, and no evidence of actual attack behavior (e.g., repeated failed login attempts, error responses) is present.",
+  "The detector's conformal set contains only 'bruteforce', yet the observed flow is a standard TCP connection with no signs of attack, suggesting a misalignment between model training and real-world benign traffic patterns.",
+  "The SHAP analysis shows no features pushing away from bruteforce, which may indicate a lack of model robustness or a failure to distinguish between benign and attack traffic in this context."
+ ],
+ "recommended_response": "The flow appears to be a legitimate FTP connection with normal TCP behavior. The model's prediction of bruteforce is not supported by actual attack indicators or the known behavior of FTP traffic. A human review is required to validate whether the model is misclassifying benign traffic or if there is an underlying configuration issue in the detection system.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 164.982,
+  "joules": 4084.738,
+  "net_joules": 3325.05,
+  "input_tokens": 10255,
+  "output_tokens": 1047,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.062,
+  "llm_seconds": 164.536,
+  "peak_rss_mb": 5777.6
+ }
+}

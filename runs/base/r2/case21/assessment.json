@@ -1,0 +1,83 @@
+{
+ "case_id": "case21",
+ "record_id": "r0610378",
+ "investigation_id": "case21-base-20261219T025021",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP7"
+   ],
+   "explanation": "The model assigns a raw score of -1.597 to the bruteforce class, with SHAP contributions from src_bpp, src_bytes, and service dns supporting this prediction. However, these features\u2014such as a single packet, 52 bytes, and DNS service\u2014are typical of normal DNS queries and not indicative of brute-force attacks. The presence of bruteforce in the conformal set is thus not supported by actual observed values or attack mechanisms."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows a DNS query over UDP with normal establishment and termination (conn_state SF), which is a standard benign behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 0.3188, and the conformal set includes both benign and bruteforce, indicating ambiguity.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions for the benign class support this classification, with positive effects from service dns, dst_port 53, and conn_state SF, while no features oppose it.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for bruteforce is inconsistent with attack behavior, as features like src_bpp and src_bytes are typical of normal DNS traffic and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "DNS over UDP on port 53 with minimal traffic (duration 0.002241, src_bytes 52.0) is a standard benign operation, as documented in Zeek and RFC standards.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes bruteforce, which introduces uncertainty despite no actual features aligning with brute-force attack patterns.",
+  "The model's prediction for bruteforce is not validated by real-world attack indicators such as repeated requests, high packet rates, or error codes."
+ ],
+ "recommended_response": "No action required; this flow is consistent with normal DNS service operation and is classified as benign based on observed behavior, model explanation, and domain knowledge.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 323.203,
+  "joules": 7995.814,
+  "net_joules": 7326.321,
+  "input_tokens": 22425,
+  "output_tokens": 1074,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.122,
+  "llm_seconds": 322.62,
+  "peak_rss_mb": 6869.0
+ }
+}

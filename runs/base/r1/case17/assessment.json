@@ -1,0 +1,79 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-base-20261218T215846",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed values\u2014UDP service DNS, conn_state S0, history D, dst_port 5353, duration 0.0\u2014are consistent with normal DNS traffic. KB4 explains that S0 means a connection attempt with no reply, which is common in benign UDP connections. KB5 defines history D as data packets, and KB6 confirms that UDP DNS with S0 and D history is a normal, benign interaction. SHAP3 shows strong support for conn_state S0 (shap=0.9608), which is a benign state in UDP. The model's prediction of 'dos' is contradicted by SHAP7, which shows strong support for 'benign' via service DNS (shap=1.884), src_bpp (shap=1.179), and dst_port 5353 (shap=0.645)."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed traffic shows a UDP DNS connection with conn_state S0 and history D, which is a common benign pattern.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'dos' is contradicted by SHAP analysis, which shows strong support for the 'benign' class through features like service DNS (shap=1.884), src_bpp (shap=1.179), and dst_port 5353 (shap=0.645).",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's conformal set includes both 'benign' and 'bruteforce', indicating that the model cannot rule out benign activity, and the presence of background services like DNS is consistent with normal operations.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration of 0.0 and src_bytes/dst_bytes of 0.0 are below benign percentiles, but these are within the benign p05-p95 range for src_pkts and dst_pkts, and are typical of short DNS queries.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign' and 'bruteforce', indicating uncertainty and lack of confidence in the 'dos' prediction.",
+  "SHAP contributions for 'dos' show strong opposition from features like duration (shap=-0.9113) and dst_port (shap=-0.5792), which are not indicative of an attack but are common in benign DNS traffic.",
+  "Background services such as DNS are frequently observed in attack captures, and their presence alone does not imply malicious activity."
+ ],
+ "recommended_response": "No action required. The flow is consistent with normal background DNS traffic and is not indicative of an attack. The model's prediction of 'dos' is not supported by the observed features or SHAP analysis, and the benign explanation is better supported by the evidence.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 380.694,
+  "joules": 9416.247,
+  "net_joules": 8235.054,
+  "input_tokens": 22949,
+  "output_tokens": 1299,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.123,
+  "llm_seconds": 380.125,
+  "peak_rss_mb": 11288.1
+ }
+}

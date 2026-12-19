@@ -1,0 +1,91 @@
+{
+ "investigation_id": "case19-base-20261218T221545",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which in Zeek indicates normal establishment and termination of a UDP connection, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service is DNS, operating on UDP port 53, which is a common benign service as shown in OBS1 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'benign' with a score of 0.3404, and SHAP contributions for 'benign' are strongly supported by features such as 'service' and 'dst_port', as shown in SHAP3.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'bruteforce' is not supported by real-world attack indicators; SHAP contributions for 'bruteforce' are driven by features like 'src_bpp' and 'src_bytes', which are within benign percentiles and not indicative of brute-force behavior, as shown in SHAP7.",
+   "evidence": [
+    "DET2",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of 'bruteforce' in the conformal set does not imply actual attack activity, as the observed values and SHAP contributions align with normal DNS traffic, as per KB4 and KB5.",
+   "evidence": [
+    "DET2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Background services like DNS are common in benign traffic and may appear in attack captures, but the observed values and model behavior here are consistent with normal operation.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model assigns a score of 0.1752 to 'bruteforce' and shows SHAP contributions from features like 'src_bpp' and 'src_bytes' that are within benign percentiles. These features are not indicative of brute-force attacks, which typically involve high packet or byte volumes over time. The presence of 'bruteforce' in the conformal set does not imply actual attack behavior, as the model's feature contributions are consistent with benign DNS traffic.",
+   "evidence": [
+    "DET2",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

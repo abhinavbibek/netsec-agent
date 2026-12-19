@@ -1,0 +1,83 @@
+{
+ "case_id": "case06",
+ "record_id": "r1008087",
+ "investigation_id": "case06-clear-20261219T211113",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=RSTR and history=ShADTar indicate a responder sent a RST after a handshake. According to KB4 and KB5, this is a known connection state in Zeek, where RSTRH (responder sent SYN-ACK followed by RST) or RSTOS0 (originator sent SYN then RST) are typically not seen in normal traffic. However, KB5 notes that such RSTs may occur in benign half-closed connections, especially if the responder terminates a connection early. This suggests a possible benign service termination rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits an uncommon connection state (conn_state=RSTR) in benign traffic, as observed in OBS1 and supported by KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector confidently predicts a dos attack (predicted class 'dos') with a score of 1.0, and the conformal set is ['dos'], as per DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that conn_state=RSTR contributes +2.313 log-odds to the dos prediction, which is a strong positive signal, while src_bpp=101.0 contributes -0.3382, pushing away from dos, as per SHAP3.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed service is http (OBS1), and the flow has a dst_port=8080, which is uncommon in benign traffic (OBS1), suggesting a potential attack on a service port not typically used in standard web traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The security interpretation is that a responder-initiated RST on a TCP connection with a non-standard port (8080) and a full handshake is consistent with a DoS attack, as per KB4 and KB5, which describe such behavior as abnormal in typical traffic.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set is only ['dos'], but the observed history (ShADTar) and connection state (RSTR) could be interpreted as benign service termination, as described in KB5.",
+  "The model score for benign is extremely low (2.404e-06), but the SHAP contribution from src_bpp=101.0 is negative, which may indicate a feature that contradicts the attack hypothesis, suggesting a potential misalignment between model behavior and real-world causality."
+ ],
+ "recommended_response": "Block the flow or initiate DoS mitigation on the edge server, as the evidence supports a likely DoS attack. However, further monitoring of similar flows is recommended to confirm whether this behavior is consistent with attack patterns or benign service behavior.",
+ "severity": "medium",
+ "suspected_class": "dos",
+ "usage": {
+  "seconds": 165.866,
+  "joules": 4063.129,
+  "net_joules": 3305.129,
+  "input_tokens": 10132,
+  "output_tokens": 1005,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.066,
+  "llm_seconds": 165.422,
+  "peak_rss_mb": 6550.1
+ }
+}

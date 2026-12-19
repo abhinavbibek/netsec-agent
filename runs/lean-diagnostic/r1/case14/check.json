@@ -1,0 +1,81 @@
+{
+ "investigation_id": "case14-lean-20261218T234215",
+ "case_id": "case14",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 3,
+ "cited_ids": 8,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 3,
+ "claims": 6,
+ "unsupported_claims": 2,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow shows an HTTP status error, which is above the benign p95 (median 0.0, pct 100.0).",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'web' with high confidence (score 1.0) and a conformal set of ['web'], with no benign or DOS class in the set.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions from http_status_error=1 (+5.136), files_total_bytes=274.0 (+2.265), and conn_state=SF (+0.4737), indicating these features are key to the model's prediction of 'web'.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of conn_state=SF and http_status_error=1 in a benign context is not confirmed by available knowledge, as search_knowledge is unavailable.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": false,
+   "issues": [
+    "knowledge claim without KB evidence"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "An HTTP status error (e.g., 404 or 500) is common in normal web traffic and may result from legitimate client-server interactions, such as a missing resource or server error, not necessarily indicating an attack.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [404.0, 500.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "conn_state=SF (Syn-Fin) indicates a completed TCP connection, which is typical for benign web traffic and not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/proc/*.parquet
+.ipynb_checkpoints/
+!data/proc/pool.parquet
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.blg
+report/*.bbl

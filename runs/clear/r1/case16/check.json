@@ -1,0 +1,83 @@
+{
+ "investigation_id": "case16-clear-20261219T214650",
+ "case_id": "case16",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state RSTO occurs in 2.4% of benign flows, indicating it is uncommon in typical benign traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's prediction of 'dos' is not definitive due to the presence of 'benign' in its conformal set, with scores of 0.6814 and 0.318 respectively.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows that 'dos' is supported by conn_state=RSTO and byte_ratio=0.0, while SHAP7 shows that 'benign' is supported by duration=0.1874, dst_port=443, and src_bpp=46.0, indicating conflicting model behavior.",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The flow's characteristics\u2014short duration, port 443, and no payload\u2014are consistent with legitimate service interactions such as DNS or HTTPS, as documented in KB4, KB5, and KB6.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTO (originator aborted with RST) is uncommon in benign traffic (2.4% of benign flows), but Zeek documentation shows that RSTO can occur in short, one-way connections such as DNS or service initialization. The SHAP explanation for the benign class includes strong support from duration=0.1874, dst_port=443, and src_bpp=46.0, which are typical of benign service interactions. KB4 and KB5 confirm that RSTO is a valid connection state and that such flows may represent legitimate service interactions, especially when paired with port 443 (HTTPS).",
+   "evidence": [
+    "OBS1",
+    "SHAP7",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector predicts 'dos' with a score of 0.6814 and includes 'benign' in its conformal set, indicating uncertainty. SHAP3 shows that 'dos' is supported by conn_state=RSTO and byte_ratio=0.0, while SHAP7 shows that 'benign' is supported by duration=0.1874, dst_port=443, and src_bpp=46.0. The opposing SHAP contributions (e.g., o_rst=1 pushing away from benign) and the model's low confidence in its prediction suggest that the model is not confident in classifying this flow as an attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

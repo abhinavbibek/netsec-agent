@@ -1,0 +1,80 @@
+{
+ "investigation_id": "case10-base-20261218T210545",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits typical benign behavior in all observed features, with all values within the benign percentile ranges defined in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'bruteforce' with a score of 0.8913, and the conformal set contains only 'bruteforce' (DET2), indicating high confidence in this classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions show that features such as 'service: ssl', 'duration', and 'src_bpp' support the 'bruteforce' prediction, but these are also common in normal SSL traffic as per KB4 and KB5.",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek documentation in KB4 and KB5 confirms that 'conn_state SF' indicates a normal, established connection, which is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The model's prediction of 'bruteforce' is contradicted by the observed connection state and traffic pattern, which are consistent with normal SSL communication as defined in KB6.",
+   "evidence": [
+    "SHAP3",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state value 'SF' in OBS1 corresponds to 'Normal establishment and termination' as defined in KB4 and KB5. This is a standard behavior for legitimate SSL/TLS connections, such as those used by web services. The presence of SSL service and a normal connection state, with no errors or anomalies, aligns with benign traffic patterns. KB5 explicitly states that in UDP contexts, SF means 'normal establishment and termination', reinforcing that this is not an attack signature.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

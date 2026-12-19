@@ -1,0 +1,89 @@
+{
+ "case_id": "case18",
+ "record_id": "r1561140",
+ "investigation_id": "case18-lean-20261219T022917",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow shows a DNS UDP connection with conn_state=SF, dst_port=53, and normal byte counts. SHAP3 shows that service=dns and conn_state=SF are strong contributors to the 'bruteforce' prediction, but these are normal for DNS. KB4 and KB5 confirm that SF is a standard state for UDP DNS connections, and DNS over UDP is a common benign service. This indicates that the flow is consistent with normal operation."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "explanation": "The model predicts 'bruteforce' with a score of 0.3543 and includes 'benign' in its conformal set. SHAP3 shows that features like service=dns and src_bpp=68.0 support 'bruteforce', but these are not indicative of attack behavior. SHAP7 shows that 'benign' is also supported by service=dns, dst_port=53, and conn_state=SF, which are all normal. The model's confidence is low, and the features are not unique to attacks."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behavior is consistent with a normal DNS query over UDP.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of 'bruteforce' is not supported by attack-specific features and is shared with the benign class.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The presence of service=dns and conn_state=SF is normal and documented in Zeek and RFC standards.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The model's confidence in 'bruteforce' is low (0.3543), and the benign class is in the conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both 'benign' and 'bruteforce', indicating uncertainty.",
+  "The model assigns only a low score to 'bruteforce' (0.3543), and no features in the flow are indicative of actual attack behavior.",
+  "Background services like DNS are common and benign; the absence of attack indicators such as high packet rates, repeated failed attempts, or abnormal port usage limits the ability to rule out attack."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS operation and no malicious activity is detected.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 182.79,
+  "joules": 4527.825,
+  "net_joules": 4142.865,
+  "input_tokens": 14293,
+  "output_tokens": 1185,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.12,
+  "llm_seconds": 182.2,
+  "peak_rss_mb": 9963.9
+ }
+}

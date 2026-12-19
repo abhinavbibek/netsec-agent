@@ -1,0 +1,99 @@
+{
+ "case_id": "case08",
+ "record_id": "r0500917",
+ "investigation_id": "case08-policy-20261219T160223",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS9",
+    "KB4"
+   ],
+   "explanation": "The connection state REJ and low src_bpp and src_ip_bytes values are consistent with a benign DNS query over UDP, as UDP has no TCP state, and DNS queries are typically short-lived and low-volume. KB4 notes that DNS over UDP uses port 53 and has no concept of state, which may explain the REJ state being benign in this context."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a probe attack with high confidence.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state REJ is rare in benign traffic and is strongly associated with probing.",
+   "evidence": [
+    "OBS9",
+    "KB3",
+    "KB6"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 43446 is not a known service port and is outside typical benign usage, supporting probe behavior.",
+   "evidence": [
+    "OBS9",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The source byte and bandwidth metrics (src_bpp=44.0, src_ip_bytes=44) are below benign percentiles, indicating low-volume, one-way traffic typical of probing.",
+   "evidence": [
+    "OBS9",
+    "SHAP2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model explanation supports probe as the primary class with strong contributions from conn_state=REJ and dst_port=43446.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack is consistent with active reconnaissance, as defined in MITRE ATT&CK T1595.",
+   "evidence": [
+    "KB8"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The benign alternative is possible due to UDP DNS traffic, where conn_state=REJ may be a result of protocol-level state handling, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The observed port 43446 is not a known service port, but DNS queries typically use port 53, and the presence of REJ in UDP traffic may be benign due to protocol-level state handling as described in KB4.",
+  "The low src_bpp and src_ip_bytes values are below benign percentiles, but such values may occur in legitimate low-volume traffic, such as DNS queries or device discovery."
+ ],
+ "recommended_response": "Monitor for additional probe traffic on port 43446 or similar ports. Investigate if this is part of a broader reconnaissance campaign. Consider blocking port 43446 if it is not a known service.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 280.678,
+  "joules": 6947.471,
+  "net_joules": 6331.928,
+  "input_tokens": 19630,
+  "output_tokens": 1525,
+  "llm_calls": 9,
+  "tool_calls": 5,
+  "tool_seconds": 0.067,
+  "llm_seconds": 280.119,
+  "peak_rss_mb": 5166.2
+ }
+}

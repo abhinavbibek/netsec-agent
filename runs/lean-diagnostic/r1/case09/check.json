@@ -1,0 +1,59 @@
+{
+ "investigation_id": "case09-lean-20261218T232959",
+ "case_id": "case09",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 1,
+ "cited_ids": 6,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 6,
+ "claims": 4,
+ "unsupported_claims": 0,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The flow exhibits a rare connection state and port combination inconsistent with benign traffic.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model confidently predicts a probe attack with no benign possibility in its conformal set.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis confirms that duration, conn_state, and src_bpp are key drivers of the probe prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "A connection with conn_state=REJ and dst_port=8042 is highly anomalous in benign traffic, as both are outside the benign distribution. This suggests the flow may be a legitimate service (e.g., a local debug port) rather than an attack, though such ports are uncommon in benign flows.",
+   "evidence": [
+    "OBS1",
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

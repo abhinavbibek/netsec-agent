@@ -1,0 +1,83 @@
+{
+ "case_id": "case22",
+ "record_id": "r1587983",
+ "investigation_id": "case22-lean-20261219T030353",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4"
+   ],
+   "explanation": "The observed conn_state=SF and service=HTTP on port 80 are consistent with legitimate HTTP traffic. Zeek documentation (KB4) confirms that conn_state=SF indicates normal establishment and termination of a connection, and such flows are typical for benign web services. The low src_bpp (40.0) is below the benign p05, but this is within normal variability for short, lightweight connections."
+  },
+  {
+   "evidence": [
+    "DET2",
+    "SHAP6"
+   ],
+   "explanation": "The detector assigns a score of 0.4298 to the 'dos' class, with SHAP contributions showing src_bpp=40.0 as a positive factor (+1.297), but this value is below the benign p05 and does not indicate abnormal behavior. The negative contribution of conn_state=SF (-1.198) contradicts the dos class, as SF is a benign connection state. The model's support for 'dos' is weak and inconsistent with observed behavior."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows normal HTTP connection behavior with conn_state=SF and service=HTTP on port 80, which is consistent with benign web traffic as documented in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts benign with a score of 0.5684 and includes 'dos' in its conformal set, indicating uncertainty. The SHAP explanation for the 'dos' class shows only weak support from src_bpp=40.0 (+1.297), which is below the benign p05 and not indicative of an attack.",
+   "evidence": [
+    "DET2",
+    "SHAP6"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP contribution for conn_state=SF is negative (-1.198) in the 'dos' class, contradicting the expected behavior of a DoS attack, which would typically involve abnormal connection states or prolonged sessions.",
+   "evidence": [
+    "SHAP6",
+    "KB4"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of any anomalous byte counts, packet counts, or duration, combined with the presence of a normal connection state, supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'dos', which introduces uncertainty. However, the SHAP contributions for the 'dos' class are weak and inconsistent with known DoS attack patterns.",
+  "The flow record is a single connection with minimal data (src_bytes=0.0, dst_bytes=0.0), which may not represent a sustained attack but could be a legitimate request. Without additional flows or context, the analysis is limited to this single record."
+ ],
+ "recommended_response": "No action required. The flow record exhibits normal HTTP connection behavior and is consistent with benign traffic. The model's prediction for 'dos' is not supported by the observed features or knowledge base.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 172.526,
+  "joules": 4273.728,
+  "net_joules": 3916.35,
+  "input_tokens": 13484,
+  "output_tokens": 1223,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.117,
+  "llm_seconds": 171.956,
+  "peak_rss_mb": 8188.6
+ }
+}

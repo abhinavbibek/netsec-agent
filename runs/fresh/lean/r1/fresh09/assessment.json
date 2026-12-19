@@ -1,0 +1,90 @@
+{
+ "case_id": "fresh09",
+ "record_id": "r0483741",
+ "investigation_id": "fresh09-lean-20261219T135846",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ (RST) and history Sr indicate a TCP reset packet, which may result from a legitimate service reset or a failed handshake. KB4 and KB5 explain that conn_state=REJ corresponds to a RST packet, and history=Sr (SYN, then RST) is consistent with a failed connection attempt. This could represent a benign service reset, such as a web server rejecting a malformed request, rather than an attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows a connection with conn_state=REJ and history=Sr, which is observed in the traffic and matches the definition of a reset packet in Zeek documentation (KB4, KB5).",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts 'probe' with a score of 1.0, and the conformal set contains only 'probe', indicating a high confidence in this classification (DET2).",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that duration=0.000148, conn_state=REJ, and src_bpp=44.0 contribute positively to the probe prediction, with raw log-odds of +3.84, +3.533, and +1.678 respectively, indicating these features are strong indicators of probing behavior (SHAP3).",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration (0.000148) is below the benign p05 (median 16.52), and src_bpp=44.0 is below the benign p05 (median 150.0), suggesting anomalous behavior that deviates from typical benign traffic (OBS1).",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state REJ (RST) and history Sr are consistent with a probing attempt, as defined in Zeek documentation (KB4, KB5), where a reset packet after a SYN indicates a failed handshake, which is a common pattern in probe attacks (KB5).",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The use of port 1131 is not a known benign service, and no knowledge exists about such a port being used in a legitimate context (KB6), which increases suspicion of malicious intent.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The benign alternative explanation (a failed handshake due to a legitimate service reset) is supported by Zeek documentation (KB4, KB5), but the port 1131 and low duration are not typical of benign traffic. Without a known service mapping for port 1131, this remains speculative.",
+  "The detector's conformal set contains only 'probe', but the model does not provide evidence for other attack types (e.g., DOS, brute-force), so the prediction is specific but not exhaustive. A follow-up on 'bruteforce' or 'web' would be needed if the attack were to be classified more precisely."
+ ],
+ "recommended_response": "The flow record is classified as a probe attack based on the observed connection state, duration, and bandwidth, supported by model predictions and Zeek documentation. However, the low duration and port 1131 suggest a possible benign service reset, and further context is needed to confirm the attack intent.",
+ "severity": "low",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 166.226,
+  "joules": 4095.911,
+  "net_joules": 3703.347,
+  "input_tokens": 9457,
+  "output_tokens": 1147,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.064,
+  "llm_seconds": 165.77,
+  "peak_rss_mb": 6469.9
+ }
+}

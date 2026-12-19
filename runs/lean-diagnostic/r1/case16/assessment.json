@@ -1,0 +1,76 @@
+{
+ "case_id": "case16",
+ "record_id": "r1572342",
+ "investigation_id": "case16-lean-20261218T234719",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: src_bpp=46.0 (below benign p05, median 150.0, pct 2.8)",
+    "OBS1: conn_state=RSTO (benign share 0.0239)",
+    "DET2: conformal set ['benign', 'dos']"
+   ],
+   "explanation": "The low src_bpp and rare conn_state=RSTO are atypical for benign traffic, yet the detector includes 'benign' in its conformal set. This suggests the flow may be benign under normal conditions, but the model is uncertain. A benign service like DNS or NTP could use short-lived connections with RSTO, especially if the connection is terminated due to timeout or client error."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a connection state of RSTO and low src_bpp, which are atypical for benign traffic.",
+   "evidence": [
+    "OBS1: conn_state=RSTO (benign share 0.0239)",
+    "OBS1: src_bpp=46.0 (below benign p05, median 150.0, pct 2.8)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.6814 and includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2: predicted dos; scores dos 0.6814, benign 0.318, probe 0.0004647; conformal set ['benign', 'dos']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong positive contributions from conn_state=RSTO and src_bpp=46.0, supporting the 'dos' class.",
+   "evidence": [
+    "SHAP3: conn_state=RSTO +0.6319; src_bpp=46.0 +0.7495"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting src_bpp to benign median increased the dos score from 0.6814 to 0.7046, confirming that this feature supports the dos prediction.",
+   "evidence": [
+    "CF4: reset ['src_bpp'] to benign median: dos 0.6814 -> dos 0.7046 (flipped False)"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool was unavailable, so no knowledge passage confirms or contradicts the benign interpretation of RSTO on port 443.",
+  "The detector's conformal set includes 'benign', which introduces uncertainty despite strong model support for 'dos'.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Monitor for additional flows with similar characteristics; investigate if this is part of a larger attack pattern.",
+ "severity": "medium",
+ "suspected_class": "dos",
+ "usage": {
+  "seconds": 135.474,
+  "joules": 3361.152,
+  "net_joules": 2710.943,
+  "input_tokens": 10496,
+  "output_tokens": 1038,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.091,
+  "llm_seconds": 134.939,
+  "peak_rss_mb": 5787.7
+ }
+}

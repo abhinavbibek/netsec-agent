@@ -1,0 +1,70 @@
+{
+ "investigation_id": "fresh11-lean-20261219T141406",
+ "case_id": "fresh11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which is documented in Zeek as normal establishment and termination (OBS1, KB4). This is consistent with benign service behavior, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce (DET2), but the SHAP explanation shows that service=ftp and dst_port=21 are standard for FTP, and the absence of errors or high byte counts (SHAP3) contradicts a brute-force attack, which typically involves repeated failed login attempts or high-volume requests.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for service=ftp is +5.984, which is the strongest feature driving the model, but this is expected for a standard FTP service, not an attack indicator (KB4, KB5).",
+   "evidence": [
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB6 describes Slowloris as an attack that uses incomplete HTTP requests to exhaust server resources, but this does not apply to FTP or a TCP connection with normal byte counts and termination (SF). No HTTP or incomplete request indicators are present.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state SF and service=ftp are standard for normal FTP traffic. Zeek documentation confirms that SF indicates normal establishment and termination, and that such flows are typical for benign services like FTP. KB5 notes that UDP connections may lack state, but TCP SF is standard and benign. This suggests the flow is a legitimate service interaction, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

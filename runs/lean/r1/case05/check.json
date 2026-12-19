@@ -1,0 +1,78 @@
+{
+ "investigation_id": "case05-lean-20261218T203208",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state=RSTO and dst_port=443 are typical of normal TCP connection termination in a secure service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with a score of 0.991, but includes benign in its conformal set with a score of 0.008324, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong support for benign via dst_port=443 (+0.7335) and src_bpp=46.0 (+0.5527), both of which are below benign median and within normal ranges.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of RSTO in a connection to port 443 is not inherently malicious and may reflect a normal client-initiated close, as documented in KB4.",
+   "evidence": [
+    "KB4"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [443.0]"
+   ]
+  },
+  {
+   "kind": "knowledge",
+   "claim": "KB5 clarifies that UDP-based services like DNS use state transitions at a higher protocol level, and do not rely on TCP state, suggesting that state-based anomalies are not definitive indicators of attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=RSTO and dst_port=443 are consistent with a normal HTTPS connection termination. KB4 explains that RSTO occurs in normal TCP connections, and KB5 confirms that DNS over UDP on port 53 uses SF state, indicating that state transitions are protocol-level and not inherently malicious. This suggests the flow may represent a benign service interaction, such as a client closing a secure connection.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

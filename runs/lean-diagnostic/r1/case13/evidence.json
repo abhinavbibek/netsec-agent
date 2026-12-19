@@ -1,0 +1,198 @@
+{
+ "OBS1": {
+  "tool": "inspect_traffic",
+  "call_id": "C3",
+  "data": {
+   "record_id": "r1719376",
+   "observations": [
+    {
+     "feature": "proto",
+     "value": "tcp",
+     "benign_share": 0.76,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "service",
+     "value": "-",
+     "benign_share": 0.171,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "conn_state",
+     "value": "OTH",
+     "benign_share": 0.0149,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "history",
+     "value": "DTadtAT"
+    },
+    {
+     "feature": "dst_port",
+     "value": "443",
+     "benign_share": 0.186,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "duration",
+     "value": 212.0,
+     "benign_median": 16.52,
+     "benign_p05": 0.002365,
+     "benign_p95": 160.0,
+     "benign_percentile": 95.7,
+     "flag": "above benign p95"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 248.0,
+     "benign_median": 3957.0,
+     "benign_p05": 0.0,
+     "benign_p95": 45000.0,
+     "benign_percentile": 33.8,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 248.0,
+     "benign_median": 8356.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7642000.0,
+     "benign_percentile": 26.8,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 46,
+     "benign_median": 42.0,
+     "benign_p05": 1.0,
+     "benign_p95": 2956.0,
+     "benign_percentile": 50.5,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 46,
+     "benign_median": 46.0,
+     "benign_p05": 0.0,
+     "benign_p95": 7254.0,
+     "benign_percentile": 50.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 60.22,
+     "benign_median": 150.0,
+     "benign_p05": 48.17,
+     "benign_p95": 368.8,
+     "benign_percentile": 20.9,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 1.0,
+     "benign_median": 1.455,
+     "benign_p05": 0.0,
+     "benign_p95": 3.149,
+     "benign_percentile": 43.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 99.0,
+     "flag": "within benign p05-p95"
+    }
+   ],
+   "evidence_id": "OBS1"
+  }
+ },
+ "DET2": {
+  "tool": "run_detector",
+  "call_id": "C5",
+  "data": {
+   "record_id": "r1719376",
+   "model_id": "lgbm-5c-c170d7ef",
+   "predicted_class": "web",
+   "class_scores": {
+    "benign": 0.0001311,
+    "bruteforce": 0.0001328,
+    "dos": 0.05465,
+    "probe": 0.0001365,
+    "web": 0.945
+   },
+   "conformal_set": [
+    "web"
+   ],
+   "conformal_alpha": 0.02,
+   "ambiguous": false,
+   "evidence_id": "DET2"
+  }
+ },
+ "SHAP3": {
+  "tool": "explain_prediction",
+  "call_id": "C7",
+  "data": {
+   "record_id": "r1719376",
+   "target_class": "web",
+   "method": "TreeSHAP (lightgbm pred_contrib)",
+   "output_scale": "raw multiclass log-odds (softmax margin) for target_class",
+   "base_value": -6.866,
+   "raw_score": 3.41,
+   "predicted_class": "web",
+   "contributions": [
+    {
+     "feature": "duration",
+     "value": 212.0,
+     "shap": 1.724,
+     "effect": "supports"
+    },
+    {
+     "feature": "src_bpp",
+     "value": 60.22,
+     "shap": 1.683,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 46,
+     "shap": 1.413,
+     "effect": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "OTH",
+     "shap": 1.152,
+     "effect": "supports"
+    },
+    {
+     "feature": "r_data",
+     "value": 1,
+     "shap": 0.6232,
+     "effect": "supports"
+    },
+    {
+     "feature": "r_rst",
+     "value": 0,
+     "shap": 0.6207,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 443,
+     "shap": 0.5294,
+     "effect": "supports"
+    },
+    {
+     "feature": "pkt_ratio",
+     "value": 1.0,
+     "shap": 0.5254,
+     "effect": "supports"
+    }
+   ],
+   "evidence_id": "SHAP3"
+  }
+ }
+}

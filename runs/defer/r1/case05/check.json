@@ -1,0 +1,76 @@
+{
+ "investigation_id": "case05-defer-20261219T113948",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed conn_state=RSTO and dst_port=443 are typical of benign service termination in HTTPS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' with high confidence (score 0.991), but the SHAP explanation shows strong support for benign features such as dst_port=443 and src_bpp=46.0, which are below benign median and not indicative of attack.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for conn_state=RSTO is +0.3141, indicating the model sees this as a benign feature, not an attack indicator.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a connection to port 443 with RSTO is not unusual in benign traffic, as documented in Zeek's conn_state definitions and DNS/TLS service behavior.",
+   "evidence": [
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [443.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed connection state RSTO and destination port 443 are consistent with a standard TLS handshake termination. SHAP3 shows strong positive contributions from dst_port=443 and src_bpp=46.0, both of which are within benign ranges. KB4 and KB5 explain that RSTO in a TLS context typically occurs during normal service termination, and KB6 clarifies that RSTO is not a sign of attack but a result of half-closed or terminated connections in standard service flows. This supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

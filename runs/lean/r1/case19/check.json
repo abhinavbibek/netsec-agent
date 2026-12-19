@@ -1,0 +1,93 @@
+{
+ "investigation_id": "case19-lean-20261218T222246",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed service is DNS, which is a standard benign service, as confirmed by KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The connection state SF is normal for UDP DNS traffic, as documented in KB5 and described in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "model claim without DET/SHAP/CF evidence"
+   ]
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.3404, and includes bruteforce in its conformal set (DET2), but SHAP analysis shows only minor contributions from features like src_bpp and service=dns, which are not indicative of brute-force behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions for bruteforce are low and do not align with typical attack features such as high packet counts or repeated failed attempts; instead, they are driven by normal DNS traffic metrics.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of http_status_error and other attack indicators (e.g., high src_bytes or dst_bytes) supports a benign interpretation, as seen in OBS1.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of a benign service (DNS) with normal traffic volume and duration (OBS1) and standard connection state (SF) is consistent with normal operation, as per KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS traffic over UDP with conn_state=SF is consistent with normal DNS operations. Zeek documentation confirms that SF is the standard state for a completed UDP connection, and DNS over UDP is a common benign service. This indicates the flow is part of normal network activity, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

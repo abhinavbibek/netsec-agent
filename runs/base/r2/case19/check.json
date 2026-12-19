@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case19-base-20261219T023257",
+ "case_id": "case19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed traffic is a DNS query over UDP on port 53 with normal establishment and termination (conn_state SF), which is a standard, benign pattern.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model assigns a score of 0.3404 to benign and 0.1752 to bruteforce, with a conformal set of ['benign', 'bruteforce'], indicating uncertainty but not a clear attack.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP contributions show strong support for benign from service dns (1.472), dst_port 53 (0.5503), and conn_state SF (0.329), with no opposing features that would suggest an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation (KB4 and KB5) confirms that conn_state SF in UDP contexts means normal establishment and termination, and that DNS over UDP is a standard, benign service.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "A what_if analysis on dst_port shows no change in prediction when reset to benign median, indicating that the feature is not a strong indicator of a brute-force attack.",
+   "evidence": [
+    "CF7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed traffic is a DNS query over UDP on port 53 with conn_state SF, which is a standard, benign pattern. Zeek documentation (KB4) confirms that SF indicates normal establishment and termination of a UDP connection, and DNS over UDP is a common benign service. The model's prediction of benign is supported by positive SHAP contributions from service dns, dst_port 53, and conn_state SF, all of which are consistent with standard behavior. The presence of a benign reference in all features (e.g., duration percentile 5.8, src_bytes percentile 19.0) further supports this interpretation.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes 'bruteforce', indicating uncertainty. However, a what_if analysis on dst_port (a key feature in the conformal set) shows no change in prediction when reset to the benign median. This suggests that even under perturbation, the model retains its benign classification, implying that the feature values are not indicative of a brute-force attack. This lack of sensitivity to perturbation reduces the likelihood of a true attack.",
+   "evidence": [
+    "DET2",
+    "CF7"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

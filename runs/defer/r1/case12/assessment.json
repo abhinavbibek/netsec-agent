@@ -1,0 +1,89 @@
+{
+ "case_id": "case12",
+ "record_id": "r1722260",
+ "investigation_id": "case12-defer-20261219T115803",
+ "config": "defer",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "deference": {
+  "detector": "web",
+  "before": [
+   "insufficient_evidence",
+   "none"
+  ],
+  "after": [
+   "benign",
+   "none"
+  ]
+ },
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "explanation": "The observed conn_state=SF and service=http are consistent with normal web traffic as documented in Zeek's conn_state values. SF indicates a normal establishment and termination of a TCP connection, which is typical for benign HTTP interactions. UDP connections do not have state, but this is not relevant here as the flow is TCP. This supports a benign interpretation of the flow."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed conn_state=SF and service=http are consistent with normal web traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a web attack with high confidence (score 0.9981), but this is driven by features that are typical of benign HTTP traffic.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The absence of HTTP status errors or abnormal byte ratios suggests no active attack is occurring.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The Zeek documentation clarifies that SF is a normal connection state, and such flows are not inherently malicious.",
+   "evidence": [
+    "KB4",
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The model's prediction of 'web' is not supported by actual attack indicators such as malformed requests or high packet loss.",
+  "The features used in the prediction (e.g., src_bpp, is_GET_mthd) are common in benign web traffic and do not indicate an attack.",
+  "The detector's conformal set is ['web'], but no observed value contradicts the benign interpretation of the flow."
+ ],
+ "recommended_response": "The flow exhibits typical benign HTTP behavior with normal connection state and no signs of attack. The model's prediction is likely a false positive due to the absence of attack-specific features.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 243.821,
+  "joules": 6080.349,
+  "net_joules": 5112.422,
+  "input_tokens": 11833,
+  "output_tokens": 1525,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.058,
+  "llm_seconds": 243.343,
+  "peak_rss_mb": 7017.0
+ }
+}

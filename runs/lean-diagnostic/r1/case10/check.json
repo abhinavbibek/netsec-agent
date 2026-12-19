@@ -1,0 +1,61 @@
+{
+ "investigation_id": "case10-lean-20261218T233207",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "failed_calls": 2,
+ "cited_ids": 6,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 6,
+ "claims": 4,
+ "unsupported_claims": 1,
+ "kb_cited": false,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection is a standard SSL session with normal duration and no errors.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts bruteforce with high confidence (score 0.8913) and excludes benign (score 0.0001379), but the SHAP explanation for benign shows minimal support.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The benign reference for conn_state=SF and service=ssl indicates normal behavior, and no attack indicators are present.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": false,
+   "issues": [
+    "knowledge claim without KB evidence"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "A standard SSL connection with normal duration and no errors is typical for benign traffic. The SHAP contributions show minimal support for benign, but the observed values align with expected behavior for a legitimate HTTPS session. The high benign share for conn_state=SF indicates this is a normal connection state, not a sign of attack.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

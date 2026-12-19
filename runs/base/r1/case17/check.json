@@ -1,0 +1,74 @@
+{
+ "investigation_id": "case17-base-20261218T215846",
+ "case_id": "case17",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed traffic shows a UDP DNS connection with conn_state S0 and history D, which is a common benign pattern.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is contradicted by SHAP analysis, which shows strong support for the 'benign' class through features like service DNS (shap=1.884), src_bpp (shap=1.179), and dst_port 5353 (shap=0.645).",
+   "evidence": [
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's conformal set includes both 'benign' and 'bruteforce', indicating that the model cannot rule out benign activity, and the presence of background services like DNS is consistent with normal operations.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The duration of 0.0 and src_bytes/dst_bytes of 0.0 are below benign percentiles, but these are within the benign p05-p95 range for src_pkts and dst_pkts, and are typical of short DNS queries.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014UDP service DNS, conn_state S0, history D, dst_port 5353, duration 0.0\u2014are consistent with normal DNS traffic. KB4 explains that S0 means a connection attempt with no reply, which is common in benign UDP connections. KB5 defines history D as data packets, and KB6 confirms that UDP DNS with S0 and D history is a normal, benign interaction. SHAP3 shows strong support for conn_state S0 (shap=0.9608), which is a benign state in UDP. The model's prediction of 'dos' is contradicted by SHAP7, which shows strong support for 'benign' via service DNS (shap=1.884), src_bpp (shap=1.179), and dst_port 5353 (shap=0.645).",
+   "evidence": [
+    "OBS1",
+    "SHAP3",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [0.645, 1.179, 1.884]"
+   ]
+  }
+ ],
+ "valid": true
+}

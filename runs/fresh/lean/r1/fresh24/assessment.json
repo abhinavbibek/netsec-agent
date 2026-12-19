@@ -1,0 +1,83 @@
+{
+ "case_id": "fresh24",
+ "record_id": "r0965222",
+ "investigation_id": "fresh24-lean-20261219T153518",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed DNS over UDP flow with conn_state=SF is a standard benign service. Zeek documentation confirms that SF is the normal state for UDP DNS connections, and that UDP lacks state management, so SF reflects a typical, legitimate interaction. This behavior is consistent with DNS resolution and is not indicative of an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS over UDP, which is a standard benign service.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state SF is normal for UDP DNS and is not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.4501, but includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for benign highlights DNS service, dst_port=53, and byte ratios as key contributors, supporting the benign interpretation.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The duration of 0.00226 seconds is below the benign p05, but this is not anomalous given DNS queries are typically short and benign.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign' and 'bruteforce', indicating it cannot rule out benign behavior.",
+  "The model score for 'dos' is only 0.4501, which is below the threshold for high confidence, and the benign class is present in the conformal set.",
+  "No evidence of probing, brute-force attempts, or web attack indicators is present in the traffic or model output."
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS resolution and is not indicative of an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 112.109,
+  "joules": 2784.997,
+  "net_joules": 2540.875,
+  "input_tokens": 8988,
+  "output_tokens": 784,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.069,
+  "llm_seconds": 111.684,
+  "peak_rss_mb": 6625.0
+ }
+}

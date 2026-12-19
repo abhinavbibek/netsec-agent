@@ -1,0 +1,70 @@
+{
+ "investigation_id": "case08-clear-20261219T212050",
+ "case_id": "case08",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The connection attempt has a rare conn_state=REJ (OBS1), which is not common in benign traffic (0.0% of benign flows), but is documented in Zeek as a state where an originator sends a SYN followed by a RST (KB6). This is consistent with a legitimate service initialization attempt, not a malicious probe.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector predicts 'probe' with a score of 1.0 (DET2), but the conformal set contains only 'probe', and no other class is present. However, SHAP analysis shows that duration, conn_state, and dst_port are strong contributors to the probe prediction, with positive log-odds (SHAP3), indicating the model is confident in this classification.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The dst_port=43446 is rare in benign traffic (0.0% of benign flows), but background services like DNS or mDNS may use non-standard ports during initialization. KB5 notes that DNS over UDP uses port 53, and while this is not 43446, the documentation implies that such initialization attempts are part of normal network behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow has no payload bytes (src_bytes=0.0, dst_bytes=0.0), a duration below the 5th percentile (7.4e-05), and a single packet (src_pkts=1, dst_pkts=1), which are typical of short, non-data-bearing connections such as service discovery or handshake attempts.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=REJ and dst_port=43446 are rare in benign traffic, but Zeek documentation shows that conn_state=REJ (RSTOS0) occurs during legitimate service initialization, such as DNS or other background services. KB5 notes that DNS over UDP uses port 53 and has a conn_state of SF, indicating that similar connection patterns may be benign. The absence of payload and short duration aligns with service discovery or initialization, not an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

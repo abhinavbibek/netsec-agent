@@ -1,0 +1,76 @@
+{
+ "case_id": "case21",
+ "record_id": "r0610378",
+ "investigation_id": "case21-lean-20261218T235949",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=dns (benign share 0.216), conn_state=SF (benign share 0.844), duration=0.002241 (below benign p05, median 16.52, pct 4.6)",
+    "DET2: conformal set ['benign', 'bruteforce']",
+    "SHAP3: service=dns +1.478, src_bpp=80.0 +1.815, src_bytes=52.0 +0.7424"
+   ],
+   "explanation": "The flow is a DNS query with very short duration and typical benign characteristics. The service=dns and conn_state=SF are common in normal operations. The SHAP contributions show positive values for dns and src_bpp, which are consistent with normal DNS traffic. The model's inclusion of 'bruteforce' in the conformal set suggests uncertainty, but the observed values do not indicate abnormal activity. This supports a benign interpretation."
+  },
+  {
+   "evidence": [
+    "DET2: predicted benign; scores benign 0.3188, dos 0.3054, bruteforce 0.2112",
+    "SHAP3: http_status_error=0 +0.601, src_pkts=1 +0.4497, src_ip_bytes=80 +0.3454"
+   ],
+   "explanation": "The absence of HTTP errors or abnormal packet counts supports benign behavior. The model assigns moderate scores to all classes, with no clear dominance. The SHAP values for http_status_error and src_pkts are consistent with normal traffic. However, the presence of bruteforce in the conformal set indicates a model-level uncertainty, which may reflect a false positive or a legitimate attack that is not captured by current features."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows typical DNS query behavior with short duration and normal packet counts.",
+   "evidence": [
+    "OBS1: service=dns (benign share 0.216), duration=0.002241 (below benign p05, median 16.52, pct 4.6), src_pkts=1 (normal), dst_pkts=1 (normal)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model cannot rule out bruteforce due to the conformal set including both benign and bruteforce.",
+   "evidence": [
+    "DET2: conformal set ['benign', 'bruteforce']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows positive contributions from dns and src_bpp, which are consistent with normal DNS traffic but do not indicate an attack.",
+   "evidence": [
+    "SHAP3: service=dns +1.478, src_bpp=80.0 +1.815"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool is unavailable, so no knowledge passage supports or contradicts the interpretation of conn_state=SF or service=dns in this context.",
+  "The model's prediction is not confident, and the conformal set includes bruteforce, which may indicate a false positive or an attack not captured by current features.",
+  "No evidence confirms an attack, and the observed values are within normal ranges for DNS traffic.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "Human review is required to assess whether the flow represents a legitimate attack or a benign service interaction, especially given the model's uncertainty and the absence of clear attack indicators.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 150.549,
+  "joules": 3734.384,
+  "net_joules": 3011.827,
+  "input_tokens": 8836,
+  "output_tokens": 1194,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.085,
+  "llm_seconds": 150.087,
+  "peak_rss_mb": 7428.6
+ }
+}

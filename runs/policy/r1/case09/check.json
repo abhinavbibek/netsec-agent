@@ -1,0 +1,82 @@
+{
+ "investigation_id": "case09-policy-20261219T160706",
+ "case_id": "case09",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 11,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 2,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a probe attack with high confidence, as indicated by DET1: probe score 1.0, dos 2.287e-06, benign 1.377e-07; conformal set ['probe'].",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis shows strong contributions to the probe prediction: duration=9.2e-05 (below benign p05, median 16.52, pct 0.5), conn_state=REJ (benign share 0.00022), src_bpp=44.0 (below benign p05, median 150.0, pct 2.0), dst_port=8042 (benign share 0.0).",
+   "evidence": [
+    "SHAP2",
+    "OBS9"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The connection state REJ (REJECTED) indicates a connection attempt with no reply, which is consistent with probing behavior as described in KB3 and KB5.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The destination port 8042 is outside the benign distribution and is not associated with standard benign services like DNS or mDNS, which are known to use ports 53 and 5353 respectively (KB4, KB8). This port is more likely to be used in active scanning, as described in KB6 and KB7.",
+   "evidence": [
+    "KB6",
+    "KB7",
+    "KB8"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0, 8042.0]"
+   ]
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed duration and src_bpp are below benign percentiles, indicating a short-lived, low-bandwidth connection, consistent with a probing attack.",
+   "evidence": [
+    "OBS9"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "dst_port=8042 is not a standard web port and is not used by common benign services like DNS (port 53) or mDNS (port 5353). However, it could be a misconfigured service or a local application, which may explain why it appears in benign traffic. KB4 and KB8 describe DNS and mDNS, which are benign services, but do not cover port 8042, so this port may not be inherently malicious.",
+   "evidence": [
+    "KB4",
+    "KB8"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [8042.0]"
+   ]
+  }
+ ],
+ "valid": true
+}

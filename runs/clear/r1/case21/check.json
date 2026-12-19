@@ -1,0 +1,90 @@
+{
+ "investigation_id": "case21-clear-20261219T220158",
+ "case_id": "case21",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior of DNS over UDP with conn_state=SF is consistent with standard benign network traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.3188, and bruteforce is in the conformal set, but the SHAP analysis shows no features pushing toward bruteforce; instead, features like src_bpp=80.0 and service=dns align with benign DNS traffic.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The presence of service=dns and dst_port=53 is common in benign flows (20.7% and 21.6% respectively), and the duration of 0.002241 is below the 5th percentile of benign flows, which may indicate a short-lived query but does not imply malicious intent.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions for bruteforce are positive only for src_bpp, service, and src_bytes, but these values are within normal ranges and are consistent with benign DNS queries, not brute-force attempts.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge from Zeek documentation confirms that conn_state=SF in DNS over UDP is a normal and expected behavior, and that UDP lacks state, so SF is used to denote normal establishment and termination.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "RFC 6762 defines mDNS over UDP port 5353, but this flow uses port 53, which is standard for DNS, not mDNS, and is not related to probing or brute-force attacks.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [53.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed DNS over UDP connection with conn_state=SF is a standard benign behavior, as documented in Zeek's conn.log and base/protocols/conn/main.zeek. UDP has no state, so SF is used to indicate normal establishment and termination, which is consistent with typical DNS traffic. This behavior is common in benign flows (21.6% of benign flows) and does not indicate an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

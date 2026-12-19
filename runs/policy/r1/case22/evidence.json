@@ -1,0 +1,221 @@
+{
+ "DET1": {
+  "tool": "run_detector",
+  "call_id": "C3",
+  "data": {
+   "record_id": "r1587983",
+   "model_id": "lgbm-5c-c170d7ef",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 0.5684,
+    "bruteforce": 0.0005706,
+    "dos": 0.4298,
+    "probe": 0.0003143,
+    "web": 0.0008658
+   },
+   "conformal_set": [
+    "benign",
+    "dos"
+   ],
+   "conformal_alpha": 0.02,
+   "ambiguous": true,
+   "evidence_id": "DET1"
+  }
+ },
+ "SHAP2": {
+  "tool": "explain_prediction",
+  "call_id": "C5",
+  "data": {
+   "record_id": "r1587983",
+   "target_class": "benign",
+   "method": "TreeSHAP (lightgbm pred_contrib)",
+   "output_scale": "raw multiclass log-odds (softmax margin) for target_class",
+   "base_value": -5.987,
+   "raw_score": -0.4751,
+   "predicted_class": "benign",
+   "contributions": [
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "shap": 1.621,
+     "effect": "supports"
+    },
+    {
+     "feature": "o_fin",
+     "value": 1,
+     "shap": 0.9128,
+     "effect": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 0.002871,
+     "shap": 0.8074,
+     "effect": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 80,
+     "shap": 0.4772,
+     "effect": "supports"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 4,
+     "shap": 0.3719,
+     "effect": "supports"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "shap": 0.3532,
+     "effect": "supports"
+    },
+    {
+     "feature": "o_syn",
+     "value": 0,
+     "shap": 0.2878,
+     "effect": "supports"
+    },
+    {
+     "feature": "r_rst",
+     "value": 0,
+     "shap": 0.1841,
+     "effect": "supports"
+    }
+   ],
+   "evidence_id": "SHAP2"
+  }
+ },
+ "CF3": {
+  "tool": "what_if",
+  "call_id": "C7",
+  "data": {
+   "record_id": "r1587983",
+   "reset_to_benign_median": [
+    "duration",
+    "dst_port"
+   ],
+   "class_before": "benign",
+   "score_before": 0.5684,
+   "class_after": "dos",
+   "score_after": 0.8122,
+   "flipped": true,
+   "evidence_id": "CF3"
+  }
+ },
+ "KB4": {
+  "tool": "search_knowledge",
+  "call_id": "C9",
+  "data": {
+   "passage_id": "zeek-conn-1",
+   "title": "Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) \u2013 conn_state values (part 1)",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25": 17.1,
+   "text": "Possible conn_state values: S0: Connection attempt seen, no reply. S1: Connection established, not terminated. SF: Normal establishment and termination. Note that this is the same symbol as for state S1. You can tell the two apart because for S1 there will not be any byte counts in the summary, while for SF there will be. REJ: Connection attempt rejected. S2: Connection established and close attempt by originator seen (but no reply from responder). S3: Connection established and close attempt by responder seen (but no reply from originator). RSTO: Connection established, originator aborted (sent a RST). RSTR: Responder sent a RST.",
+   "evidence_id": "KB4"
+  }
+ },
+ "KB5": {
+  "tool": "search_knowledge",
+  "call_id": "C9",
+  "data": {
+   "passage_id": "zeek-conn-6",
+   "title": "Zeek documentation: conn.log",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25": 15.2,
+   "text": "They spoke the Domain Name System (DNS) protocol, identified by Zeek as DNS over UDP using UDP port 53 listening on 192.168.4.1. The connection state for this conversation is listed as SF, the same as the TCP version. However, UDP has no concept of state, leaving that duty to a higher level protocol. In the context of UDP, SF means that Zeek assesses the conversations as \u201cnormal establishment and termination\u201d of the \u201cconnection.\u201d Similarly, the history field is simply Dd, indicating that each party to the conversation sent data to the other.",
+   "evidence_id": "KB5"
+  }
+ },
+ "KB6": {
+  "tool": "search_knowledge",
+  "call_id": "C9",
+  "data": {
+   "passage_id": "zeek-conn-2",
+   "title": "Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) \u2013 conn_state values (part 2)",
+   "source": "Zeek Project",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25": 9.93,
+   "text": "RSTOS0: Originator sent a SYN followed by a RST, we never saw a SYN-ACK from the responder. RSTRH: Responder sent a SYN ACK followed by a RST, we never saw a SYN from the (purported) originator. SH: Originator sent a SYN followed by a FIN, we never saw a SYN ACK from the responder (hence the connection was \u201chalf\u201d open). SHR: Responder sent a SYN ACK followed by a FIN, we never saw a SYN from the originator. OTH: No SYN seen, just midstream traffic (one example of this is a \u201cpartial connection\u201d that was not later closed).",
+   "evidence_id": "KB6"
+  }
+ },
+ "OBS7": {
+  "tool": "inspect_traffic",
+  "call_id": "C13",
+  "data": {
+   "record_id": "r1587983",
+   "observations": [
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "benign_share": 0.844,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "duration",
+     "value": 0.002871,
+     "benign_median": 16.52,
+     "benign_p05": 0.002365,
+     "benign_p95": 160.0,
+     "benign_percentile": 7.4,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "dst_port",
+     "value": "80",
+     "benign_share": 0.477,
+     "flag": "common in benign"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 4,
+     "benign_median": 42.0,
+     "benign_p05": 1.0,
+     "benign_p95": 2956.0,
+     "benign_percentile": 23.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 99.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "o_fin",
+     "value": 1,
+     "benign_median": 1.0,
+     "benign_p05": 0.0,
+     "benign_p95": 1.0,
+     "benign_percentile": 100.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "o_syn",
+     "value": 0,
+     "benign_median": 1.0,
+     "benign_p05": 0.0,
+     "benign_p95": 1.0,
+     "benign_percentile": 25.0,
+     "flag": "within benign p05-p95"
+    },
+    {
+     "feature": "r_rst",
+     "value": 0,
+     "benign_median": 0.0,
+     "benign_p05": 0.0,
+     "benign_p95": 0.0,
+     "benign_percentile": 97.0,
+     "flag": "within benign p05-p95"
+    }
+   ],
+   "evidence_id": "OBS7"
+  }
+ }
+}

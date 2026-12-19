@@ -1,0 +1,75 @@
+{
+ "case_id": "case16",
+ "record_id": "r1572342",
+ "investigation_id": "case16-lean-20261218T215648",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state RSTO and history ShR are consistent with a normal TCP connection termination, as documented in Zeek's conn_state values. KB4 explains that RSTO is a termination state, and KB5 notes that such states are typical in DNS over UDP, where state is managed at the protocol level. This supports a benign interpretation of the flow."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is RSTO, which is a termination state and not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' with a score of 0.6814, but includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows that benign is supported by duration, dst_port, and src_bpp, all of which are within benign ranges or below median values.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The benign alternative is supported by Zeek documentation, which describes RSTO and history ShR as typical of normal connection termination, especially in DNS or other background services.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', which contradicts the prediction of 'dos'.",
+  "The src_bpp value (46.0) is below the benign p05, suggesting anomalous behavior, but this is not confirmed by other features or context.",
+  "No evidence of actual attack traffic (e.g., repeated probes, large payload, or port scanning) is present in the flow record."
+ ],
+ "recommended_response": "Further investigation is required to confirm whether the flow is part of a benign service (e.g., DNS) or a DoS attack. The current evidence is insufficient to classify the flow as an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 115.987,
+  "joules": 2876.324,
+  "net_joules": 2516.448,
+  "input_tokens": 9022,
+  "output_tokens": 821,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.068,
+  "llm_seconds": 115.571,
+  "peak_rss_mb": 10999.9
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "case_id": "case17",
+ "record_id": "r1557999",
+ "investigation_id": "case17-lean-20261218T234936",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "explanation": "The flow shows service=dns and dst_port=5353, which are typical of benign DNS queries. The SHAP3 values for service=dns (+1.884) and src_bpp=166.0 (+1.179) strongly support the benign class. The zero data transfer and zero duration are consistent with a short-lived, normal DNS discovery or mDNS query, not an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour matches a benign DNS query.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts 'dos' but includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP3 shows strong positive contributions from service=dns and src_bpp, supporting the benign class.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The flow has zero data transfer and zero duration, which is atypical for attacks but consistent with a benign, one-off DNS probe.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes 'benign', which contradicts the prediction of 'dos'.",
+  "The search_knowledge tool is unavailable, so no direct knowledge about Zeek conn_state=S0 with service=dns is accessible to validate the benign interpretation.",
+  "The flow has zero duration and zero data transfer, which may be a red flag, but such values are common in benign DNS or mDNS queries and are not indicative of an attack.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. This flow is consistent with a benign DNS query and is not indicative of an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 121.415,
+  "joules": 3013.911,
+  "net_joules": 2431.179,
+  "input_tokens": 10501,
+  "output_tokens": 893,
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "tool_seconds": 0.069,
+  "llm_seconds": 120.922,
+  "peak_rss_mb": 6104.4
+ }
+}

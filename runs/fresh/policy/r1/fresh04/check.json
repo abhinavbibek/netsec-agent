@@ -1,0 +1,80 @@
+{
+ "investigation_id": "fresh04-policy-20261219T133257",
+ "case_id": "fresh04",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a DOS attack with high confidence (score 1.0 vs. benign 1.26e-05), and the conformal set is single-class ['dos'].",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTO, which is a half-open TCP connection. This is not a typical indicator of a DOS attack, as RSTO is commonly seen in legitimate traffic such as DNS queries or service discovery.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow shows zero data transfer (src_bytes=0.0, dst_bytes=0.0) and low src_bpp (40.0), which is consistent with a benign DNS query and not with a volumetric or sustained DOS attack.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model explanation shows a strong positive contribution from src_bpp=40.0 (+2.03) and conn_state=RSTO (+1.584), which are features that may be misaligned with a DOS attack. The absence of data transfer (files_total_bytes=0.0) and low packet counts (src_pkts=6) are not typical of a sustained attack and contradict the model's prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed dst_port=22 is unusual for a DNS query (which uses port 53), and this may indicate a misclassification or a misaligned service detection. However, KB6 notes that DNS over UDP uses port 53, and port 22 is typically used for SSH, which is not a DNS service.",
+   "evidence": [
+    "OBS2",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTO, combined with zero byte counts and a dst_port of 22, is consistent with a DNS query initiated by a client to a server. KB4 and KB5 describe RSTO as a half-open connection that may occur during legitimate DNS or service discovery traffic. KB6 notes that DNS over UDP uses port 53 and has no TCP state, but the observed flow shows a TCP connection with RSTO, which may be a misclassification or a benign service interaction. The absence of data transfer (src_bytes=0.0, dst_bytes=0.0) and low src_bpp (40.0) aligns with benign DNS queries, which are common and typically short-lived.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

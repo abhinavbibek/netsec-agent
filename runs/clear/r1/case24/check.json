@@ -1,0 +1,69 @@
+{
+ "investigation_id": "case24-clear-20261219T221142",
+ "case_id": "case24",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior matches expected benign traffic patterns.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'dos' as the top class, but with a small score advantage (0.41 vs 0.3758) and includes 'benign' in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP analysis supports the benign classification, with positive contributions from service=dns, dst_port=53, and http_status_error=0, which are consistent with normal DNS traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge confirms that conn_state=SF with DNS over UDP is a standard, expected flow and not indicative of attack behavior.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed flow shows DNS over UDP on port 53 with conn_state=SF, which is a normal and expected behavior for benign DNS queries. Zeek documentation confirms that SF indicates normal establishment and termination, and that UDP DNS traffic on port 53 is common and benign in context. This supports the interpretation that the flow is part of standard network operations.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

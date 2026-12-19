@@ -1,0 +1,86 @@
+{
+ "case_id": "case07",
+ "record_id": "r1277734",
+ "investigation_id": "case07-base-20261218T204202",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "explanation": "The observed conn_state value 'S1' in OBS1 corresponds to 'Connection established, not terminated' as defined in KB4. This state is common in benign traffic, and the absence of byte counts in the summary (as noted in KB4) is consistent with a normal, established connection. The history field 'Sh' in OBS1 indicates a handshake (h) followed by a data packet (s), which is typical of legitimate TCP connections. The flow's duration, packet counts, and byte transfers are within benign percentiles (e.g., src_pkts percentile 23.0, dst_pkts 39.0), and no errors or RSTs are present. This suggests the flow is benign, possibly a legitimate service (e.g., DNS or NTP) using port 443."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow exhibits a conn_state of S1, which is defined in KB4 as 'Connection established, not terminated', a state that is common in benign traffic and not indicative of an attack.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a 'dos' attack with a score of 0.9511 (DET2), but this is contradicted by the SHAP3 contributions, which show that 'conn_state' (S1) has a positive contribution (1.626) that supports the benign state, while 'src_bpp' (52.0) and 'src_pkts' (4) have negative contributions that oppose the attack class.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The flow's duration (16.27), packet counts (src_pkts=4, dst_pkts=12), and byte transfers (src_bytes=0.0, dst_bytes=0.0) are within benign percentiles (e.g., duration percentile 41.8, src_pkts percentile 23.0), indicating ordinary behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The history field 'Sh' in OBS1 indicates a handshake (h) followed by a data packet (s), which is consistent with a normal TCP connection as described in KB5, and not indicative of probing or denial-of-service behavior.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The absence of RST, FIN, or error flags in the flow, and the lack of any payload or file transfer (files_total_bytes=0.0), as noted in KB6, suggests no abnormal termination or half-open connection, which is typical of benign services.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The detector's prediction of 'dos' (DET2) is based on a model that may not account for the specific benign context of a normal TCP connection with S1 state, as defined in KB4.",
+  "The SHAP3 contributions show that features like 'conn_state' and 'service' are positively contributing to the benign class, contradicting the model's prediction of 'dos'.",
+  "The flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which may indicate a legitimate service (e.g., DNS, NTP) that only establishes a connection without transferring data, as supported by KB4 and KB5.",
+  "The model's class scores (e.g., benign=0.04886) are low, and the conformal set is only ['dos'], yet the observed values are within benign ranges, suggesting a misalignment between model behavior and real-world traffic patterns."
+ ],
+ "recommended_response": "Human review is required to reconcile the model's prediction of a 'dos' attack with the actual benign characteristics of the flow, including the S1 connection state, handshake history, and absence of data transfer. Without further context (e.g., source IP, destination service, or traffic pattern over time), the evidence is insufficient to confirm an attack.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 346.359,
+  "joules": 8567.543,
+  "net_joules": 7492.883,
+  "input_tokens": 14709,
+  "output_tokens": 1309,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.075,
+  "llm_seconds": 345.931,
+  "peak_rss_mb": 9602.0
+ }
+}

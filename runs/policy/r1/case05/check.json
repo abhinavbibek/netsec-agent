@@ -1,0 +1,70 @@
+{
+ "investigation_id": "case05-policy-20261219T155241",
+ "case_id": "case05",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 1,
+ "cited_ids": 9,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a dos attack with high confidence (score 0.991) and a single-class conformal set ['dos'], indicating a strong model signal for a DoS attack.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is RSTO, which is a normal termination state in Zeek and is common in benign traffic, as documented in KB4 and KB5.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP explanation shows a strong positive contribution from RSTO (+1.728), which is consistent with a benign connection termination, and a small negative contribution from src_pkts=4 (-0.1966), which is not indicative of an attack.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The attack mechanism described in KB6 (Slowloris) involves establishing multiple connections with incomplete HTTP requests, which would typically show a higher number of packets or sustained connection attempts. This flow has only 4 source packets and terminates early, which does not match the expected behavior of a Slowloris attack.",
+   "evidence": [
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [4.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state RSTO is a normal termination state in Zeek, documented in KB4 and KB5 as part of standard connection behavior. In benign traffic, RSTO occurs during normal connection termination and is not indicative of an attack. The observed flow has no data transfer (src_bytes=0.0, dst_bytes=0.0), which is consistent with a short-lived connection, and the service is unknown (service=-), which is common in benign or background traffic. This suggests the flow may represent a normal connection attempt that was terminated early, rather than an attack.",
+   "evidence": [
+    "OBS2",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

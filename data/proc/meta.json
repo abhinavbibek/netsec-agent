@@ -1,0 +1,90 @@
+{
+ "source": "kaggle netslabdemo/netslab-5g-oran-idd (Network_Dataset.csv)",
+ "md5": "68d0a0c964a1134aca5bd1a287170315",
+ "raw_rows": 1723817,
+ "unique_rows": 829892,
+ "seed": 42,
+ "features": [
+  "duration",
+  "src_bytes",
+  "dst_bytes",
+  "missed_bytes",
+  "src_pkts",
+  "src_ip_bytes",
+  "dst_pkts",
+  "dst_ip_bytes",
+  "http_trans_depth",
+  "files_total_bytes",
+  "is_GET_mthd",
+  "http_status_error",
+  "is_file_transfered",
+  "dst_port",
+  "ip_proto",
+  "proto",
+  "service",
+  "conn_state",
+  "src_bpp",
+  "dst_bpp",
+  "pkt_ratio",
+  "byte_ratio",
+  "hist_len",
+  "o_syn",
+  "r_syn",
+  "o_synack",
+  "r_synack",
+  "o_ack",
+  "r_ack",
+  "o_data",
+  "r_data",
+  "o_fin",
+  "r_fin",
+  "o_rst",
+  "r_rst",
+  "o_retx",
+  "r_retx",
+  "o_zwin",
+  "r_zwin",
+  "o_badsum",
+  "r_badsum",
+  "o_odd",
+  "r_odd",
+  "o_multi",
+  "r_multi",
+  "o_gap",
+  "r_gap",
+  "flipped"
+ ],
+ "dropped": [
+  "uid",
+  "src_ip",
+  "dst_ip",
+  "src_port"
+ ],
+ "merge": {
+  "ddos": "dos"
+ },
+ "counts": {
+  "train": {
+   "dos": 290109,
+   "web": 110903,
+   "probe": 109705,
+   "benign": 54086,
+   "bruteforce": 16221
+  },
+  "val": {
+   "dos": 62149,
+   "web": 23763,
+   "probe": 23485,
+   "benign": 11598,
+   "bruteforce": 3471
+  },
+  "test": {
+   "dos": 62122,
+   "web": 23737,
+   "probe": 23503,
+   "benign": 11589,
+   "bruteforce": 3451
+  }
+ },
+ "conflicting_vectors": 3747
+}

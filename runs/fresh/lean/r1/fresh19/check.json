@@ -1,0 +1,73 @@
+{
+ "investigation_id": "fresh19-lean-20261219T150257",
+ "case_id": "fresh19",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 12,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior shows a benign connection with dst_port=8080 and conn_state=SF, which is consistent with a normal service flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts benign with a score of 0.3522 and includes bruteforce in its conformal set, indicating uncertainty.",
+   "evidence": [
+    "DET2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "SHAP3 shows strong support for benign, with contributions from src_bpp, dst_port, and conn_state=SF, while SHAP6 shows higher contributions for bruteforce, but these are inconsistent with attack patterns.",
+   "evidence": [
+    "SHAP3",
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Knowledge confirms that conn_state=SF with dst_port=8080 is consistent with a normal service, such as a local application, not an attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": false,
+   "issues": [
+    "numbers not in cited evidence [8080.0]"
+   ]
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows a TCP connection with dst_port=8080, conn_state=SF, and duration below benign p05. While the model assigns significant SHAP contributions to bruteforce (e.g., src_bpp=79.09 +1.245, dst_port=8080 +1.022), these features are not typical of brute-force attacks. SHAP3 shows strong support for benign (e.g., src_bpp=79.09 +0.5296), and the absence of http_status_error=0 (normal) and low duration (0.000467) contradicts attack patterns. KB4 and KB5 confirm that conn_state=SF with dst_port=8080 is consistent with a normal service, such as a local application, not an attack.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "SHAP6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

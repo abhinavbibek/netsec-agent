@@ -1,0 +1,86 @@
+{
+ "case_id": "fresh04",
+ "record_id": "r0033655",
+ "investigation_id": "fresh04-lean-20261219T133008",
+ "config": "lean",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed connection state RSTO and destination port 22 are consistent with normal SSH service termination. Zeek documentation (KB4) states that RSTO occurs during connection attempts with no reply, and KB5 clarifies that port 22 is typically used for SSH, which is a benign service. The low src_bpp and short duration are within normal ranges for such service interactions, suggesting this flow is a legitimate termination rather than an attack."
+  }
+ ],
+ "assessment_confidence": "low",
+ "decision": "insufficient_evidence",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is RSTO (OBS1), which is a normal termination event in TCP connections, as documented in Zeek's conn_state values (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 22 (OBS1) is a standard SSH service port, and its use in a TCP connection is benign, as confirmed by Zeek documentation (KB5).",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a 'dos' class (DET2) with a score of 1.0, but the benign class score is extremely low (1.261e-05), indicating a strong model bias toward attack classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation for the benign class shows that duration (0.002995) and src_pkts (6) contribute positively, while src_bpp (40.0) contributes negatively, indicating that the model may be overemphasizing low bandwidth as a sign of attack, which is not consistent with normal SSH termination behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The model's prediction of 'dos' is not supported by the observed values, which align with normal service behavior, and the benign explanation is consistent with Zeek's documentation on SSH and connection states (KB4, KB5).",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only 'dos', but the observed values (RSTO, port 22, low src_bpp) are typical of normal service termination, not an attack.",
+  "The SHAP contributions show that low src_bpp is a negative factor for benign, but this value is below the benign p05 (1.0) and is not indicative of malicious behavior.",
+  "The model may be overfit to attack patterns due to training data bias, and no evidence of probing, brute-force, or web attack indicators is present in the flow record."
+ ],
+ "recommended_response": "Human review is required to assess whether the flow represents a legitimate service termination or a misclassified attack. The model's prediction of 'dos' is not justified by the observed values or the known behavior of SSH service on port 22.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 167.174,
+  "joules": 4114.702,
+  "net_joules": 3606.669,
+  "input_tokens": 9045,
+  "output_tokens": 1070,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.1,
+  "llm_seconds": 166.68,
+  "peak_rss_mb": 4642.1
+ }
+}

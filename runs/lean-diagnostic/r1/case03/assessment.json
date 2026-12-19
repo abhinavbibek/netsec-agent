@@ -1,0 +1,82 @@
+{
+ "case_id": "case03",
+ "record_id": "r1563486",
+ "investigation_id": "case03-lean-20261218T231416",
+ "config": "lean",
+ "run_type": "diagnostic",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "search_knowledge"
+ ],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1: service=dns (benign share 0.216)",
+    "OBS1: conn_state=SF (benign share 0.844)",
+    "OBS1: dst_port=53 (benign share 0.207)"
+   ],
+   "explanation": "DNS queries with conn_state=SF are standard and benign. The observed values align with normal DNS traffic, which is expected in a networked environment. No anomalous behavior is present."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The flow shows a DNS query with standard characteristics.",
+   "evidence": [
+    "OBS1: service=dns (benign share 0.216)",
+    "OBS1: dst_port=53 (benign share 0.207)",
+    "OBS1: conn_state=SF (benign share 0.844)"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model confidently predicts benign with high score.",
+   "evidence": [
+    "DET2: scores benign 0.9934, dos 0.00429, bruteforce 0.001897",
+    "DET2: conformal set ['benign']"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions support benign classification, with strong positive values for dns service and dst_port=53.",
+   "evidence": [
+    "SHAP3: service=dns +1.892",
+    "SHAP3: dst_port=53 +0.7348",
+    "SHAP3: dst_bpp=124.0 +0.9183"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed behavior is consistent with normal DNS traffic, and no features indicate an attack.",
+   "evidence": [
+    "OBS1: duration=0.003843 (normal)",
+    "OBS1: src_bytes=72.0 (normal)",
+    "OBS1: dst_bytes=192.0 (normal)"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The search_knowledge tool was unavailable, so no knowledge passage was retrieved to validate the meaning of conn_state=SF or DNS in context.",
+  "The detector's conformal set contains only benign, but no alternative benign service or flow was observed to validate the specificity of the prediction.",
+  "required evidence missing from: search_knowledge"
+ ],
+ "recommended_response": "No action required. This flow is consistent with normal DNS traffic and is classified as benign.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 121.678,
+  "joules": 3021.75,
+  "net_joules": 2437.756,
+  "input_tokens": 8543,
+  "output_tokens": 918,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.06,
+  "llm_seconds": 121.268,
+  "peak_rss_mb": 8446.3
+ }
+}

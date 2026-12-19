@@ -1,0 +1,102 @@
+{
+ "case_id": "case01",
+ "record_id": "r1595575",
+ "investigation_id": "case01-clear-20261219T205541",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "explanation": "The observed conn_state=SF and service=http are consistent with benign HTTP traffic. However, KB5 describes Slowloris as an attack that establishes multiple connections with incomplete HTTP requests, which would show abnormal connection states or payload patterns. No such anomalies are present in this flow, so this is not an attack."
+  },
+  {
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "explanation": "KB6 notes that UDP traffic has no concept of connection state, and SF is used in TCP. This confirms that SF in TCP is a valid and expected state, not an anomaly. Thus, the observed value is consistent with normal behavior, not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is SF, which in Zeek denotes normal establishment and termination of a TCP connection, as documented in KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts benign with a score of 1.0 and a conformal set of ['benign'], indicating high confidence in the benign classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show that features such as http_trans_depth=20, dst_bpp=1708.0, files_total_bytes=10290.0, byte_ratio=31.5, and dst_bytes=1418000.0 push toward the benign class, with no features opposing it.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The service is HTTP and the destination port is 80, which are common in benign traffic as per OBS1 and KB4.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The flow duration, packet counts, and byte counts are within normal ranges, consistent with benign traffic patterns.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "KB5 describes Slowloris as an attack that uses incomplete HTTP requests to exhaust server resources, but this flow shows a normal connection state and payload pattern, so it does not match the attack profile.",
+   "evidence": [
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "KB6 clarifies that SF is a valid and expected state in TCP, and that UDP traffic lacks connection state, reinforcing that SF in TCP is not anomalous.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set contains only benign, but no feature-level analysis was performed to rule out subtle anomalies such as retransmission patterns or payload structure that might indicate probing or brute-force attempts. A deeper inspection of HTTP headers or request/response structure would be needed to detect such attacks.",
+  "The flow record is a single connection; a single benign flow does not constitute a pattern or trend, and thus cannot rule out a broader attack in progress. This limits the ability to infer attack intent from one record alone."
+ ],
+ "recommended_response": "No action required. The flow is consistent with normal, benign HTTP traffic and shows no signs of attack. The connection state, service, and traffic metrics align with expected behavior in a standard web service.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 309.067,
+  "joules": 7683.472,
+  "net_joules": 6271.044,
+  "input_tokens": 19404,
+  "output_tokens": 1618,
+  "llm_calls": 10,
+  "tool_calls": 6,
+  "tool_seconds": 0.103,
+  "llm_seconds": 308.337,
+  "peak_rss_mb": 4731.9
+ }
+}

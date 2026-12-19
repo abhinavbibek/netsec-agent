@@ -1,0 +1,91 @@
+{
+ "case_id": "case19",
+ "record_id": "r1419428",
+ "investigation_id": "case19-policy-20261219T163946",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "incomplete",
+ "stop_reason": "agent_done",
+ "missing_tools": [
+  "inspect_traffic"
+ ],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "SHAP2",
+    "CF3",
+    "KB4"
+   ],
+   "explanation": "The model predicts a conformal set ['benign', 'bruteforce'] with a strong SHAP contribution from service=dns (+1.434) and src_bpp=81.0 (+1.65). A what-if test resetting src_bpp and src_bytes to benign median shifts the prediction to dos (0.6425), suggesting these features are not uniquely indicative of an attack. Knowledge (KB4) confirms that DNS over UDP using port 53 is a standard service, and conn_state=SF is normal for DNS, as UDP lacks state, and SF is the standard state for established connections. This indicates the flow is consistent with benign DNS traffic."
+  },
+  {
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "explanation": "The detector's conformal set includes both benign and bruteforce, and the SHAP contribution for bruteforce is driven by service=dns and src_bpp. However, the what-if test shows that when these features are reset to benign median, the prediction shifts to dos, indicating that the observed values are not sufficient to classify the flow as bruteforce. This suggests the model may be overfitting or misweighting features in the absence of actual attack patterns."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "benign",
+ "human_review": true,
+ "key_findings": [
+  {
+   "claim": "The observed service is DNS, which is a standard background service, and conn_state=SF is normal for DNS traffic as documented in Zeek's protocol specifications.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's prediction of bruteforce is driven by service=dns and src_bpp=81.0, but the SHAP contribution for these features is not sufficient to justify a classification as bruteforce.",
+   "evidence": [
+    "SHAP2",
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "A what-if test resetting src_bpp and src_bytes to benign median shifts the prediction to dos (0.6425), indicating that the observed values are not uniquely indicative of an attack.",
+   "evidence": [
+    "CF3",
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The detector's conformal set includes both benign and bruteforce, but the observed values align with standard DNS behavior, and no feature contradicts a benign classification.",
+   "evidence": [
+    "DET1",
+    "SHAP2",
+    "CF3"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes multiple classes ('benign', 'bruteforce'), which reduces confidence in a single classification without further validation.",
+  "The SHAP contributions do not represent real-world causality, and the model may be sensitive to feature scaling or distribution shifts.",
+  "No direct observation of attack patterns (e.g., repeated requests, high packet rate) is present in this single flow record.",
+  "required evidence missing from: inspect_traffic"
+ ],
+ "recommended_response": "No action required. The flow is consistent with normal DNS traffic and no attack indicators are present.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 216.413,
+  "joules": 5381.981,
+  "net_joules": 4918.871,
+  "input_tokens": 14589,
+  "output_tokens": 1330,
+  "llm_calls": 8,
+  "tool_calls": 4,
+  "tool_seconds": 0.122,
+  "llm_seconds": 215.843,
+  "peak_rss_mb": 4642.4
+ }
+}

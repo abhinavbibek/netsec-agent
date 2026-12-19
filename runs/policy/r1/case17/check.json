@@ -1,0 +1,76 @@
+{
+ "investigation_id": "case17-policy-20261219T163227",
+ "case_id": "case17",
+ "hash_chain_ok": true,
+ "required_tools_ok": false,
+ "missing_tools": [
+  "inspect_traffic"
+ ],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 5,
+ "unsupported_claims": 1,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicted bruteforce with a conformal set including benign and bruteforce (DET1), but this prediction is contradicted by the observed values and background knowledge.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed service=dns, dst_port=5353, duration=0.0, and src_bpp=166 are consistent with standard multicast DNS (mDNS) traffic, a benign service used for local device discovery.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": false,
+   "issues": [
+    "observed claim without OBS/CF evidence"
+   ]
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contribution for bruteforce is driven by features such as src_bpp=166 and service=dns, which are typical of normal DNS queries and not indicative of brute-force attempts.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The detector's prediction of bruteforce is invalid because no attack behavior\u2014such as repeated attempts, high packet ratio, or error responses\u2014is present in this flow.",
+   "evidence": [
+    "SHAP2",
+    "CF3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed values\u2014service=dns, dst_port=5353, duration=0.0, src_bpp=166\u2014are consistent with multicast DNS (mDNS) traffic, as defined in RFC 6762 and supported by Zeek documentation. mDNS is a standard background service used for local device discovery in networks, and such flows are common and benign in normal operation. This interpretation is supported by KB4, which specifies that DNS queries for names ending in '.local.' are sent over UDP port 5353 using mDNS, and KB5/KB6 clarify that Zeek identifies such connections as DNS over UDP with conn_state SF, which is typical for benign service interactions.",
+   "evidence": [
+    "SHAP2",
+    "KB4",
+    "KB5",
+    "KB6"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": false
+}

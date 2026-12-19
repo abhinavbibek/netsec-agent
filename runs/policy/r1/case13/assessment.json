@@ -1,0 +1,91 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-policy-20261219T162008",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB5",
+    "OBS6"
+   ],
+   "explanation": "The connection used DNS over UDP on port 53, which is a benign service. The observed conn_state=OTH and duration=212.0 are atypical for DNS, but UDP has no TCP state, and DNS is commonly benign. This suggests the flow may be a legitimate service, not a web attack."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a web attack with high confidence.",
+   "evidence": [
+    "DET1",
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The observed duration of 212.0 is significantly above the benign p95 (95.7%) and median (16.52), indicating prolonged activity consistent with web traffic.",
+   "evidence": [
+    "OBS6",
+    "SHAP2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The connection state OTH is rare in benign traffic (0.0149 share) but is valid in Zeek and consistent with web traffic patterns.",
+   "evidence": [
+    "OBS6",
+    "KB3"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The destination port 443 is typical for web services and is consistent with the web attack classification.",
+   "evidence": [
+    "OBS6",
+    "SHAP2"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model's SHAP contributions show strong support for the web class, with positive contributions from duration, src_bpp, dst_pkts, and conn_state=OTH, indicating alignment with web attack features.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state OTH is defined in Zeek as a half-open or abnormal connection, which is a known characteristic of web traffic, not a contradiction to benign activity.",
+   "evidence": [
+    "KB3",
+    "KB4"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow uses port 443, which is common in benign web services, and the duration is long but not necessarily indicative of attack. DNS over UDP (KB5) is a benign service, and the presence of such a flow may suggest a legitimate connection, though not directly contradicting the web attack classification.",
+  "The detector's conformal set is single-class ('web'), and no observation contradicts the web attack profile in terms of protocol or port. However, the connection state OTH is rare in benign traffic, and its presence may indicate a half-open connection, which could be a sign of a DoS or probe, but the model does not assign such a class."
+ ],
+ "recommended_response": "Block or monitor the flow as a potential web attack, given the prolonged duration and connection state OTH, which are consistent with web traffic patterns. However, due to the possibility of legitimate DNS traffic, further context (e.g., source IP, request content) is needed to confirm the attack intent.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 196.828,
+  "joules": 4898.246,
+  "net_joules": 4478.665,
+  "input_tokens": 12517,
+  "output_tokens": 1213,
+  "llm_calls": 7,
+  "tool_calls": 4,
+  "tool_seconds": 0.086,
+  "llm_seconds": 196.318,
+  "peak_rss_mb": 4657.2
+ }
+}

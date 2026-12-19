@@ -1,0 +1,83 @@
+{
+ "investigation_id": "case24-base-20261219T031602",
+ "case_id": "case24",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 16,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 6,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": true,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection is a DNS UDP flow with normal establishment and termination (conn_state SF), which is a standard benign behavior.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of 'dos' is not supported by strong positive contributions from features, and 'benign' is in the conformal set with strong SHAP support.",
+   "evidence": [
+    "DET2",
+    "SHAP3",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that SF in UDP context means normal establishment and termination, and DNS over UDP on port 53 is a standard, benign service.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The flow has no signs of attack, such as errors, high packet rates, or file transfers, and all values are within benign percentiles.",
+   "evidence": [
+    "OBS1",
+    "SHAP7"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The flow shows a DNS UDP connection with conn_state SF and dst_port 53, which is a common benign service. Zeek documentation confirms that SF in UDP context means normal establishment and termination, and DNS over UDP on port 53 is a standard, benign traffic pattern. The model assigns a high score to 'dos' but includes 'benign' in its conformal set, indicating uncertainty. SHAP contributions for 'benign' show strong support from service, dst_port, and byte-related features, while opposing contributions from conn_state and src_bpp are outweighed by these supports. This indicates that the benign interpretation is well-supported by both observed values and model behavior.",
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The detector's conformal set includes 'bruteforce' and 'dos' alongside 'benign', and the SHAP explanation for 'benign' shows strong positive contributions from service, dst_port, and byte_ratio. However, the model's prediction for 'dos' is not supported by any feature with a significant positive contribution. KB5 clarifies that SF is a normal state for UDP connections, and the absence of any anomalous behavior (e.g., high packet rate, large byte transfer, or error codes) further supports benignity. This suggests that the model may be misaligned or overfitting to a general 'dos' category without specific indicators of attack.",
+   "evidence": [
+    "DET2",
+    "SHAP7",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

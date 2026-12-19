@@ -1,0 +1,88 @@
+{
+ "investigation_id": "case10-lean-20261219T012629",
+ "case_id": "case10",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 13,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed behavior shows a standard SSL connection with conn_state=SF and dst_port=443, which is typical of legitimate web traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts a bruteforce attack with high confidence (score 0.8913), but SHAP analysis shows no significant support for the benign class, with only minor contributions from dst_port=443 and http_status_error=0.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The presence of conn_state=SF in a service=ssl flow is consistent with a benign, legitimate connection as documented in Zeek's Conn::Info record (KB4).",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model's prediction of bruteforce is not supported by the observed features or SHAP contributions, which show no signs of repeated attempts, high packet rates, or error codes typical of brute-force attacks.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Background services such as DNS over UDP (KB5) may appear in normal traffic, and the absence of anomalous patterns in this flow suggests it is not an attack.",
+   "evidence": [
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state=SF and service=ssl are consistent with a legitimate SSL/TLS connection. Zeek documentation (KB4) confirms that SF indicates normal establishment and termination of a TCP connection, which is typical for secure web services like HTTPS. This behavior is expected in benign traffic, such as a user browsing a website.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The model predicts 'bruteforce' with a score of 0.8913, but SHAP analysis shows only minimal support for the benign class, with contributions of -1.748 (rst), -0.7183 (duration), +0.5066 (dst_port=443), and +0.4818 (http_status_error=0). The absence of any significant positive SHAP contribution for features associated with brute-force attacks (e.g., repeated connection attempts, high packet rate, or error codes) suggests the model's prediction may not align with actual observed behavior.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

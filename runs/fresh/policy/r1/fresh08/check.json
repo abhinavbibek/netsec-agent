@@ -1,0 +1,85 @@
+{
+ "investigation_id": "fresh08-policy-20261219T135611",
+ "case_id": "fresh08",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 10,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 7,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "model",
+   "claim": "The detector predicts a probe attack with high confidence.",
+   "evidence": [
+    "DET1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model attributes strong positive contributions to the probe class from short duration (2e-06), low src_bpp (44.0), and low src_ip_bytes (88), which are consistent with probing behavior.",
+   "evidence": [
+    "SHAP2"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The observed duration (2e-06) is below the benign p05 (median 16.52, percentile 0.0), and src_bpp (44.0) is below the benign p05 (median 150.0, percentile 2.0), indicating atypical behavior consistent with probing.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The destination port 904 is within the benign share, which does not contradict the probe classification, as such ports can be used in reconnaissance.",
+   "evidence": [
+    "OBS6"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "The Zeek connection state 'SF' indicates a normal TCP handshake and termination, which is consistent with a legitimate connection, not a probing attack.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "DNS over UDP on port 53 is a benign service, and the protocol-level state history (e.g., 's', 'h', 'a', 'f') indicates a standard connection lifecycle, suggesting the flow may represent a legitimate DNS query.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The connection state is recorded as 'SF' (established and terminated), which is consistent with a normal TCP handshake. DNS over UDP on port 53 is a benign service, and the protocol-level state history (e.g., 's', 'h', 'a', 'f') indicates a standard connection lifecycle. This suggests the flow may represent a legitimate DNS query rather than a probing attack.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

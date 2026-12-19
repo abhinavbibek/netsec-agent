@@ -1,0 +1,83 @@
+{
+ "case_id": "case09",
+ "record_id": "r0499172",
+ "investigation_id": "case09-policy-20261219T160706",
+ "config": "policy",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "KB4",
+    "KB8"
+   ],
+   "explanation": "dst_port=8042 is not a standard web port and is not used by common benign services like DNS (port 53) or mDNS (port 5353). However, it could be a misconfigured service or a local application, which may explain why it appears in benign traffic. KB4 and KB8 describe DNS and mDNS, which are benign services, but do not cover port 8042, so this port may not be inherently malicious."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The detector predicts a probe attack with high confidence, as indicated by DET1: probe score 1.0, dos 2.287e-06, benign 1.377e-07; conformal set ['probe'].",
+   "evidence": [
+    "DET1"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP analysis shows strong contributions to the probe prediction: duration=9.2e-05 (below benign p05, median 16.52, pct 0.5), conn_state=REJ (benign share 0.00022), src_bpp=44.0 (below benign p05, median 150.0, pct 2.0), dst_port=8042 (benign share 0.0).",
+   "evidence": [
+    "SHAP2",
+    "OBS9"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The connection state REJ (REJECTED) indicates a connection attempt with no reply, which is consistent with probing behavior as described in KB3 and KB5.",
+   "evidence": [
+    "KB3",
+    "KB5"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The destination port 8042 is outside the benign distribution and is not associated with standard benign services like DNS or mDNS, which are known to use ports 53 and 5353 respectively (KB4, KB8). This port is more likely to be used in active scanning, as described in KB6 and KB7.",
+   "evidence": [
+    "KB6",
+    "KB7",
+    "KB8"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The observed duration and src_bpp are below benign percentiles, indicating a short-lived, low-bandwidth connection, consistent with a probing attack.",
+   "evidence": [
+    "OBS9"
+   ],
+   "type": "observed"
+  }
+ ],
+ "limitations": [
+  "The port 8042 is not explicitly defined in known benign services, and its use in this context could be due to a misconfigured local service or a legitimate application, which introduces uncertainty about whether the flow is truly malicious.",
+  "The detector's conformal set is single-class, but the model's prediction is based on features that are not always unique to attacks\u2014such as short duration or REJ state, which can also appear in benign traffic under rare conditions."
+ ],
+ "recommended_response": "Block traffic from the source IP on port 8042 and monitor for further probing attempts. Implement rate limiting on connections with REJ state and short duration to mitigate potential scanning behavior.",
+ "severity": "medium",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 200.928,
+  "joules": 4977.135,
+  "net_joules": 4536.489,
+  "input_tokens": 15818,
+  "output_tokens": 1193,
+  "llm_calls": 8,
+  "tool_calls": 5,
+  "tool_seconds": 0.069,
+  "llm_seconds": 200.4,
+  "peak_rss_mb": 5598.3
+ }
+}

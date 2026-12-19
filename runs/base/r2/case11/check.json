@@ -1,0 +1,98 @@
+{
+ "investigation_id": "case11-base-20261219T012902",
+ "case_id": "case11",
+ "hash_chain_ok": true,
+ "required_tools_ok": true,
+ "missing_tools": [],
+ "failed_calls": 0,
+ "cited_ids": 15,
+ "unresolved_ids": 0,
+ "ids_resolve": true,
+ "pasted_ids": 0,
+ "claims": 8,
+ "unsupported_claims": 0,
+ "kb_cited": true,
+ "followup_ok": null,
+ "detail": [
+  {
+   "kind": "observed",
+   "claim": "The observed connection state is SF, which is common in benign traffic and indicates normal establishment and termination.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The service is FTP on port 21, which is a legitimate service and rare in benign traffic only in specific contexts.",
+   "evidence": [
+    "OBS1",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The model predicts 'bruteforce' with high confidence, supported by SHAP contributions from service=ftp, dst_port=21, and src_bpp.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "model",
+   "claim": "The SHAP contributions show that features like service=ftp and dst_port=21 are positively contributing to the 'bruteforce' prediction, but these are also common in legitimate FTP traffic.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The benign reference shows that all observed values (e.g., duration, bytes, packets) fall within benign percentiles, indicating no deviation from normal behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "knowledge",
+   "claim": "Zeek documentation confirms that SF with FTP indicates normal connection behavior, and that such flows are not inherently malicious.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "observed",
+   "claim": "The absence of error status (http_status_error=0) and abnormal packet patterns supports a benign interpretation.",
+   "evidence": [
+    "OBS1",
+    "SHAP3"
+   ],
+   "supported": true,
+   "issues": []
+  },
+  {
+   "kind": "alternative",
+   "claim": "The observed conn_state SF and service ftp are consistent with normal FTP connections, as documented in Zeek's conn_state values and DNS/FTP context. Zeek's SF state indicates normal establishment and termination, which is typical for legitimate services like FTP. The history field 'ShAdtDTaFf' and dst_port 21 are common in benign FTP traffic, and no error status or abnormal packet patterns are present. This supports a benign interpretation of the flow.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "supported": true,
+   "issues": []
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,78 @@
+{
+ "case_id": "case18",
+ "record_id": "r1561140",
+ "investigation_id": "case18-clear-20261219T215323",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": true,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "DET2",
+    "SHAP3",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The observed flow shows a DNS UDP query on port 53 with conn_state SF, which is standard for DNS traffic. The detector includes 'benign' in its conformal set and assigns it a score of 0.2678, with SHAP contributions indicating strong support from service=dns, dst_port=53, and http_status_error=0. KB4 and KB5 confirm that DNS over UDP with conn_state SF is a legitimate, common benign service, and that SF reflects normal establishment and termination. This supports the interpretation that the flow is benign and not an attack."
+  }
+ ],
+ "assessment_confidence": "high",
+ "decision": "benign",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed behaviour matches standard DNS traffic.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The model predicts a class with a score of 0.2678 for benign, and includes benign in its conformal set.",
+   "evidence": [
+    "DET2",
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show strong support for benign, with positive contributions from service=dns, dst_port=53, and http_status_error=0.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "Knowledge confirms that DNS over UDP with conn_state SF is a standard, legitimate flow and that SF indicates normal establishment and termination.",
+   "evidence": [
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The detector's conformal set includes both benign and bruteforce, indicating uncertainty. This uncertainty is not resolved by the SHAP or knowledge evidence, which support benign. However, the detector's prediction is not decisive due to the shared conformal set.",
+  "The flow is a single record; a single benign flow does not establish the presence of an attack, and no other flows are provided for comparison."
+ ],
+ "recommended_response": "No action required. This is a standard DNS query and is benign.",
+ "severity": "none",
+ "suspected_class": "none",
+ "usage": {
+  "seconds": 128.114,
+  "joules": 3180.127,
+  "net_joules": 2904.428,
+  "input_tokens": 9782,
+  "output_tokens": 813,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.064,
+  "llm_seconds": 127.697,
+  "peak_rss_mb": 6601.5
+ }
+}

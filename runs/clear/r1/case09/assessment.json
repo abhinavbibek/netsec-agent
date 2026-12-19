@@ -1,0 +1,105 @@
+{
+ "case_id": "case09",
+ "record_id": "r0499172",
+ "investigation_id": "case09-clear-20261219T212405",
+ "config": "clear",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "followup_done": null,
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "explanation": "The connection state REJ and destination port 8042 are observed, and Zeek documentation indicates that conn_state=REJ typically occurs during connection attempts. KB5 notes that DNS over UDP uses port 53, and while port 8042 is uncommon, it is not ruled out for internal services. A benign explanation could be a short-lived internal service or diagnostic tool using a non-standard port, especially if the flow is part of a local network service discovery or configuration."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The observed connection state is REJ, which is rare in benign traffic (0.0% of benign flows) and indicates a rejected connection attempt.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts a probe with a score of 1.0, and the conformal set contains only 'probe', indicating high confidence in this classification.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The SHAP explanation shows that duration (9.2e-05), conn_state=REJ, src_bpp=44.0, dst_port=8042, and src_ip_bytes=88 contribute positively to the probe prediction, with no opposing features.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The destination port 8042 is rare in benign traffic (0.0% of benign flows), and such non-standard ports are often used in probing or attack activity.",
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The short duration (9.2e-05) is below the 5th percentile of benign flows (median 16.52), indicating an atypical flow that is inconsistent with normal service behavior.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The probe classification is supported by the SHAP contributions, which show that the duration, connection state, and source bandwidth are key drivers of the prediction, consistent with probing behavior.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The attack technique of probing is consistent with known attack patterns such as Slowloris, which establishes multiple connections with incomplete HTTP headers to exhaust server resources, as described in KB6.",
+   "evidence": [
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The use of a non-standard port (8042) and a rejected connection (REJ) is not typical of benign services, which are usually associated with standard ports like 80 or 443, as per KB4 and KB5.",
+   "evidence": [
+    "OBS1",
+    "KB4",
+    "KB5"
+   ],
+   "type": "knowledge"
+  }
+ ],
+ "limitations": [
+  "The flow has no payload bytes (src_bytes=0.0, dst_bytes=0.0), which limits the ability to confirm if it is part of a larger attack or a benign service using minimal data.",
+  "The destination port 8042 is not explicitly defined in known services, and without additional context, it cannot be definitively ruled out as a benign internal service.",
+  "The detector's prediction is based on a single flow, and a single probe event does not confirm a sustained or damaging attack."
+ ],
+ "recommended_response": "Monitor for additional probe attempts on port 8042 or other non-standard ports. Investigate if this port is used by internal services or if it is exposed to external traffic. If multiple such flows are observed, escalate to a higher severity attack response.",
+ "severity": "medium",
+ "suspected_class": "probe",
+ "usage": {
+  "seconds": 178.411,
+  "joules": 4419.982,
+  "net_joules": 3598.46,
+  "input_tokens": 10098,
+  "output_tokens": 1200,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.063,
+  "llm_seconds": 177.957,
+  "peak_rss_mb": 5009.2
+ }
+}

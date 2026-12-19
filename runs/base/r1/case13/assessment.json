@@ -1,0 +1,86 @@
+{
+ "case_id": "case13",
+ "record_id": "r1719376",
+ "investigation_id": "case13-base-20261218T212802",
+ "config": "base",
+ "run_type": "standard",
+ "status": "complete",
+ "stop_reason": "agent_done",
+ "missing_tools": [],
+ "alternatives": [
+  {
+   "evidence": [
+    "OBS1",
+    "KB4"
+   ],
+   "explanation": "The observed conn_state value 'OTH' in OBS1 corresponds to 'No SYN seen, just midstream traffic' as defined in KB4, which may indicate a partial or non-standard connection. This could represent a benign service (e.g., a background process) that does not follow standard TCP handshake patterns, such as DNS or MDNS, which are known to exhibit such behavior in Zeek logs (KB6)."
+  }
+ ],
+ "assessment_confidence": "medium",
+ "decision": "attack",
+ "human_review": false,
+ "key_findings": [
+  {
+   "claim": "The flow record shows an observed duration of 212.0 seconds, which exceeds the 95th percentile of benign flows (160.0 seconds) as reported in OBS1. This long duration is a significant deviation from typical benign traffic.",
+   "evidence": [
+    "OBS1"
+   ],
+   "type": "observed"
+  },
+  {
+   "claim": "The detector predicts the class as 'web' with a score of 94.5%, and the conformal set is ['web'], indicating high confidence in a web-based attack as per DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "SHAP contributions show that features such as duration (SHAP: 1.724), src_bpp (SHAP: 1.683), and conn_state (SHAP: 1.152) strongly support the 'web' class in SHAP3, indicating that these features are key drivers of the model's prediction.",
+   "evidence": [
+    "SHAP3"
+   ],
+   "type": "model"
+  },
+  {
+   "claim": "The Zeek conn_state 'OTH' is defined in KB4 as 'No SYN seen, just midstream traffic', which may reflect a partial connection and is not inherently malicious, suggesting a possible benign origin for the flow.",
+   "evidence": [
+    "KB4"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The presence of a connection to port 443 (OBS1) and the absence of HTTP status errors (OBS1) aligns with web traffic, but the lack of SYN in KB4 implies that such flows may not be fully established, which could be a benign service behavior (e.g., DNS or MDNS) as noted in KB6.",
+   "evidence": [
+    "OBS1",
+    "KB6"
+   ],
+   "type": "knowledge"
+  },
+  {
+   "claim": "The model's prediction is not contradicted by any other class, and the benign class score is negligible (0.0001311), indicating no competing benign signal in DET2.",
+   "evidence": [
+    "DET2"
+   ],
+   "type": "model"
+  }
+ ],
+ "limitations": [
+  "The conn_state 'OTH' in OBS1 may reflect a benign service such as DNS or MDNS, which are known to exhibit non-standard TCP handshakes (KB6), and thus the observed behavior could be a legitimate, non-malicious flow.",
+  "The model's prediction is based on a single flow record, and the SHAP contributions do not establish causality between the features and actual malicious intent; they only show model behavior, not real-world cause (SHAP3)."
+ ],
+ "recommended_response": "The flow is classified as a web attack due to the detector's high confidence and supporting features. However, the presence of a non-standard connection state and the possibility of benign services using port 443 suggest a need for further context. The decision is based on model output and feature contributions, but the underlying traffic may represent a legitimate service rather than an attack.",
+ "severity": "medium",
+ "suspected_class": "web",
+ "usage": {
+  "seconds": 287.462,
+  "joules": 7114.211,
+  "net_joules": 6222.294,
+  "input_tokens": 14543,
+  "output_tokens": 1123,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "tool_seconds": 0.065,
+  "llm_seconds": 287.055,
+  "peak_rss_mb": 8328.8
+ }
+}
