@@ -4,7 +4,7 @@ A small local LLM agent that investigates intrusion alerts from the NetsLab-5GOR
 
 Everything runs on a laptop CPU (Ryzen 7 PRO 4750U, 14 GiB usable RAM, no GPU) with Python 3.10. No cloud models or APIs are used.
 
-Demo video: VIDEO_LINK · Sample investigation: [`sample/`](sample/)
+Demo video: https://youtu.be/Wu5CA8de9qw · Sample investigation: [`sample/`](sample/)
 
 ## Layout
 
