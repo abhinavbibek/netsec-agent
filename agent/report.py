@@ -34,6 +34,7 @@ def write(run_dir):
             s = f"{d['record_id']}: {len(d['observations'])} features; off-benign: {', '.join(fl) or 'none'}"
         else:
             s = json.dumps({k: v for k, v in d.items() if k != "evidence_id"})
+        s = s.replace("|", "\\|")  # a pipe in a title would split the table row
         L.append(f"| {eid} | {e['tool']} | {e['call_id']} | {s} |")
     L += ["", "## Validation", "",
           f"- hash chain intact: {c['hash_chain_ok']}",

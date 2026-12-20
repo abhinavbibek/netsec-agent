@@ -36,7 +36,7 @@ Monitor for additional flows with similar characteristics. If multiple flows wit
 | SHAP3 | explain_prediction | C9 | SHAP for dos (raw log-odds): conn_state +1.728, src_bpp -0.5233, pkt_ratio +0.3536, dst_port +0.2196, src_pkts -0.1966 |
 | KB4 | search_knowledge | C11 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
 | KB5 | search_knowledge | C11 | zeek-conn-3: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – history field letters (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
-| KB6 | search_knowledge | C11 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB6 | search_knowledge | C11 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 
 ## Validation
 

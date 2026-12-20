@@ -37,7 +37,7 @@ Block traffic from the source IP on port 8042 and monitor for further probing at
 | KB4 | search_knowledge | C7 | zeek-conn-6: Zeek documentation: conn.log (Zeek Project) <https://docs.zeek.org/en/master/logs/conn.html> |
 | KB5 | search_knowledge | C7 | zeek-conn-2: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 2) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
 | KB6 | search_knowledge | C9 | mitre-t1595-1: Active Scanning, Technique T1595 (MITRE ATT&CK v20.1) <https://attack.mitre.org/techniques/T1595/> |
-| KB7 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB7 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 | KB8 | search_knowledge | C9 | rfc6762-1: RFC 6762: Multicast DNS (Sections 2 and 3) (IETF RFC Editor) <https://www.rfc-editor.org/rfc/rfc6762> |
 | OBS9 | inspect_traffic | C13 | r0499172: 8 features; off-benign: duration=9.2e-05, conn_state=REJ, src_bpp=44.0, dst_port=8042 |
 

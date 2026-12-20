@@ -34,7 +34,7 @@ No action required. The flow is consistent with normal SSL traffic and no attack
 | DET2 | run_detector | C5 | lgbm-5c-c170d7ef predicted benign, set ['benign'], scores {'benign': 0.9998, 'bruteforce': 4.046e-05, 'dos': 0.0001213, 'probe': 2.586e-06, 'web': 4.767e-06} |
 | SHAP3 | explain_prediction | C7 | SHAP for benign (raw log-odds): service +1.681, src_bpp +1.364, dst_bpp +1.339, duration +0.938, dst_port +0.9151 |
 | KB4 | search_knowledge | C9 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
-| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 
 ## Validation
 

@@ -64,7 +64,11 @@
    "p": 0.125
   }
  },
- "audit_meaning_errors": null,
+ "audit_meaning_errors": [
+  0.512,
+  0.368,
+  0.654
+ ],
  "claims_without_numbers": "296/662",
  "package_watts": {
   "runs/base": {

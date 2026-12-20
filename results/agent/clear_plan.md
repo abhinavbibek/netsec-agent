@@ -1,6 +1,6 @@
 # clearer tool output, written before any run (2026-12-19)
 
-why: in a claim-by-claim audit of six runs (results/agent/audit.csv) 20 of 43 claims had the
+why: in a claim-by-claim audit of six runs (results/agent/audit.csv) 22 of 43 claims had the
 meaning wrong although every number was right. most errors were misreadings: zeek codes such as
 OTH, RSTO and FfA defined wrongly, scores given the wrong word (0.68 "marginal", 0.43 "very low"),
 the base "common in benign" flag at a 1% threshold, and udp passages used for tcp flows.

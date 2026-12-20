@@ -35,7 +35,7 @@ The flow exhibits characteristics of a DoS attack, specifically a Slowloris-styl
 | DET2 | run_detector | C5 | lgbm-5c-c170d7ef predicted dos, set ['dos'], scores {'benign': 8.664e-07, 'bruteforce': 6.943e-08, 'dos': 1.0, 'probe': 1.004e-06, 'web': 2.632e-08} |
 | SHAP3 | explain_prediction | C7 | SHAP for benign (raw log-odds): src_bpp -1.357, dst_bpp -0.2641, conn_state -0.2233, r_rst +0.1843, http_trans_depth -0.1834 |
 | KB4 | search_knowledge | C9 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
-| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 
 ## Validation
 

@@ -39,7 +39,7 @@ The evidence is insufficient to confirm an attack. The observed behavior and kno
 | DET2 | run_detector | C5 | lgbm-5c-c170d7ef predicted web, set ['web'], scores {'benign': 0.00171, 'bruteforce': 1.098e-06, 'dos': 7.264e-05, 'probe': 6.703e-05, 'web': 0.9981} |
 | SHAP3 | explain_prediction | C7 | SHAP for web (raw log-odds): src_bpp +2.964, r_data +1.191, is_GET_mthd +1.189, http_status_error -1.019, http_trans_depth +0.7209 |
 | KB4 | search_knowledge | C9 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
-| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 | KB6 | search_knowledge | C9 | zeek-conn-6: Zeek documentation: conn.log (Zeek Project) <https://docs.zeek.org/en/master/logs/conn.html> |
 
 ## Validation

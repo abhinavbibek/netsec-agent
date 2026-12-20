@@ -37,7 +37,7 @@ No action required. The flow is consistent with normal, benign HTTP traffic as e
 | SHAP3 | explain_prediction | C11 | SHAP for benign (raw log-odds): http_trans_depth +4.745, dst_bpp +1.54, files_total_bytes +1.148, byte_ratio +1.13, dst_bytes +0.5116 |
 | KB4 | search_knowledge | C15 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
 | KB5 | search_knowledge | C15 | zeek-conn-6: Zeek documentation: conn.log (Zeek Project) <https://docs.zeek.org/en/master/logs/conn.html> |
-| KB6 | search_knowledge | C15 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB6 | search_knowledge | C15 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 
 ## Validation
 

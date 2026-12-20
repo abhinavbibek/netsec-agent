@@ -38,7 +38,7 @@ The flow is benign. The observed values and model explanation support standard H
 | DET2 | run_detector | C5 | lgbm-5c-c170d7ef predicted bruteforce, set ['benign', 'bruteforce'], scores {'benign': 0.2403, 'bruteforce': 0.4732, 'dos': 0.2813, 'probe': 0.0001198, 'web': 0.00506} |
 | SHAP3 | explain_prediction | C7 | SHAP for bruteforce (raw log-odds): src_bpp +1.582, http_status_error +0.7616, conn_state +0.6925, duration +0.592, files_total_bytes +0.5595 |
 | KB4 | search_knowledge | C9 | zeek-conn-1: Zeek documentation: base/protocols/conn/main.zeek (Conn::Info record) – conn_state values (part 1) (Zeek Project) <https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html> |
-| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB5 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 | KB6 | search_knowledge | C9 | zeek-conn-6: Zeek documentation: conn.log (Zeek Project) <https://docs.zeek.org/en/master/logs/conn.html> |
 | SHAP7 | explain_prediction | C13 | SHAP for benign (raw log-odds): src_bpp +0.6262, dst_port +0.4875, duration +0.4716, http_status_error +0.4587, conn_state +0.3996 |
 

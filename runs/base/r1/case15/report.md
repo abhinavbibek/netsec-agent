@@ -37,7 +37,7 @@ Block the flow or trigger a web-based DoS detection rule, as the observed status
 | OBS1 | inspect_traffic | C3 | r0705627: 13 features; off-benign: http_status_error=1 |
 | DET2 | run_detector | C5 | lgbm-5c-c170d7ef predicted web, set ['web'], scores {'benign': 2.757e-07, 'bruteforce': 4.052e-09, 'dos': 1.585e-07, 'probe': 7.922e-09, 'web': 1.0} |
 | SHAP3 | explain_prediction | C7 | SHAP for web (raw log-odds): http_status_error +5.011, files_total_bytes +2.137, src_bpp +1.147, byte_ratio +0.94, duration +0.8098 |
-| KB4 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? | Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
+| KB4 | search_knowledge | C9 | imperva-slowloris-1: What is Slowloris? \| Examples & Mitigation Techniques (Imperva Learning Center) <https://www.imperva.com/learn/ddos/slowloris/> |
 | KB5 | search_knowledge | C9 | rfc6762-1: RFC 6762: Multicast DNS (Sections 2 and 3) (IETF RFC Editor) <https://www.rfc-editor.org/rfc/rfc6762> |
 | KB6 | search_knowledge | C9 | rfc4987-1: RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (Section 2.2, Theory of Operation) (IETF RFC Editor) <https://www.rfc-editor.org/rfc/rfc4987> |
 

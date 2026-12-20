@@ -1,6 +1,6 @@
 # python -m agent.run --config config/base.yaml --case case04
 # python -m agent.run --config config/base.yaml config/lean.yaml --all --repeat 2   (alternates configs per case)
-# python -m agent.run --config config/base.yaml --all --disable search_knowledge --tag diagnostic
+# python -m agent.run --config config/lean.yaml --all --disable search_knowledge --tag diagnostic
 import argparse, json, platform, time
 import ollama, yaml
 from agent.harness import Agent, Trace

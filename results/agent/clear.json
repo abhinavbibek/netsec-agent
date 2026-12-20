@@ -194,13 +194,48 @@
   "sign_p": 1.0,
   "changed": 8
  },
- "audit": null,
+ "audit": {
+  "clear": {
+   "claims": 49,
+   "meaning_wrong": 19,
+   "share": 0.388,
+   "wilson": [
+    0.388,
+    0.264,
+    0.528
+   ]
+  },
+  "lean": {
+   "claims": 53,
+   "meaning_wrong": 28,
+   "share": 0.528,
+   "wilson": [
+    0.528,
+    0.397,
+    0.656
+   ]
+  },
+  "by_type": {
+   "alternative_clear": "5/10",
+   "alternative_lean": "9/11",
+   "knowledge_clear": "7/9",
+   "knowledge_lean": "5/8",
+   "model_clear": "3/17",
+   "model_lean": "9/19",
+   "observed_clear": "4/13",
+   "observed_lean": "5/15"
+  },
+  "cases_clear_better": 6,
+  "cases_clear_worse": 2,
+  "sign_p": 0.289,
+  "fisher_p": 0.17
+ },
  "criteria": {
-  "meaning_errors_down": false,
+  "meaning_errors_down": true,
   "accuracy_not_below_lean": true,
   "benign_called_attack_not_up": true
  },
- "success": false,
+ "success": true,
  "per_case": [
   {
    "case": "case01",
